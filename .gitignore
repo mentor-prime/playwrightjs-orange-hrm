@@ -1,0 +1,5 @@
+.idea/
+backup/
+test-results/
+playwright-report/
+node_modules/
