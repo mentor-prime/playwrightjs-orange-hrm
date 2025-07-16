@@ -1,0 +1,30 @@
+import { test, expect } from '@playwright/test';
+import { LoginPage } from '../pages/LoginPage.js';
+import { Users } from '../test-data/logindata.js';
+
+let login;
+
+test.beforeEach(async ({ page }) => {
+    login = new LoginPage(page);
+    await login.navigate();
+});
+
+test('TC_LOGIN_001: Valid Login with Correct Credential', async () => {
+    await login.enterUsername(Users.username);
+    await login.enterPassword(Users.password);
+    await login.clickLoginButton();
+});
+
+test('TC_LOGIN_002: Invalid Login - Incorrect Username', async () => {
+    await login.enterUsername(Users.inValidUsername);
+    await login.enterPassword(Users.password);
+    await login.clickLoginButton();
+    await login.getErrorMessage()
+});
+
+test('TC_LOGIN_003: Invalid Login - Incorrect Password', async () => {
+    await login.enterUsername(Users.username);
+    await login.enterPassword(Users.inValidPassword);
+    await login.clickLoginButton();
+    await login.getErrorMessage()
+});

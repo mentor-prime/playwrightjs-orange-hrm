@@ -1,0 +1,31 @@
+const { expect } = require('@playwright/test');
+
+class LoginPage {
+    constructor(page) {
+        this.page = page;
+
+        this.userNameInput = this.page.locator('input[name="username"]');
+        this.passwordInput = this.page.locator('input[name="password"]');
+        this.loginButton = this.page.locator('button[type="submit"]');
+        this.errorMessage = this.page.locator('.oxd-text.oxd-text--p.oxd-alert-content-text');
+    }
+
+    async navigate() {
+        await this.page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/auth/login');
+    }
+    async enterUsername(username) {
+        await this.userNameInput.fill(username);
+    }
+
+    async enterPassword(password) {
+        await this.passwordInput.fill(password);
+    }
+    async clickLoginButton() {
+        await this.loginButton.click();
+    }
+    async getErrorMessage() {
+       await expect(this.errorMessage).toHaveText('Invalid credentials');
+    }
+
+}
+module.exports = { LoginPage };
