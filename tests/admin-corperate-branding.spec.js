@@ -1,0 +1,25 @@
+import { test, expect } from '@playwright/test';
+import { LoginPage } from '../pages/LoginPage.js';
+import { AdminCorporateBrandingPage } from '../pages/AdminCorporateBranding.js';
+import { AdminUserManagementPage } from '../pages/AdminUserManagement.js';
+import { AdminOrganizationPage } from '../pages/AdminOrganization.js';
+
+let login;
+let adminOrganization;
+let admincorporatebrandingpage;
+let adminUserManagement;
+
+test.beforeEach(async ({ page }) => {
+    login = new LoginPage(page);
+    admincorporatebrandingpage = new AdminCorporateBrandingPage(page);
+    adminUserManagement = new AdminUserManagementPage(page);
+    adminOrganization = new AdminOrganizationPage(page);
+    await login.navigate();
+    await login.verifySuccessfulllogin();
+});
+
+test('TC_ADMIN_CB_001: Verify Navigation to Corporate Branding Module ', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Corporate Branding');
+    await admincorporatebrandingpage.assertCorporateBranndinPage();
+})

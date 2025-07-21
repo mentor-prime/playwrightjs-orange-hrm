@@ -1,6 +1,6 @@
 module.exports = {
     Users: {
-        username: 'admin',
+        username: 'Admin',
         password: 'admin123',
         inValidUsername: 'invalidUser',
         inValidPassword: 'invalidPassword',
