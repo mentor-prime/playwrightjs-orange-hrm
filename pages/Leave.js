@@ -1,0 +1,18 @@
+const { expect } = require('@playwright/test');
+
+class LeavePage{
+    constructor(page) {
+        this.page = page;
+        this.leaveTab = this.page.locator("[href*='viewLeaveModule']");
+        this.assertleavePage = this.page.locator(".oxd-text.oxd-text--h6.oxd-topbar-header-breadcrumb-module")
+    }
+
+    async clickleaveTab() {
+        await this.leaveTab.click();
+    }
+    async verifyleavePage(){
+        await expect(this.assertleavePage).toHaveText('Leave');
+    }
+}
+
+module.exports = { LeavePage }
