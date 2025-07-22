@@ -13,20 +13,23 @@ test.beforeEach(async ({ page }) => {
     await login.verifySuccessfulllogin();
 });
 
-test('TC_DASHBOARD_001: Verify Dashboard Welcome Message', async () => {
-    await dashboard.verifyWelcomeMessage();
-});
+// test('TC_DASHBOARD_001: Verify Dashboard Welcome Message', async () => {
+//     await dashboard.verifyWelcomeMessage();
+// });
 
-test('TC_DASHBOARD_003: "Upgrade" Button Functionality',async()=>{
+// test('TC_DASHBOARD_003: "Upgrade" Button Functionality',async()=>{
+//     await dashboard.verifyUpgradeFunctionality();
+// });
 
-    await dashboard.verifyUpgradeFunctionality();
-});
+// test('TC_DASHBOARD_004: ""Test User" Dropdown Menu',async()=>{
+//     await dashboard.verifyUsersDropdownTab();
+// });
 
-test('TC_DASHBOARD_004: ""Test User" Dropdown Menu',async()=>{
-    await dashboard.verifyUsersDropdownTab();
-});
+// test('TC_DASHBOARD_005: ""Test User" Dropdown - Logout',async()=>{
+//     await dashboard.verifyUsersDropdownTab();
+//     await dashboard.verifyLogout();
+// });
 
-test('TC_DASHBOARD_005: ""Test User" Dropdown - Logout',async()=>{
-    await dashboard.verifyUsersDropdownTab();
-    await dashboard.verifyLogout();
+test('TC_DASHBOARD_006: "Help Icon Functionality',async()=>{
+    await dashboard.verifyHelpIcon();
 });

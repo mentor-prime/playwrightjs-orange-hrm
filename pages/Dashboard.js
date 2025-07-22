@@ -7,6 +7,7 @@ class DashboardPage {
         this.upgradeButton = this.page.locator('a.orangehrm-upgrade-link');
         this.usersDropdownTab = this.page.locator('.oxd-userdropdown-tab');
         this.logoutOption = this.page.locator('a.oxd-userdropdown-link', { hasText: 'Logout' });
+        this.helpIcon = this.page.locator('button[title="Help"]');
     }
 
     async verifyWelcomeMessage() {
@@ -17,14 +18,17 @@ class DashboardPage {
         await this.upgradeButton.click();
     }
 
-    async verifyUsersDropdownTab(){
-        await this.usersDropdownTab.click(); 
+    async verifyUsersDropdownTab() {
+        await this.usersDropdownTab.click();
     }
 
-    async verifyLogout(){
+    async verifyLogout() {
         await this.logoutOption.click();
     }
 
+    async verifyHelpIcon() {
+        await this.helpIcon.click();
+    }
 }
 
 module.exports = { DashboardPage };
