@@ -28,3 +28,11 @@ test('TC_LOGIN_003: Invalid Login - Incorrect Password', async () => {
     await login.clickLoginButton();
     await login.getErrorMessage()
 });
+
+test('TC_LOGIN_004: Invalid Login - Both Incorrect', async () => {
+    await login.enterUsername(Users.inValidUsername);
+    await login.enterPassword(Users.inValidPassword);
+    await login.clickLoginButton();
+    await login.getErrorMessage();
+});
+

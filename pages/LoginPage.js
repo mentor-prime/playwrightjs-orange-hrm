@@ -9,6 +9,7 @@ class LoginPage {
         this.passwordInput = this.page.locator('input[name="password"]');
         this.loginButton = this.page.locator('button[type="submit"]');
         this.errorMessage = this.page.locator('.oxd-text.oxd-text--p.oxd-alert-content-text');
+        this.requiredField = this.page.locator('.oxd-input-field-error-message');
     }
 
     async navigate() {
@@ -32,6 +33,8 @@ class LoginPage {
         await this.passwordInput.fill(Users.password);
         await this.loginButton.click();
     }
+
+
 
 }
 module.exports = { LoginPage };
