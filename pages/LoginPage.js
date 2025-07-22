@@ -33,6 +33,15 @@ class LoginPage {
         await this.passwordInput.fill(Users.password);
         await this.loginButton.click();
     }
+    async verifyRequiredField() {
+        await expect(this.requiredField).toHaveText('Required');
+    }
+    async verifyRequiredFieldForField(fieldName) {
+        const input = this.page.locator(`input[name="${fieldName}"]`);
+        const errorMessage = input.locator('..').locator('..').locator('.oxd-input-field-error-message');
+        await expect(errorMessage).toHaveText('Required');
+    }
+
 
 
 

@@ -40,12 +40,21 @@ test('TC_LOGIN_005: Empty Username Field', async () => {
     await login.enterUsername(Users.emptyUsername);
     await login.enterPassword(Users.inValidPassword);
     await login.clickLoginButton();
-    await login.verifyRequiredField();
+    await login.verifyRequiredFieldForField('username');
 });
 
 test('TC_LOGIN_006: Empty Password Field', async () => {
     await login.enterUsername(Users.username);
     await login.enterPassword(Users.emptyPassword);
     await login.clickLoginButton();
-    await login.verifyRequiredField();
+    await login.verifyRequiredFieldForField('password');
 });
+
+test('TC_LOGIN_007: Both fields Empty', async () => {
+    await login.enterUsername(Users.emptyUsername);
+    await login.enterPassword(Users.emptyPassword);
+    await login.clickLoginButton();
+    await login.verifyRequiredFieldForField('username');
+    await login.verifyRequiredFieldForField('password');
+});
+
