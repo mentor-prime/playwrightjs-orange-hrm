@@ -42,3 +42,10 @@ test('TC_LOGIN_005: Empty Username Field', async () => {
     await login.clickLoginButton();
     await login.verifyRequiredField();
 });
+
+test('TC_LOGIN_006: Empty Password Field', async () => {
+    await login.enterUsername(Users.username);
+    await login.enterPassword(Users.emptyPassword);
+    await login.clickLoginButton();
+    await login.verifyRequiredField();
+});
