@@ -16,3 +16,6 @@ test.beforeEach(async ({ page }) => {
 test('TC_DASHBOARD_001: Verify Dashboard Welcome Message', async () => {
     await dashboard.verifyWelcomeMessage();
 });
+test('TC_DASHBOARD_002: Verify Dashboard Title', async () => {
+    await dashboard.verifyAndAssertTitle();
+});
