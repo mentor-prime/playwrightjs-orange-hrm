@@ -5,7 +5,8 @@ class DashboardPage {
         this.page = page;
         this.welcomeMessage = this.page.locator("img[alt='client brand banner']");
         this.upgradeButton = this.page.locator('a.orangehrm-upgrade-link');
-        this.usersDropdownTab = this.page.locator('.oxd-userdropdown-tab')
+        this.usersDropdownTab = this.page.locator('.oxd-userdropdown-tab');
+        this.logoutOption = this.page.locator('a.oxd-userdropdown-link', { hasText: 'Logout' });
     }
 
     async verifyWelcomeMessage() {
@@ -17,7 +18,11 @@ class DashboardPage {
     }
 
     async verifyUsersDropdownTab(){
-        await this.usersDropdownTab.click(); // ✅ fixed
+        await this.usersDropdownTab.click(); 
+    }
+
+    async verifyLogout(){
+        await this.logoutOption.click();
     }
 
 }

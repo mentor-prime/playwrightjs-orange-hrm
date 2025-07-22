@@ -18,10 +18,15 @@ test('TC_DASHBOARD_001: Verify Dashboard Welcome Message', async () => {
 });
 
 test('TC_DASHBOARD_003: "Upgrade" Button Functionality',async()=>{
-    await dashboard.verifyWelcomeMessage();
+
     await dashboard.verifyUpgradeFunctionality();
 });
 
 test('TC_DASHBOARD_004: ""Test User" Dropdown Menu',async()=>{
     await dashboard.verifyUsersDropdownTab();
+});
+
+test('TC_DASHBOARD_005: ""Test User" Dropdown - Logout',async()=>{
+    await dashboard.verifyUsersDropdownTab();
+    await dashboard.verifyLogout();
 });
