@@ -28,3 +28,14 @@ test('TC_LOGIN_003: Invalid Login - Incorrect Password', async () => {
     await login.clickLoginButton();
     await login.getErrorMessage()
 });
+
+test('TC_LOGIN_008: "Forgot your password?" Link Functionality', async() =>{
+    await login.clickOnForgetPasswordLink();
+    await login.verifyForgetPasswordPage();
+});
+
+test('TC_LOGIN_009: Logo Display', async()=>{
+    await login.verifyLogoOnLoginPage();
+});
+
+
