@@ -18,7 +18,7 @@ test('TC_RESET_PASSWORD_001: Valid Reset Password Request', async () => {
     await resetPassword.clickSubmitButton();
     await resetPassword.getSuccessMessage();
 });
-test('TC_RESET_PASSWORD_005: Valid Reset Password Request', async () => {
+test('TC_RESET_PASSWORD_005: The "Username" input field is present and correctly labeled.', async () => {
     await resetPassword.clickForgetPassword();
     await resetPassword.verifyUserNameField();
     await resetPassword.verifyPlaceholderText();
