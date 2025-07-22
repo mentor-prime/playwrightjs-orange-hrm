@@ -9,6 +9,10 @@ class LoginPage {
         this.passwordInput = this.page.locator('input[name="password"]');
         this.loginButton = this.page.locator('button[type="submit"]');
         this.errorMessage = this.page.locator('.oxd-text.oxd-text--p.oxd-alert-content-text');
+        this.linkedinIcon = this.page.locator('a[href*="linkedin.com"]');
+        this.facebookIcon = this.page.locator('a[href*="facebook.com"]');
+        this.twitterIcon = this.page.locator('a[href*="twitter.com"]');
+        this.youtubeIcon = this.page.locator('a[href*="youtube.com"]');
     }
 
     async navigate() {
@@ -25,13 +29,47 @@ class LoginPage {
         await this.loginButton.click();
     }
     async getErrorMessage() {
-       await expect(this.errorMessage).toHaveText('Invalid credentials');
+        await expect(this.errorMessage).toHaveText('Invalid credentials');
     }
-    async verifySuccessfulllogin(){
+    async verifySuccessfulllogin() {
         await this.userNameInput.fill(Users.username);
         await this.passwordInput.fill(Users.password);
         await this.loginButton.click();
     }
+    async verifysocialMediaIcons() {
+        const [linkedinTab] = await Promise.all([
+            this.page.context().waitForEvent('page'),
+            this.linkedinIcon.click(),
+        ]);
+        await linkedinTab.waitForLoadState('load');
+        await expect(linkedinTab).toHaveURL(/linkedin\.com/);
+        await linkedinTab.close();
 
+        const [facebookTab] = await Promise.all([
+            this.page.context().waitForEvent('page'),
+            this.facebookIcon.click(),
+        ]);
+        await facebookTab.waitForLoadState('load');
+        await expect(facebookTab).toHaveURL(/facebook\.com/);
+        await facebookTab.close();
+
+        const [twitterTab] = await Promise.all([
+            this.page.context().waitForEvent('page'),
+            this.twitterIcon.click(),
+        ]);
+        await twitterTab.waitForLoadState('load');
+        await expect(twitterTab).toHaveURL(/x\.com/);
+        await twitterTab.close();
+
+        const [youtubeTab] = await Promise.all([
+            this.page.context().waitForEvent('page'),
+            this.youtubeIcon.click(),
+        ]);
+        await youtubeTab.waitForLoadState('load');
+        await expect(youtubeTab).toHaveURL(/youtube\.com/);
+        await youtubeTab.close();
+
+        await expect(this.page).toHaveURL("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login");
+    }
 }
 module.exports = { LoginPage };
