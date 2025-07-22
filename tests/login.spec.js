@@ -36,3 +36,9 @@ test('TC_LOGIN_004: Invalid Login - Both Incorrect', async () => {
     await login.getErrorMessage();
 });
 
+test('TC_LOGIN_005: Empty Username Field', async () => {
+    await login.enterUsername(Users.emptyUsername);
+    await login.enterPassword(Users.inValidPassword);
+    await login.clickLoginButton();
+    await login.verifyRequiredField();
+});
