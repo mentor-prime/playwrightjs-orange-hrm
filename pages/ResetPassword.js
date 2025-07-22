@@ -11,6 +11,7 @@ class ResetPasswordPage {
         this.forgetPassword = this.page.locator('.oxd-text.oxd-text--p.orangehrm-login-forgot-header');
         this.errorMessage = this.page.locator('span.oxd-input-field-error-message');
         this.cancelButton = this.page.locator('button.orangehrm-forgot-password-button--cancel');
+        this.resetPasswordTitle = this.page.locator('h6.orangehrm-forgot-password-title');
     }
 
     async clickForgetPassword() {
@@ -36,6 +37,10 @@ class ResetPasswordPage {
     async clickCancelButton() {
         await this.cancelButton.click();
         await this.page.waitForURL('https://opensource-demo.orangehrmlive.com/web/index.php/auth/login');
+    }
+
+    async verifyResetPasswordTitle() {
+        await expect(this.resetPasswordTitle).toHaveText('Reset Password');
     }
 }
 

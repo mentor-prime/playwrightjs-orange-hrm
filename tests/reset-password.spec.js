@@ -30,3 +30,8 @@ test('TC_RESET_PASSWORD_003: Cancel Reset Password Request', async () => {
     await resetPassword.enterUserName(Users.username);
     await resetPassword.clickCancelButton();
 });
+
+test('TC_RESET_PASSWORD_004: Verify Reset Password Title', async ({ page }) => {
+    await resetPassword.clickForgetPassword();
+    await resetPassword.verifyResetPasswordTitle();
+});
