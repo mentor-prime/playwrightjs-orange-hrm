@@ -9,6 +9,7 @@ class ResetPasswordPage {
         this.submitButton = this.page.locator('button[type="submit"]');
         this.successMessage = this.page.locator('.oxd-text.oxd-text--h6.orangehrm-forgot-password-title');
         this.forgetPassword = this.page.locator('.oxd-text.oxd-text--p.orangehrm-login-forgot-header');
+        this.placeholder =  page.locator('input[name="username"]');
     }
 
     async clickForgetPassword() {
@@ -25,6 +26,12 @@ class ResetPasswordPage {
 
     async getSuccessMessage() {
         await expect(this.successMessage).toContainText('Reset Password link sent successfully');
+    }
+    async verifyUserNameField(){
+      await expect(this.userNameInput).toBeVisible();
+    }
+    async verifyPlaceholderText() {
+        await expect(this.placeholder).toHaveAttribute('placeholder', 'Username');
     }
 }
 

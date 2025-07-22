@@ -18,3 +18,8 @@ test('TC_RESET_PASSWORD_001: Valid Reset Password Request', async () => {
     await resetPassword.clickSubmitButton();
     await resetPassword.getSuccessMessage();
 });
+test('TC_RESET_PASSWORD_005: Valid Reset Password Request', async () => {
+    await resetPassword.clickForgetPassword();
+    await resetPassword.verifyUserNameField();
+    await resetPassword.verifyPlaceholderText();
+});
