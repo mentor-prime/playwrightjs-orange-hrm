@@ -5,6 +5,7 @@ class DashboardPage {
         this.page = page;
         this.welcomeMessage = this.page.locator("img[alt='client brand banner']");
         this.upgradeButton = this.page.locator('a.orangehrm-upgrade-link');
+        this.usersDropdownTab = this.page.locator('.oxd-userdropdown-tab')
     }
 
     async verifyWelcomeMessage() {
@@ -13,6 +14,10 @@ class DashboardPage {
 
     async verifyUpgradeFunctionality() {
         await this.upgradeButton.click();
+    }
+
+    async verifyUsersDropdownTab(){
+        await this.usersDropdownTab.click(); // ✅ fixed
     }
 
 }
