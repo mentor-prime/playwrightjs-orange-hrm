@@ -16,3 +16,8 @@ test.beforeEach(async ({ page }) => {
 test('TC_DASHBOARD_001: Verify Dashboard Welcome Message', async () => {
     await dashboard.verifyWelcomeMessage();
 });
+
+test('TC_DASHBOARD_003: "Upgrade" Button Functionality',async()=>{
+    await dashboard.verifyWelcomeMessage();
+    await dashboard.verifyUpgradeFunctionality();
+})
