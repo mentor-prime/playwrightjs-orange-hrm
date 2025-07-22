@@ -23,3 +23,7 @@ test('TC_RESET_PASSWORD_005: Valid Reset Password Request', async () => {
     await resetPassword.verifyUserNameField();
     await resetPassword.verifyPlaceholderText();
 });
+test.only('TC_RESET_PASSWORD_006: The instructional text "Please enter your username to identify your account to reset your password" is correctly displayed', async () => {
+    await resetPassword.clickForgetPassword();
+    await resetPassword.verifyTextVisibility();
+});
