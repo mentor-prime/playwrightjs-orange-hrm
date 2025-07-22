@@ -24,3 +24,9 @@ test('TC_RESET_PASSWORD_002: Empty Username Submission', async () => {
     await resetPassword.clickSubmitButton();
     await resetPassword.getErrorMessage();
 });
+
+test.only('TC_RESET_PASSWORD_003: Cancel Reset Password Request', async () => {
+    await resetPassword.clickForgetPassword();
+    await resetPassword.enterUserName(Users.username);
+    await resetPassword.clickCancelButton();
+});
