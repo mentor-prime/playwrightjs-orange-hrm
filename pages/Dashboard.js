@@ -1,4 +1,5 @@
 const { expect } = require('@playwright/test');
+const { ECDH } = require('crypto');
 
 class DashboardPage {
     constructor(page) {
@@ -8,6 +9,7 @@ class DashboardPage {
         this.usersDropdownTab = this.page.locator('.oxd-userdropdown-tab');
         this.logoutOption = this.page.locator('a.oxd-userdropdown-link', { hasText: 'Logout' });
         this.helpIcon = this.page.locator('button[title="Help"]');
+        this.avatorOnWidget = this.page.locator("img[alt='profile picture']")
     }
 
     async verifyWelcomeMessage() {
@@ -28,6 +30,10 @@ class DashboardPage {
 
     async verifyHelpIcon() {
         await this.helpIcon.click();
+    }
+
+    async verifyAvatorOnWidget(){
+        await expect(this.avatorOnWidget).toBeVisible();
     }
 }
 

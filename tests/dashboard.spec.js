@@ -33,3 +33,7 @@ test('TC_DASHBOARD_005: ""Test User" Dropdown - Logout',async()=>{
 test('TC_DASHBOARD_006: "Help Icon Functionality',async()=>{
     await dashboard.verifyHelpIcon();
 });
+
+test('TC_DASHBOARD_027: "User Avatar/Image Display',async()=>{
+    await dashboard.verifyAvatorOnWidget();
+});
