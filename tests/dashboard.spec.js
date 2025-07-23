@@ -19,7 +19,7 @@ test('TC_DASHBOARD_001: Verify Dashboard Welcome Message', async () => {
 test('TC_DASHBOARD_002: Verify Dashboard Title', async () => {
     await dashboard.verifyAndAssertTitle();
 });
-test("TC_DASHBOARD_023 : Navigate to Leave Module", async () => {
+test("TC_DASHBOARD_023 : Navigate to Apply Leave Module", async () => {
     await dashboard.navigateToLeave();
     await expect(dashboard.leaveLink).toBeVisible();
     await expect(dashboard.leaveLink).toHaveText('Leave');
@@ -28,7 +28,7 @@ test("TC_DASHBOARD_023 : Navigate to Leave Module", async () => {
     await expect(dashboard.applyLeave).toHaveText('Apply');
 
 });
-test("TC_DASHBOARD_024 : Navigate to Leave Module", async () => {
+test("TC_DASHBOARD_024 : Navigate to My Leave Module", async () => {
     await dashboard.navigateToLeave();
     await expect(dashboard.leaveLink).toBeVisible();
     await expect(dashboard.leaveLink).toHaveText('Leave');
