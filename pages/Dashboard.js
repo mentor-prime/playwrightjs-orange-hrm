@@ -12,6 +12,8 @@ class DashboardPage {
         this.widgetSettingsMenu = this.page.locator(".oxd-input-group.oxd-input-field-bottom-space");
         this.pieChart = page.locator("body > div:nth-child(3) > div:nth-child(1) > div:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(6) > div:nth-child(1)");
         this.pieChartHeading = this.page.locator("//p[normalize-space()='Employee Distribution by Sub Unit']");
+        this.pendingSelfReviewLink = this.page.locator("//p[normalize-space()='(1) Pending Self Review']");
+        this.myActionsWidget = this.page.locator("(//div[@class='orangehrm-dashboard-widget-header'])[2]");
     }
 
     async verifyWelcomeMessage() {
@@ -56,6 +58,23 @@ class DashboardPage {
     async verifyPieChartVisible() {
         await expect(this.pieChartHeading).toBeVisible();
         await expect(this.pieChart).toBeVisible();
+    }
+
+    async handlePendingSelfReview() {
+        await expect(this.myActionsWidget).toBeVisible();
+
+        const isVisible = await this.pendingSelfReviewLink.isVisible();
+        if (isVisible) {
+            await this.pendingSelfReviewLink.click();
+            await this.verifySelfReviewPage();
+        } else {
+            console.log("No Pending Self Review link is visible for this user.");
+        }
+    }
+
+    async verifySelfReviewPage() {
+        await expect(this.page).toHaveURL("https://opensource-demo.orangehrmlive.com/web/index.php/performance/myPerformanceReview"); // adjust URL pattern if needed
+        await expect(this.page.locator("h6")).toContainText("My Reviews");
     }
 
 }

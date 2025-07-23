@@ -48,3 +48,7 @@ test("TC_DASHBOARD_031 - Settings Icon Functionality", async () => {
 test("TC_DASHBOARD_032 - Pie Chart Display", async () => {
     await dashboard.verifyPieChartVisible();
 });
+
+test("TC_DASHBOARD_033 -Pending Self Review Link", async () => {
+    await dashboard.handlePendingSelfReview();
+});
