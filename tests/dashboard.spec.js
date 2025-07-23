@@ -34,3 +34,8 @@ test("TC_DASHBOARD_009 - Navigation to Admin Page", async () => {
     await dashboard.clickMenuItem('Admin');
     await dashboard.verifyPageHeading('Admin');
 });
+
+test("TC_DASHBOARD_010 - Navigation to PIM Page", async () => {
+    await dashboard.clickMenuItem('PIM');
+    await dashboard.verifyPageHeading('PIM');
+});
