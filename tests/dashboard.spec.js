@@ -4,12 +4,14 @@ import { DashboardPage } from '../pages/Dashboard.js';
 import { LeavePage } from '../pages/Leave.js';
 import { TimePage } from '../pages/Time.js';
 import { RecruitmentPage } from '../pages/Recruitment.js';
+import { MyInfoPage } from '../pages/MyInfo.js';
 
 let dashboard;
 let login;
 let leave;
 let time;
 let recruitment;
+let myInfo;
 
 test.beforeEach(async ({ page }) => {
     dashboard = new DashboardPage(page);
@@ -17,6 +19,7 @@ test.beforeEach(async ({ page }) => {
     leave = new LeavePage(page);
     time = new TimePage(page);
     recruitment = new RecruitmentPage(page);
+    myInfo = new MyInfoPage(page);
     await login.navigate();
     await login.verifySuccessfulllogin();
 });
@@ -38,6 +41,11 @@ test('TC_DASHBOARD_012: Navigation to "Time" Page', async () =>{
 test('TC_DASHBOARD_013: Navigation to "Recruitment" Page', async () =>{
     await recruitment.clickRecruitmentTab();
     await recruitment.verifyRecruitmentPage();
+});
+
+test('TC_DASHBOARD_014: Navigation to "My Info" Page', async () =>{
+    await myInfo.clickMyInfoTab();
+    await myInfo.verifyMyInfoPage();
 });
 
 
