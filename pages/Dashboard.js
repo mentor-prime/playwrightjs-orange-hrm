@@ -11,6 +11,7 @@ class DashboardPage {
         this.helpIcon = this.page.locator('button[title="Help"]');
         this.avatorOnWidget = this.page.locator("img[alt='profile picture']");
         this.widgetTitle = this.page.locator('.oxd-text.oxd-text--p', { hasText: 'Employees on Leave Today' });
+        this.noLeaveMessage = this.page.locator('.oxd-text.oxd-text--p', { hasText: 'No Employees are on Leave Today' });
     }
 
     async verifyWelcomeMessage() {
@@ -40,6 +41,17 @@ class DashboardPage {
     async verifyWidgetTitle() {
         await expect(this.widgetTitle).toBeVisible();
     }
+
+    async verifyEmployeeLeave() {
+        await expect(this.widgetTitle).toBeVisible();
+
+        if (await this.noLeaveMessage.isVisible()) {
+            console.log('No employees are on leave today.');
+        } else {
+            console.log('Some employees are on leave today.');
+        }
+    }
+
 }
 
 module.exports = { DashboardPage };

@@ -41,3 +41,7 @@ test('TC_DASHBOARD_027: "User Avatar/Image Display',async()=>{
 test('TC_DASHBOARD_028: "Widget Title Display',async()=>{
     await dashboard.verifyWidgetTitle();
 });
+
+test('TC_DASHBOARD_029: "Data Display (if employees are on leave)',async()=>{
+    await dashboard.verifyEmployeeLeave();
+});
