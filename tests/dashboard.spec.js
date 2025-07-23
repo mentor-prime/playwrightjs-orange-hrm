@@ -17,6 +17,10 @@ test('TC_DASHBOARD_001: Verify Dashboard Welcome Message', async () => {
     await dashboard.verifyWelcomeMessage();
 });
 
-test('TC_DASHBOARD_019: Navigation to "Buzz" Page', async () => {
+test('TC_DASHBOARD_019: Navigate to "Buzz" Page', async () => {
     await dashboard.navigateToBuzzPage();
+});
+
+test.only('TC_DASHBOARD_020: Navigate to "Assign Leave" Link ', async () => {
+    await dashboard.navigateToAssignLeave();
 });

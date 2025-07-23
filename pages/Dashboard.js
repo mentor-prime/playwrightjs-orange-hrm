@@ -5,6 +5,7 @@ class DashboardPage {
         this.page = page;
         this.welcomeMessage = this.page.locator("img[alt='client brand banner']");
         this.buzzPage = this.page.locator('a:has-text("Buzz")');
+        this.assignLeaveLink = this.page.getByRole('button', { name: 'Assign Leave' });
 
     }
 
@@ -15,6 +16,11 @@ class DashboardPage {
     async navigateToBuzzPage() {
         await this.buzzPage.click();
         await expect(this.page).toHaveURL(/.*buzz/);
+    }
+
+    async navigateToAssignLeave() {
+        await this.assignLeaveLink.click();
+        await expect(this.page).toHaveURL(/.*assignLeave/);
     }
 }
 
