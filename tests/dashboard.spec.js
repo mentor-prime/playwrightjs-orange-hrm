@@ -36,3 +36,9 @@ test("TC_DASHBOARD_024 : Navigate to My Leave Module", async () => {
     await expect(dashboard.myLeave).toBeVisible();
     await expect(dashboard.myLeave).toHaveText('My Leave');
 });
+test("TC_DASHBOARD_025 : Navigate to My TimeSheet Module", async () => {
+
+    await dashboard.navigateToTimeSheet();
+    await dashboard.navigateToMyTimeSheet();
+
+});

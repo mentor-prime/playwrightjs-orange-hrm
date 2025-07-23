@@ -6,9 +6,10 @@ class DashboardPage {
         this.welcomeMessage = this.page.locator("img[alt='client brand banner']");
         this.title = page.getByRole('heading', { name: 'Dashboard', level: 6 });
         this.leaveLink = page.locator('[href*="/web/index.php/leave/viewLeaveModule"]');
-        this.applyLeave= page.getByRole('link', { name: 'Apply' });
-        this.myLeave= page.getByRole('link', { name: 'My Leave' });
-
+        this.applyLeave = page.getByRole('link', { name: 'Apply' });
+        this.myLeave = page.getByRole('link', { name: 'My Leave' });
+        this.timeSheet = page.locator('[href*="/web/index.php/time/viewTimeModule"]');
+        this.myTimeSheet = page.getByRole('heading', { name: '/ Timesheets' });
     }
 
     async verifyWelcomeMessage() {
@@ -24,10 +25,19 @@ class DashboardPage {
     async navigateToApplyLeave() {
         await this.applyLeave.click();
     }
-    async navigateToMyLeave(){
+    async navigateToMyLeave() {
         await this.myLeave.click();
     }
-    
+    async navigateToTimeSheet() {
+        await this.timeSheet.click();
+        await expect(this.timeSheet).toBeVisible();
+        await expect(this.timeSheet).toHaveText('Time');
+    }
+    async navigateToMyTimeSheet() {
+        await this.myTimeSheet.click();
+        await expect(this.myTimeSheet).toBeVisible();
+        await expect(this.myTimeSheet).toHaveText('Timesheets');
+    }
 }
 
 module.exports = { DashboardPage };
