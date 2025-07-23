@@ -21,6 +21,10 @@ test('TC_DASHBOARD_019: Navigate to "Buzz" Page', async () => {
     await dashboard.navigateToBuzzPage();
 });
 
-test.only('TC_DASHBOARD_020: Navigate to "Assign Leave" Link ', async () => {
+test('TC_DASHBOARD_020: Navigate to "Assign Leave" Link ', async () => {
     await dashboard.navigateToAssignLeave();
+});
+
+test('TC_DASHBOARD_021: Verify "Leave List" Link', async () => {
+    await dashboard.navigateToLeaveList();
 });
