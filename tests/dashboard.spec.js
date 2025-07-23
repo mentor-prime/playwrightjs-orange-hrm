@@ -37,3 +37,7 @@ test('TC_DASHBOARD_006: "Help Icon Functionality',async()=>{
 test('TC_DASHBOARD_027: "User Avatar/Image Display',async()=>{
     await dashboard.verifyAvatorOnWidget();
 });
+
+test('TC_DASHBOARD_028: "Widget Title Display',async()=>{
+    await dashboard.verifyWidgetTitle();
+});

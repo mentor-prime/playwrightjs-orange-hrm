@@ -9,7 +9,8 @@ class DashboardPage {
         this.usersDropdownTab = this.page.locator('.oxd-userdropdown-tab');
         this.logoutOption = this.page.locator('a.oxd-userdropdown-link', { hasText: 'Logout' });
         this.helpIcon = this.page.locator('button[title="Help"]');
-        this.avatorOnWidget = this.page.locator("img[alt='profile picture']")
+        this.avatorOnWidget = this.page.locator("img[alt='profile picture']");
+        this.widgetTitle = this.page.locator('.oxd-text.oxd-text--p', { hasText: 'Employees on Leave Today' });
     }
 
     async verifyWelcomeMessage() {
@@ -32,8 +33,12 @@ class DashboardPage {
         await this.helpIcon.click();
     }
 
-    async verifyAvatorOnWidget(){
+    async verifyAvatorOnWidget() {
         await expect(this.avatorOnWidget).toBeVisible();
+    }
+
+    async verifyWidgetTitle() {
+        await expect(this.widgetTitle).toBeVisible();
     }
 }
 
