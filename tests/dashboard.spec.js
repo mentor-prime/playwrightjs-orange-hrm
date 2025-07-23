@@ -45,3 +45,7 @@ test('TC_DASHBOARD_028: "Widget Title Display',async()=>{
 test('TC_DASHBOARD_029: "Data Display (if employees are on leave)',async()=>{
     await dashboard.verifyEmployeeLeave();
 });
+
+test('TC_DASHBOARD_030: "No Data Display (if no employees are on leave)',async()=>{
+    await dashboard.verifyEmployeeLeave();
+});
