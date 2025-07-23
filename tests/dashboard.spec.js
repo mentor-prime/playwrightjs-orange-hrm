@@ -52,3 +52,7 @@ test("TC_DASHBOARD_032 - Pie Chart Display", async () => {
 test("TC_DASHBOARD_033 -Pending Self Review Link", async () => {
     await dashboard.handlePendingSelfReview();
 });
+
+test("TC_DASHBOARD_034 - Candidate to Interview Link", async () => {
+    await dashboard.handleCandidateInterviewLink();
+});

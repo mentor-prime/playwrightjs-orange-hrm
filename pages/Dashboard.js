@@ -14,6 +14,7 @@ class DashboardPage {
         this.pieChartHeading = this.page.locator("//p[normalize-space()='Employee Distribution by Sub Unit']");
         this.pendingSelfReviewLink = this.page.locator("//p[normalize-space()='(1) Pending Self Review']");
         this.myActionsWidget = this.page.locator("(//div[@class='orangehrm-dashboard-widget-header'])[2]");
+        this.candidateInterviewLink = this.page.locator("//p[normalize-space()='(1) Candidate to Interview']");
     }
 
     async verifyWelcomeMessage() {
@@ -75,6 +76,23 @@ class DashboardPage {
     async verifySelfReviewPage() {
         await expect(this.page).toHaveURL("https://opensource-demo.orangehrmlive.com/web/index.php/performance/myPerformanceReview"); // adjust URL pattern if needed
         await expect(this.page.locator("h6")).toContainText("My Reviews");
+    }
+
+    async handleCandidateInterviewLink() {
+        await expect(this.myActionsWidget).toBeVisible();
+
+        const isVisible = await this.candidateInterviewLink.isVisible();
+        if (isVisible) {
+            await this.candidateInterviewLink.click();
+            await this.verifyCandidateInterviewPage();
+        } else {
+            console.log("No 'Candidate to Interview' link is visible for this user.");
+        }
+    }
+
+    async verifyCandidateInterviewPage() {
+        await expect(this.page).toHaveURL("https://opensource-demo.orangehrmlive.com/web/index.php/recruitment/viewCandidates?statusId=4");
+        await expect(this.page.locator("a.oxd-topbar-body-nav-tab-item", { hasText: "Candidates" })).toBeVisible();
     }
 
 }
