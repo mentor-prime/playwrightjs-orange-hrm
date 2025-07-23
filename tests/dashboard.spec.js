@@ -42,3 +42,8 @@ test("TC_DASHBOARD_025 : Navigate to My TimeSheet Module", async () => {
     await dashboard.navigateToMyTimeSheet();
 
 });
+test.only("TC_DASHBOARD_026 : Navigate to Buzz Module ", async () => {
+    await dashboard.navigateToBuzz();
+    await dashboard.navigateToRecentPost();
+
+})

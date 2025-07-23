@@ -10,6 +10,8 @@ class DashboardPage {
         this.myLeave = page.getByRole('link', { name: 'My Leave' });
         this.timeSheet = page.locator('[href*="/web/index.php/time/viewTimeModule"]');
         this.myTimeSheet = page.getByRole('heading', { name: '/ Timesheets' });
+        this.buzz = page.locator('[href*="/web/index.php/buzz/viewBuzz"]');
+        this.recentpost = page.locator('.oxd-button.oxd-button--medium.oxd-button--label-warn.orangehrm-post-filters-button')
     }
 
     async verifyWelcomeMessage() {
@@ -37,6 +39,15 @@ class DashboardPage {
         await this.myTimeSheet.click();
         await expect(this.myTimeSheet).toBeVisible();
         await expect(this.myTimeSheet).toHaveText('Timesheets');
+    }
+    async navigateToBuzz() {
+        await this.buzz.click();
+        await expect(this.buzz).toBeVisible();
+        await expect(this.buzz).toHaveText('Buzz');
+    }
+    async navigateToRecentPost() {
+        await this.recentpost.click();
+        await expect(this.recentpost).toBeVisible();
     }
 }
 
