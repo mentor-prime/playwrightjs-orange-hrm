@@ -8,6 +8,8 @@ class DashboardPage {
         this.assertSearchInput = this.page.locator(".oxd-main-menu-item");
         this.activeMenu = this.page.locator(".oxd-main-menu-item.active");
         this.pageHeading = this.page.locator(".oxd-text.oxd-text--h6.oxd-topbar-header-breadcrumb-module");
+        this.widgetSettingsIcon = this.page.locator(".oxd-icon.bi-gear-fill.orangehrm-leave-card-icon");
+        this.widgetSettingsMenu =this.page.locator(".oxd-input-group.oxd-input-field-bottom-space");
     }
 
     async verifyWelcomeMessage() {
@@ -38,7 +40,16 @@ class DashboardPage {
 
     async verifyPageHeading(expectedHeading) {
         await expect(this.pageHeading).toHaveText(expectedHeading);
-}
+    }
+
+    async clickWidgetSettingsIcon() {
+        await expect(this.widgetSettingsIcon).toBeVisible();
+        await this.widgetSettingsIcon.click();
+    }
+
+    async verifySettingsMenuVisible() {
+        await expect(this.widgetSettingsMenu).toBeVisible();
+    }
 
 }
 

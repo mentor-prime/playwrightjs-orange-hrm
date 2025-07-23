@@ -39,3 +39,8 @@ test("TC_DASHBOARD_010 - Navigation to PIM Page", async () => {
     await dashboard.clickMenuItem('PIM');
     await dashboard.verifyPageHeading('PIM');
 });
+
+test("TC_DASHBOARD_031 - Settings Icon Functionality", async () => {
+    await dashboard.clickWidgetSettingsIcon();
+    await dashboard.verifySettingsMenuVisible();
+});
