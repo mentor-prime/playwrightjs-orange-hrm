@@ -16,3 +16,7 @@ test.beforeEach(async ({ page }) => {
 test('TC_DASHBOARD_001: Verify Dashboard Welcome Message', async () => {
     await dashboard.verifyWelcomeMessage();
 });
+
+test.only('TC_DASHBOARD_019: Navigation to "Buzz" Page', async () => {
+    await dashboard.navigateToBuzzPage();
+});
