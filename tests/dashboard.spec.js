@@ -23,4 +23,8 @@ test("TC_DASHBOARD_023 : Navigate to Leave Module", async () => {
     await dashboard.navigateToLeave();
     await expect(dashboard.leaveLink).toBeVisible();
     await expect(dashboard.leaveLink).toHaveText('Leave');
+    await dashboard.navigateToApplyLeave();
+    await expect(dashboard.applyLeave).toBeVisible();
+    await expect(dashboard.applyLeave).toHaveText('Apply');
+
 });

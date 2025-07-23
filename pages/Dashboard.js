@@ -6,6 +6,7 @@ class DashboardPage {
         this.welcomeMessage = this.page.locator("img[alt='client brand banner']");
         this.title = page.getByRole('heading', { name: 'Dashboard', level: 6 });
         this.leaveLink = page.locator('[href*="/web/index.php/leave/viewLeaveModule"]');
+        this.applyLeave= page.getByRole('link', { name: 'Apply' })
     }
 
     async verifyWelcomeMessage() {
@@ -17,6 +18,9 @@ class DashboardPage {
     }
     async navigateToLeave() {
         await this.leaveLink.click();
+    }
+    async navigateToApplyLeave() {
+        await this.applyLeave.click();
     }
     
 }
