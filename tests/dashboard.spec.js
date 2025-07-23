@@ -18,14 +18,19 @@ test('TC_DASHBOARD_001: Verify Dashboard Welcome Message', async () => {
     await dashboard.verifyWelcomeMessage();
 });
 
-test('TC_DASHBOARD_007 - Search Field Functionality',async()=>{
+test('TC_DASHBOARD_007 - Search Field Functionality', async () => {
     await dashboard.clickSearchField();
     await dashboard.typeInSearchField('Dashboard');
     await dashboard.verifySearchInput('Dashboard');
 
 });
 
-test('TC_DASHBOARD_008 - "Dashboard" Menu Item Active State',async ()=>{
+test('TC_DASHBOARD_008 - "Dashboard" Menu Item Active State', async () => {
     await dashboard.clickMenuItem('Admin');
     await dashboard.verifyMenuItemIsActive('Admin');
+});
+
+test("TC_DASHBOARD_009 - Navigation to Admin Page", async () => {
+    await dashboard.clickMenuItem('Admin');
+    await dashboard.verifyPageHeading('Admin');
 });
