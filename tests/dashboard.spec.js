@@ -24,3 +24,8 @@ test('TC_DASHBOARD_007 - Search Field Functionality',async()=>{
     await dashboard.verifySearchInput('Dashboard');
 
 });
+
+test('TC_DASHBOARD_008 - "Dashboard" Menu Item Active State',async ()=>{
+    await dashboard.clickMenuItem('Admin');
+    await dashboard.verifyMenuItemIsActive('Admin');
+});
