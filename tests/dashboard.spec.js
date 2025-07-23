@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage.js';
 import { DashboardPage } from '../pages/Dashboard.js';
 import { Users } from '../test-data/logindata.js';
+import { AdminUserManagementPage } from '../pages/AdminUserManagement.js';
 
 let dashboard;
 let login;
@@ -15,4 +16,11 @@ test.beforeEach(async ({ page }) => {
 
 test('TC_DASHBOARD_001: Verify Dashboard Welcome Message', async () => {
     await dashboard.verifyWelcomeMessage();
+});
+
+test('TC_DASHBOARD_007 - Search Field Functionality',async()=>{
+    await dashboard.clickSearchField();
+    await dashboard.typeInSearchField('Dashboard');
+    await dashboard.verifySearchInput('Dashboard');
+
 });

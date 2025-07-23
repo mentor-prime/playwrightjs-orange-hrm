@@ -4,11 +4,24 @@ class DashboardPage {
     constructor(page) {
         this.page = page;
         this.welcomeMessage = this.page.locator("img[alt='client brand banner']");
+        this.searchField = this.page.locator("input[placeholder='Search']");
+        this.assertSearchInput = this.page.locator(".oxd-main-menu-item");
     }
 
     async verifyWelcomeMessage() {
         await expect(this.welcomeMessage).toBeVisible();
     }
+
+    async clickSearchField(){
+        await this.searchField.click();
+    }
+    async typeInSearchField(value){
+        await this.searchField.fill(value);
+    }
+    async verifySearchInput(expectedText) {
+        await expect(this.assertSearchInput).toContainText(expectedText);
+}
+
 }
 
 module.exports = { DashboardPage };
