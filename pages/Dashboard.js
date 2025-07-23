@@ -7,6 +7,7 @@ class DashboardPage {
         this.buzzPage = this.page.locator('a:has-text("Buzz")');
         this.assignLeaveLink = this.page.getByRole('button', { name: 'Assign Leave' });
         this.leaveListLink = this.page.getByRole('button', { name: 'Leave List' });
+        this.timesheetLink = this.page.getByRole('button', { name: 'Timesheets' });
     }
 
     async verifyWelcomeMessage() {
@@ -26,6 +27,11 @@ class DashboardPage {
     async navigateToLeaveList() {
         await this.leaveListLink.click();
         await expect(this.page).toHaveURL(/.*viewLeaveList/);
+    }
+
+    async navigateToTimesheet() {
+        await this.timesheetLink.click();
+        await expect(this.page).toHaveURL(/.*viewEmployeeTimesheet/);
     }
 
 }
