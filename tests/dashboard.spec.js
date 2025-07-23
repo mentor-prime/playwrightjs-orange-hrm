@@ -44,3 +44,7 @@ test("TC_DASHBOARD_031 - Settings Icon Functionality", async () => {
     await dashboard.clickWidgetSettingsIcon();
     await dashboard.verifySettingsMenuVisible();
 });
+
+test("TC_DASHBOARD_032 - Pie Chart Display", async () => {
+    await dashboard.verifyPieChartVisible();
+});
