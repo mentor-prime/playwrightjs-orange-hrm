@@ -51,21 +51,33 @@ class AdminOrganizationPage {
         await this.saveButton.click();
     }
 
-    async verifyInputValidationRequiredFields(orgName = '', address1 = '', address2 = '', city = '', state = '', zip = '', phone = '', fax = '', email = '') {
-        await this.editToggleOnADminOrg.check();
-        await this.editOrganizationName.fill(orgName);
-        await this.phoneField.fill(phone);
-        await this.faxField.fill(fax);
-        await this.editemailField.fill(email);
-        await this.editAddress1Field.fill(address1);
-        await this.editAddress2Field.fill(address2);
-        await this.editCityField.fill(city);
-        await this.editState.fill(state);
-        await this.editZip.fill(zip);
-        await this.page.locator('div.oxd-select-text-input').click();
-        await this.page.locator('div[role="option"]', { hasText: 'Benin' }).click();
-        await this.saveButton.click();
-    }
+    async enableEditMode() {
+    await this.editToggleOnADminOrg.check();
+}
+
+async fillBasicOrgDetails(orgName, phone, fax, email) {
+    await this.editOrganizationName.fill(orgName);
+    await this.phoneField.fill(phone);
+    await this.faxField.fill(fax);
+    await this.editemailField.fill(email);
+}
+
+async fillAddressDetails(address1, address2, city, state, zip) {
+    await this.editAddress1Field.fill(address1);
+    await this.editAddress2Field.fill(address2);
+    await this.editCityField.fill(city);
+    await this.editState.fill(state);
+    await this.editZip.fill(zip);
+}
+
+async selectCountry(country) {
+    await this.page.locator('div.oxd-select-text-input').click();
+    await this.page.locator('div[role="option"]', { hasText: country }).click();
+}
+
+async clickSaveButton() {
+    await this.saveButton.click();
+}
 
     async verifyErrorMessage() {
         await expect(this.errorMessage).toHaveText(/Required|Expected format: admin@example\.com/);
