@@ -23,3 +23,12 @@ test('Admin Organization - Select Organization Item', async () => {
     await adminOrganization.verifyOrganizationName();
 
 })
+
+test.only('TC_ADMIN_ORGANZATION_014: Update Address Information ', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('General Information');
+    await adminOrganization.verifyOrganizationName();
+    await adminOrganization.verifyUpdatingAddressInformation();
+
+})
