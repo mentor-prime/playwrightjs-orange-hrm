@@ -29,6 +29,35 @@ test('TC_LOGIN_003: Invalid Login - Incorrect Password', async () => {
     await login.getErrorMessage()
 });
 
+test('TC_LOGIN_004: Invalid Login - Both Incorrect', async () => {
+    await login.enterUsername(Users.inValidUsername);
+    await login.enterPassword(Users.inValidPassword);
+    await login.clickLoginButton();
+    await login.getErrorMessage();
+});
+
+test('TC_LOGIN_005: Empty Username Field', async () => {
+    await login.enterUsername(Users.emptyUsername);
+    await login.enterPassword(Users.inValidPassword);
+    await login.clickLoginButton();
+    await login.verifyRequiredFieldForField('username');
+});
+
+test('TC_LOGIN_006: Empty Password Field', async () => {
+    await login.enterUsername(Users.username);
+    await login.enterPassword(Users.emptyPassword);
+    await login.clickLoginButton();
+    await login.verifyRequiredFieldForField('password');
+});
+
+test('TC_LOGIN_007: Both fields Empty', async () => {
+    await login.enterUsername(Users.emptyUsername);
+    await login.enterPassword(Users.emptyPassword);
+    await login.clickLoginButton();
+    await login.verifyRequiredFieldForField('username');
+    await login.verifyRequiredFieldForField('password');
+});
+
 test('TC_LOGIN_008: "Forgot your password?" Link Functionality', async() =>{
     await login.clickOnForgetPasswordLink();
     await login.verifyForgetPasswordPage();

@@ -6,7 +6,22 @@ class AdminOrganizationPage {
         this.page = page;
         this.organizationDropDown = this.page.locator('span.oxd-topbar-body-nav-tab-item:has-text("Organization")')
         this.organizationName = page.locator('.oxd-label.oxd-input-field-required');
+        this.employeeCountText = page.locator('p.no-of-employees-value');
+        this.registrationNumber = page.locator('div.oxd-grid-item:has(label:text("Registration Number")) input');
+        this.taxIdField = this.page.locator('div.oxd-grid-item:has(label:text("Tax ID")) input');
+        this.editToggleOnADminOrg = this.page.locator('input[type="checkbox"]');
+        this.phone = this.page.locator("input[modelmodifiers='[object Object]']");
+        this.fax = this.page.locator('input[name="fax"]');
+        this.email = this.page.locator('input[placeholder="Email"]')
         this.generalInfoEditToggle = page.locator(".oxd-switch-input.oxd-switch-input--active.--label-left");
+        this.phoneField = page.locator("input[modelmodifiers='[object Object]']");
+        this.faxField = page.locator("(//input[@class='oxd-input oxd-input--active'])[6]");
+        this.saveButton = page.getByRole('button', { name: 'Save' });
+        this.organizationLocationField = page.locator("div[class='oxd-grid-3 orangehrm-full-width-grid'] div:nth-child(1) div:nth-child(1) div:nth-child(2) input:nth-child(1)");
+        this.locationSearchButton = page.getByRole('button', { name: 'Search' });
+        this.recordFound = page.locator("//span[normalize-space()='(1) Record Found']");
+        this.locationCity = page.locator("(//input[@class='oxd-input oxd-input--active'])[3]");
+        this.noRecordFound = page.locator("//span[normalize-space()='No Records Found']");
         this.saveButton = page.getByRole('button', { name: 'Save' });
         this.noOfEmployee = page.locator('.no-of-employees-value');
         this.successToast = page.locator('.oxd-toast-content');
@@ -34,7 +49,7 @@ class AdminOrganizationPage {
     async clickTopMenu(menuItemText) {
         await this.page.locator(`nav[role='navigation'] li:has-text("${menuItemText}")`).click();
     }
-
+  
     async clickOrganization() {
         await this.organizationDropDown.click();
     }
@@ -42,6 +57,73 @@ class AdminOrganizationPage {
     async verifyOrganizationName() {
         await expect(this.organizationName).toBeVisible();
     }
+    async getEmployeeCount() {
+        const countText = await this.employeeCountText.textContent();
+        const count = parseInt(countText.trim(), 10);
+        return count;
+    }
+    async verifyRegistrationNumberIsDisplayed() {
+        await expect(this.registrationNumber).toBeVisible();
+    }
+    async verifyTaxIdValue() {
+        await this.editToggleOnADminOrg.click();
+        const taxIdValue = await this.taxIdField.inputValue();
+        const taxID = parseInt(taxIdValue.trim(), 10);
+        return taxID;
+    }
+    async verifyContactFields() {
+        await this.editToggleOnADminOrg.click();
+        const phoneValue = await this.phone.inputValue();
+        const phoneNo = parseInt(phoneValue.trim(), 10);
+        
+        const faxValue = await this.fax.inputValue();
+        const faxNo = parseInt(faxValue.trim(),10);
+        
+        return phoneNo, faxNo;
+        
+    }
+
+    async clickEditToggle() {
+        await this.generalInfoEditToggle.click();
+    }
+    async clickAndEnterPhoneNum(value) {
+        await this.phoneField.fill(value);
+    }
+    async clickAndEnterFaxNum(num) {
+        await this.faxField.fill(num);
+    }
+    async clickSaveButton() {
+        await this.saveButton.click();
+    }
+    async EnterLocationName(value) {
+        await this.organizationLocationField.fill(value);
+    }
+    async clickSearchButton() {
+        await this.locationSearchButton.click();
+    }
+
+    async EnterLocationCity(value) {
+        await this.locationCity.fill(value);
+    }
+
+    async getRecordCount() {
+        const text = await this.recordFound.textContent().catch(() => null);
+        const match = text?.match(/\d+/);
+        const count = match ? +match[0] : 0;
+
+        if (count > 0) {
+            console.log(`Record count found: ${count}`);
+        } else {
+            console.log("No Records Found");
+        }
+
+        return count;
+    }
+
+    async isNoRecordFoundVisible() {
+         await this.noRecordFound.isVisible();
+    }
+
     async verifyFieldVisibilityByLabel(labelText) {
         const labelLocator = this.page.locator(`.oxd-input-group:has-text("${labelText}")`);
         await expect(labelLocator).toBeVisible();
