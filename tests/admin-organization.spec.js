@@ -52,3 +52,12 @@ test('TC_ADMIN_ORGANZATION_020 - Search by Non-Existing Location Name', async ()
     await adminOrganization.clickSearchButton();
     await adminOrganization.isNoRecordFoundVisible();
 });
+
+test('TC_ADMIN_ORGANZATION_021 - Search by City', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('Locations');
+    await adminOrganization.EnterLocationCity('new york');
+    await adminOrganization.clickSearchButton();
+    await adminOrganization.getRecordCount();
+});
