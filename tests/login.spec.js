@@ -58,3 +58,22 @@ test('TC_LOGIN_007: Both fields Empty', async () => {
     await login.verifyRequiredFieldForField('password');
 });
 
+test('TC_LOGIN_008: "Forgot your password?" Link Functionality', async() =>{
+    await login.clickOnForgetPasswordLink();
+    await login.verifyForgetPasswordPage();
+});
+
+test('TC_LOGIN_009: Logo Display', async()=>{
+    await login.verifyLogoOnLoginPage();
+});
+
+test('TC_LOGIN_010: Password Field Obscurity', async() =>{
+    await login.enterPassword(Users.password);
+    await login.verifyPasswordMasked();
+});
+
+test(' TC_LOGIN_011: Cross Browser', async () =>{
+    // npx playwright test -g "TC_LOGIN_011: Cross Browser" --headed --browser=chromium
+    // npx playwright test -g "TC_LOGIN_011: Cross Browser" --headed --browser=firefox
+    // npx playwright test -g "TC_LOGIN_011: Cross Browser" --headed --browser=webkit
+})
