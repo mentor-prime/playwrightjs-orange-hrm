@@ -26,13 +26,16 @@ class AdminOrganizationPage {
         console.log(`Label "${labelText}" is visible.`);
 
         let fieldLocator;
+
         if (labelText === "Country") {
             fieldLocator = this.page.locator('div.oxd-select-text-input');
         } else {
-            fieldLocator = labelLocator.locator('input[disabled]');
+            fieldLocator = labelLocator.locator('input[disabled], textarea[disabled]');
         }
+
         await expect(fieldLocator).toBeVisible();
     }
+
 }
 
 module.exports = { AdminOrganizationPage };

@@ -25,7 +25,7 @@ test('Admin Organization - Select Organization Item', async () => {
 
 })
 
-test('TC_ADMIN_ORGANZATION_006: Address Information Display', async () => {
+test('TC_ADMIN_ORGANZATION_006: Verify Visibility of Address Information Fields', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Organization');
     await adminOrganization.selectDropDownItem('General Information');
@@ -35,4 +35,11 @@ test('TC_ADMIN_ORGANZATION_006: Address Information Display', async () => {
     await adminOrganization.verifyFieldVisibilityByLabel("State/Province");
     await adminOrganization.verifyFieldVisibilityByLabel("Zip/Postal Code");
     await adminOrganization.verifyFieldVisibilityByLabel("Country");
+});
+
+test('TC_ADMIN_ORGANZATION_007: Verify Visibility of Notes Fields', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('General Information');
+    await adminOrganization.verifyFieldVisibilityByLabel("Notes");
 });
