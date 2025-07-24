@@ -51,30 +51,23 @@ class AdminOrganizationPage {
     }
 
     async verifyInputValidationRequiredFields(orgName = '', address1 = '', address2 = '', city = '', state = '', zip = '', phone = '', fax = '') {
-    await this.editToggleOnADminOrg.check();
-    await this.editOrganizationName.fill(orgName);
-    await this.phoneField.fill(phone);
-    await this.faxField.fill(fax);
-    await this.editAddress1Field.fill(address1);
-    await this.editAddress2Field.fill(address2);
-    await this.editCityField.fill(city);
-    await this.editState.fill(state);
-    await this.editZip.fill(zip);
-    await this.page.locator('div.oxd-select-text-input').click();
-    await this.page.locator('div[role="option"]', { hasText: 'Benin' }).click();
-    await this.saveButton.click();
-}
-
-async verifyErrorMessage() {
-    await expect(this.errorMessage).toHaveText('Required');
-}
-
+        await this.editToggleOnADminOrg.check();
+        await this.editOrganizationName.fill(orgName);
+        await this.phoneField.fill(phone);
+        await this.faxField.fill(fax);
+        await this.editAddress1Field.fill(address1);
+        await this.editAddress2Field.fill(address2);
+        await this.editCityField.fill(city);
+        await this.editState.fill(state);
+        await this.editZip.fill(zip);
+        await this.page.locator('div.oxd-select-text-input').click();
+        await this.page.locator('div[role="option"]', { hasText: 'Benin' }).click();
+        await this.saveButton.click();
+    }
 
     async verifyErrorMessage() {
         await expect(this.errorMessage).toHaveText('Required');
     }
-
-
 }
 
 module.exports = { AdminOrganizationPage };
