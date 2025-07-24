@@ -9,6 +9,8 @@ class LoginPage {
         this.passwordInput = this.page.locator('input[name="password"]');
         this.loginButton = this.page.locator('button[type="submit"]');
         this.errorMessage = this.page.locator('.oxd-text.oxd-text--p.oxd-alert-content-text');
+        this.forgetPasswordLink = this.page.locator('.oxd-text.oxd-text--p.orangehrm-login-forgot-header');
+        this.logo = this.page.getByAltText('company-branding');
     }
 
     async navigate() {
@@ -32,6 +34,17 @@ class LoginPage {
         await this.passwordInput.fill(Users.password);
         await this.loginButton.click();
     }
-
+    async clickOnForgetPasswordLink(){
+        await this.forgetPasswordLink.click();
+    }
+    async verifyForgetPasswordPage(){
+        await expect(this.page.url()).toBe('https://opensource-demo.orangehrmlive.com/web/index.php/auth/requestPasswordResetCode')
+    }
+     async verifyLogoOnLoginPage(){
+        await expect(this.logo).toBeVisible();
+    }
+     async verifyPasswordMasked(){
+        await expect(this.passwordInput).toHaveAttribute('type', 'password')
+    }    
 }
 module.exports = { LoginPage };
