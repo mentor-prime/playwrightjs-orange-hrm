@@ -10,7 +10,9 @@ class AdminOrganizationPage {
         this.registrationNumber = page.locator('div.oxd-grid-item:has(label:text("Registration Number")) input');
         this.taxIdField = this.page.locator('div.oxd-grid-item:has(label:text("Tax ID")) input');
         this.editToggleOnADminOrg = this.page.locator('input[type="checkbox"]');
-    
+        this.phone = this.page.locator("input[modelmodifiers='[object Object]']");
+        this.fax = this.page.locator('input[name="fax"]');
+        this.email = this.page.locator('input[placeholder="Email"]')
     }
 
     async  selectDropDownItem( itemText) {
@@ -39,6 +41,18 @@ class AdminOrganizationPage {
         const taxID = parseInt(taxIdValue.trim(), 10);
         return taxID;
     }
+    async verifyContactFields() {
+        await this.editToggleOnADminOrg.click();
+        const phoneValue = await this.phone.inputValue();
+        const phoneNo = parseInt(phoneValue.trim(), 10);
+        
+        const faxValue = await this.fax.inputValue();
+        const faxNo = parseInt(faxValue.trim(),10);
+        
+        return phoneNo, faxNo;
+        
+    }
+
 
 }
 

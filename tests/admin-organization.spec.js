@@ -50,3 +50,13 @@ test('TC_ADMIN_ORGANZATION_004: Tax ID Display', async () => {
     console.log(`TaxID: ${TaxID}`);
 });
 
+test('TC_ADMIN_ORGANZATION_005: Address Information Display', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('General Information');
+    const phoneNo = await adminOrganization.verifyContactFields();
+    await adminOrganization.verifyContactFields();
+    console.log(`phone: ${phoneNo}`);
+    //console.log(`fax: ${faxNo}`);
+});
+
