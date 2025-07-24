@@ -41,3 +41,12 @@ test('TC_ADMIN_ORGANZATION_015: Update Note Information ', async () => {
     await adminOrganization.verifyUpdatingNoteField();
     
 })
+
+test('TC_ADMIN_ORGANZATION_016: Input Validation - Required Fields ', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('General Information');
+    await adminOrganization.verifyOrganizationName();
+    await adminOrganization.verifyInputValidationRequiredFields(' ',' ',' ',' ',' ',' ',' ',' ');
+    await adminOrganization.verifyErrorMessage();
+})

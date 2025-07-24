@@ -7,6 +7,7 @@ class AdminOrganizationPage {
         this.organizationDropDown = this.page.locator('span.oxd-topbar-body-nav-tab-item:has-text("Organization")')
         this.organizationName = page.locator('.oxd-label.oxd-input-field-required');
         this.editToggleOnADminOrg = this.page.locator('input[type="checkbox"]');
+        this.editOrganizationName = this.page.locator('input.oxd-input').nth(0);
         this.editAddress1Field = this.page.locator('.oxd-input.oxd-input--active').nth(2);
         this.editAddress2Field = this.page.locator('.oxd-input.oxd-input--active').nth(3);
         this.editCityField = this.page.locator('.oxd-input.oxd-input--active').nth(4);
@@ -15,6 +16,9 @@ class AdminOrganizationPage {
         this.countryDropdownOption = (country) => this.page.locator(`div[role="listbox"] >> text=${country}`);
         this.saveButton = page.getByRole('button', { name: 'Save' });
         this.editNoteField = this.page.locator('.oxd-textarea oxd-textarea--active oxd-textarea--resize-vertical');
+        this.phoneField = page.locator("input[modelmodifiers='[object Object]']");
+        this.faxField = page.locator("(//input[@class='oxd-input oxd-input--active'])[6]");
+        this.errorMessage = this.page.locator('span.oxd-input-field-error-message');
     }
 
     async selectDropDownItem(itemText) {
@@ -40,11 +44,36 @@ class AdminOrganizationPage {
         await this.countryDropdownOption('Benin').click();
         await this.saveButton.click();
     }
-    async verifyUpdatingNoteField(){
+    async verifyUpdatingNoteField() {
         await this.editToggleOnADminOrg.check();
         await this.editNoteField.fill('Hi there');
         await this.saveButton.click();
     }
+
+    async verifyInputValidationRequiredFields(orgName = '', address1 = '', address2 = '', city = '', state = '', zip = '', phone = '', fax = '') {
+    await this.editToggleOnADminOrg.check();
+    await this.editOrganizationName.fill(orgName);
+    await this.phoneField.fill(phone);
+    await this.faxField.fill(fax);
+    await this.editAddress1Field.fill(address1);
+    await this.editAddress2Field.fill(address2);
+    await this.editCityField.fill(city);
+    await this.editState.fill(state);
+    await this.editZip.fill(zip);
+    await this.page.locator('div.oxd-select-text-input').click();
+    await this.page.locator('div[role="option"]', { hasText: 'Benin' }).click();
+    await this.saveButton.click();
+}
+
+async verifyErrorMessage() {
+    await expect(this.errorMessage).toHaveText('Required');
+}
+
+
+    async verifyErrorMessage() {
+        await expect(this.errorMessage).toHaveText('Required');
+    }
+
 
 }
 
