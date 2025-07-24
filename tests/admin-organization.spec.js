@@ -24,6 +24,43 @@ test('Admin Organization - Select Organization Item', async () => {
     await adminOrganization.verifyOrganizationName();
 })
 
+test('TC_ADMIN_ORGANZATION_018 - Input Validation - Numeric Fields', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('General Information');
+    await adminOrganization.verifyOrganizationName();
+    await adminOrganization.clickEditToggle();
+    await adminOrganization.clickAndEnterPhoneNum('32512551658');
+    await adminOrganization.clickAndEnterFaxNum('300016');
+    await adminOrganization.clickSaveButton();
+});
+
+test('TC_ADMIN_ORGANZATION_019 - Search by Existing Location Name', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('Locations');
+    await adminOrganization.EnterLocationName('new york');
+    await adminOrganization.clickSearchButton();
+    await adminOrganization.getRecordCount();
+});
+
+test('TC_ADMIN_ORGANZATION_020 - Search by Non-Existing Location Name', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('Locations');
+    await adminOrganization.EnterLocationName('non existing');
+    await adminOrganization.clickSearchButton();
+    await adminOrganization.isNoRecordFoundVisible();
+});
+
+test('TC_ADMIN_ORGANZATION_021 - Search by City', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('Locations');
+    await adminOrganization.EnterLocationCity('new york');
+    await adminOrganization.clickSearchButton();
+    await adminOrganization.getRecordCount();
+
 test('TC_ADMIN_ORGANZATION_006: Verify Visibility of Address Information Fields', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Organization');
