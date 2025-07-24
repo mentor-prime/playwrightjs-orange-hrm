@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage.js';
 import { AdminOrganizationPage } from '../pages/AdminOrganization.js';
 import { AdminUserManagementPage } from '../pages/AdminUserManagement.js';
+import { time } from 'console';
 
 let login;
 let adminOrganization;
@@ -23,3 +24,15 @@ test('Admin Organization - Select Organization Item', async () => {
     await adminOrganization.verifyOrganizationName();
 
 })
+
+test('TC_ADMIN_ORGANZATION_006: Address Information Display', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('General Information');
+    await adminOrganization.verifyFieldVisibilityByLabel("Address Street 1");
+    await adminOrganization.verifyFieldVisibilityByLabel("Address Street 2");
+    await adminOrganization.verifyFieldVisibilityByLabel("City");
+    await adminOrganization.verifyFieldVisibilityByLabel("State/Province");
+    await adminOrganization.verifyFieldVisibilityByLabel("Zip/Postal Code");
+    await adminOrganization.verifyFieldVisibilityByLabel("Country");
+});
