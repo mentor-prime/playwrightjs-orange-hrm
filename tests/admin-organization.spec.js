@@ -22,4 +22,15 @@ test('Admin Organization - Select Organization Item', async () => {
     await adminOrganization.selectDropDownItem('General Information');
     await adminOrganization.verifyOrganizationName();
 
-})
+});
+
+test('TC_ADMIN_ORGANZATION_002: Number of Employees Display', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('General Information');
+    const employeeCount = await adminOrganization.getEmployeeCount();
+    console.log(`Number of Employees: ${employeeCount}`);
+
+    expect(employeeCount).toBeGreaterThan(0);
+
+});
