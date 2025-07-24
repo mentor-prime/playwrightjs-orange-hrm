@@ -18,8 +18,6 @@ let performance;
 let directory;
 let maintenance;
 let claim;
-let dashboard;
-let login;
 let leave;
 let time;
 let recruitment;
@@ -30,6 +28,7 @@ test.beforeEach(async ({ page }) => {
     login = new LoginPage(page);
     leave = new LeavePage(page);
     time = new TimePage(page);
+    claim = new ClaimPage(page);
     recruitment = new RecruitmentPage(page);
     myInfo = new MyInfoPage(page);
     performance = new PerformancePage(page);

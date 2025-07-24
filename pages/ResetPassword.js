@@ -43,7 +43,7 @@ class ResetPasswordPage {
 
     async verifyResetPasswordTitle() {
         await expect(this.resetPasswordTitle).toHaveText('Reset Password');
-
+    }
     async verifyUserNameField(){
       await expect(this.userNameInput).toBeVisible();
     }

@@ -178,6 +178,7 @@ class AdminOrganizationPage {
         console.log(`Field with label "${labelText}" is Editable.`);
         await fieldLocator.fill(data);
         console.log('data:', data);
+    }
 
     async verifyUpdatingAddressInformation() {
         await this.editToggleOnADminOrg.check();
