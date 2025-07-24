@@ -8,6 +8,8 @@ class AdminOrganizationPage {
         this.organizationName = page.locator('.oxd-label.oxd-input-field-required');
         this.employeeCountText = page.locator('p.no-of-employees-value');
         this.registrationNumber = page.locator('div.oxd-grid-item:has(label:text("Registration Number")) input');
+        this.taxIdField = this.page.locator('div.oxd-grid-item:has(label:text("Tax ID")) input');
+        this.editToggleOnADminOrg = this.page.locator('input[type="checkbox"]');
     
     }
 
@@ -31,7 +33,12 @@ class AdminOrganizationPage {
     async verifyRegistrationNumberIsDisplayed() {
         await expect(this.registrationNumber).toBeVisible();
     }
-
+    async verifyTaxIdValue() {
+        await this.editToggleOnADminOrg.click();
+        const taxIdValue = await this.taxIdField.inputValue();
+        const taxID = parseInt(taxIdValue.trim(), 10);
+        return taxID;
+    }
 
 }
 

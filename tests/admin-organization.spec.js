@@ -41,3 +41,12 @@ test('TC_ADMIN_ORGANZATION_003: Registration Number Display', async () => {
     await adminOrganization.selectDropDownItem('General Information');
     await adminOrganization.verifyRegistrationNumberIsDisplayed();
 });
+
+test('TC_ADMIN_ORGANZATION_004: Tax ID Display', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('General Information');
+    const TaxID = await adminOrganization.verifyTaxIdValue();
+    console.log(`TaxID: ${TaxID}`);
+});
+
