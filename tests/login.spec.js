@@ -36,3 +36,52 @@ test('TC_LOGIN_012: Verify Social Media Icons', async () => {
     test.setTimeout(60_000);
     await login.verifysocialMediaIcons();
 });
+
+test('TC_LOGIN_004: Invalid Login - Both Incorrect', async () => {
+    await login.enterUsername(Users.inValidUsername);
+    await login.enterPassword(Users.inValidPassword);
+    await login.clickLoginButton();
+    await login.getErrorMessage();
+});
+
+test('TC_LOGIN_005: Empty Username Field', async () => {
+    await login.enterUsername(Users.emptyUsername);
+    await login.enterPassword(Users.inValidPassword);
+    await login.clickLoginButton();
+    await login.verifyRequiredFieldForField('username');
+});
+
+test('TC_LOGIN_006: Empty Password Field', async () => {
+    await login.enterUsername(Users.username);
+    await login.enterPassword(Users.emptyPassword);
+    await login.clickLoginButton();
+    await login.verifyRequiredFieldForField('password');
+});
+
+test('TC_LOGIN_007: Both fields Empty', async () => {
+    await login.enterUsername(Users.emptyUsername);
+    await login.enterPassword(Users.emptyPassword);
+    await login.clickLoginButton();
+    await login.verifyRequiredFieldForField('username');
+    await login.verifyRequiredFieldForField('password');
+});
+
+test('TC_LOGIN_008: "Forgot your password?" Link Functionality', async() =>{
+    await login.clickOnForgetPasswordLink();
+    await login.verifyForgetPasswordPage();
+});
+
+test('TC_LOGIN_009: Logo Display', async()=>{
+    await login.verifyLogoOnLoginPage();
+});
+
+test('TC_LOGIN_010: Password Field Obscurity', async() =>{
+    await login.enterPassword(Users.password);
+    await login.verifyPasswordMasked();
+});
+
+test(' TC_LOGIN_011: Cross Browser', async () =>{
+    // npx playwright test -g "TC_LOGIN_011: Cross Browser" --headed --browser=chromium
+    // npx playwright test -g "TC_LOGIN_011: Cross Browser" --headed --browser=firefox
+    // npx playwright test -g "TC_LOGIN_011: Cross Browser" --headed --browser=webkit
+})
