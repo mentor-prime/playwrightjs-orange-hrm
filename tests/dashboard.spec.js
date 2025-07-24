@@ -4,16 +4,20 @@ import { DashboardPage } from '../pages/Dashboard.js';
 import { Users } from '../test-data/logindata.js';
 import { PerformancePage } from '../pages/Performance.js';
 import { DirectoryPage } from '../pages/Directory.js';
+import { MaintenancePage } from '../pages/Maintenance.js';
+
 let dashboard;
 let login;
 let performance;
 let directory;
+let maintenance;
 
 test.beforeEach(async ({ page }) => {
     dashboard = new DashboardPage(page);
     login = new LoginPage(page);
     performance = new PerformancePage(page);
     directory = new DirectoryPage(page);
+    maintenance = new MaintenancePage(page);
     await login.navigate();
     await login.verifySuccessfulllogin();
 });
@@ -30,4 +34,12 @@ test('TC_DASHBOARD_015: Navigation to Performance Page',async () =>{
 test('TC_DASHBOARD_016: Navigation to "Directory" Page',async () =>{
     await directory.clickdirectoryTab();
     await directory.verifydirectoryPage();
+});
+
+test('TC_DASHBOARD_017: Navigation to "Maintenance" Page',async () =>{
+    await maintenance.clickmaintenanceTab();
+    await maintenance.verifyAdmin();
+    await login.enterPassword(Users.password);
+    await maintenance.clickConfirm();
+    await maintenance.verifymaintenancePage();
 });
