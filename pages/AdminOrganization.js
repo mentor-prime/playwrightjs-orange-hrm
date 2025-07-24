@@ -7,6 +7,7 @@ class AdminOrganizationPage {
         this.organizationDropDown = this.page.locator('span.oxd-topbar-body-nav-tab-item:has-text("Organization")')
         this.organizationName = page.locator('.oxd-label.oxd-input-field-required');
         this.employeeCountText = page.locator('p.no-of-employees-value');
+        this.registrationNumber = page.locator('div.oxd-grid-item:has(label:text("Registration Number")) input');
     
     }
 
@@ -26,6 +27,9 @@ class AdminOrganizationPage {
         const countText = await this.employeeCountText.textContent();
         const count = parseInt(countText.trim(), 10);
         return count;
+    }
+    async verifyRegistrationNumberIsDisplayed() {
+        await expect(this.registrationNumber).toBeVisible();
     }
 
 

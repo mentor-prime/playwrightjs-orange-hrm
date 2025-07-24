@@ -34,3 +34,10 @@ test('TC_ADMIN_ORGANZATION_002: Number of Employees Display', async () => {
     expect(employeeCount).toBeGreaterThan(0);
 
 });
+
+test('TC_ADMIN_ORGANZATION_003: Registration Number Display', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('General Information');
+    await adminOrganization.verifyRegistrationNumberIsDisplayed();
+});
