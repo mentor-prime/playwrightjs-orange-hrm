@@ -8,7 +8,9 @@ class AdminOrganizationPage {
         this.organizationName = page.locator('.oxd-label.oxd-input-field-required');
         this.generalInfoEditToggle = page.locator(".oxd-switch-input.oxd-switch-input--active.--label-left");
         this.saveButton = page.getByRole('button', { name: 'Save' });
-        this.noOfEmployee = page.locator('.no-of-employees-value')
+        this.noOfEmployee = page.locator('.no-of-employees-value');
+        this.successToast = page.locator('.oxd-toast-content');
+        this.registrationNumber = page.getByRole('textbox', { name: 'Search' })
     }
 
     async selectDropDownItem(itemText) {
@@ -31,6 +33,14 @@ class AdminOrganizationPage {
     }
     async verifyNoOfEmployee() {
         await expect(this.noOfEmployee).toBeVisible();
+    }
+    async verifySuccessToast() {
+        await expect(this.successToast).toBeVisible();
+        await this.successToast.waitFor({ state: 'visible', timeout: 5000 });
+        await expect(this.successToast).toContainText('Success');
+    }
+    async fillRegistrationNumber(RegistrationNumber) {
+        await (this.registrationNumber).fill(RegistrationNumber);
     }
 }
 
