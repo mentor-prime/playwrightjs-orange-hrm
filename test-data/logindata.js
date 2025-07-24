@@ -4,6 +4,8 @@ module.exports = {
         password: 'admin123',
         inValidUsername: 'invalidUser',
         inValidPassword: 'invalidPassword',
+        emptyUsername: '',
+        emptyPassword: ''
 
     }
 };
