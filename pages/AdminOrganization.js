@@ -13,6 +13,8 @@ class AdminOrganizationPage {
         this.organizationLocationField = page.locator("div[class='oxd-grid-3 orangehrm-full-width-grid'] div:nth-child(1) div:nth-child(1) div:nth-child(2) input:nth-child(1)");
         this.locationSearchButton = page.getByRole('button', { name: 'Search' });
         this.recordFound = page.locator("//span[normalize-space()='(1) Record Found']");
+        this.locationCity = page.locator("(//input[@class='oxd-input oxd-input--active'])[3]");
+        this.noRecordFound = page.locator("//span[normalize-space()='No Records Found']");
     }
 
     async selectDropDownItem(itemText) {
@@ -46,12 +48,26 @@ class AdminOrganizationPage {
         await this.locationSearchButton.click();
     }
 
+    async EnterLocationCity(value) {
+        await this.locationCity.fill(value);
+    }
+
     async getRecordCount() {
         const text = await this.recordFound.textContent().catch(() => null);
         const match = text?.match(/\d+/);
         const count = match ? +match[0] : 0;
-        console.log(`Record count found: ${count}`);
+
+        if (count > 0) {
+            console.log(`Record count found: ${count}`);
+        } else {
+            console.log("No Records Found");
+        }
+
         return count;
+    }
+
+    async isNoRecordFoundVisible() {
+         await this.noRecordFound.isVisible();
     }
 
 
