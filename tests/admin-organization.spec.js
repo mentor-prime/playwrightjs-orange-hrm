@@ -43,3 +43,11 @@ test('TC_ADMIN_ORGANZATION_007: Verify Visibility of Notes Fields', async () => 
     await adminOrganization.selectDropDownItem('General Information');
     await adminOrganization.verifyFieldVisibilityByLabel("Notes");
 });
+
+test('TC_ADMIN_ORGANZATION_008: Verify "Edit" Toggle Button Functionality', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('General Information');
+    await adminOrganization.clickEditToggle();
+    await adminOrganization.clickSaveButton();
+});
