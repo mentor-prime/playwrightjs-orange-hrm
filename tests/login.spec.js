@@ -1,11 +1,14 @@
 import { test, expect } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage.js';
 import { Users } from '../test-data/logindata.js';
+import { DashboardPage } from '../pages/Dashboard.js';
 
 let login;
+let dashboard;
 
 test.beforeEach(async ({ page }) => {
     login = new LoginPage(page);
+    dashboard = new DashboardPage(page);
     await login.navigate();
 });
 
@@ -27,6 +30,11 @@ test('TC_LOGIN_003: Invalid Login - Incorrect Password', async () => {
     await login.enterPassword(Users.inValidPassword);
     await login.clickLoginButton();
     await login.getErrorMessage()
+});
+
+test('TC_LOGIN_012: Verify Social Media Icons', async () => {
+    test.setTimeout(60_000);
+    await login.verifysocialMediaIcons();
 });
 
 test('TC_LOGIN_004: Invalid Login - Both Incorrect', async () => {
