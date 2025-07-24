@@ -47,7 +47,7 @@ class AdminOrganizationPage {
         await expect(fieldLocator).toBeEditable();
         console.log(`Field with label "${labelText}" is Editable.`);
         await fieldLocator.fill(data);
-        console.log('data', data);
+        console.log('data:', data);
     }
 }
 

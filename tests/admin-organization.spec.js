@@ -49,3 +49,15 @@ test('TC_ADMIN_ORGANZATION_012 : Update Tax ID ', async () => {
     await adminOrganization.clickSaveButton();
     await adminOrganization.verifySuccessToast();
 });
+test.only('TC_ADMIN_ORGANZATION_013 : Update Contact Information', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('General Information');
+    await adminOrganization.clickEditToggle();
+    await adminOrganization.editFieldByLabel('Tax ID', '987654321');
+    await adminOrganization.editFieldByLabel('Phone', '987654321');
+    await adminOrganization.editFieldByLabel('Fax', '987654321');
+    await adminOrganization.editFieldByLabel('Email', 'sa98@gmail.com');
+    await adminOrganization.clickSaveButton();
+    await adminOrganization.verifySuccessToast();
+});
