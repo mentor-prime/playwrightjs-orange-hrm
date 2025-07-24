@@ -22,4 +22,16 @@ test('Admin Organization - Select Organization Item', async () => {
     await adminOrganization.selectDropDownItem('General Information');
     await adminOrganization.verifyOrganizationName();
 
-})
+});
+
+test('TC_ADMIN_ORGANZATION_018 - Input Validation - Numeric Fields', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('General Information');
+    await adminOrganization.verifyOrganizationName();
+    await adminOrganization.clickEditToggle();
+    await adminOrganization.clickAndEnterPhoneNum('32512551658');
+    await adminOrganization.clickAndEnterFaxNum('300016');
+    await adminOrganization.clickSaveButton();
+});
+
