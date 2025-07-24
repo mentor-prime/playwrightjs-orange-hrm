@@ -24,7 +24,7 @@ test('Admin Organization - Select Organization Item', async () => {
 
 })
 
-test.only('TC_ADMIN_ORGANZATION_014: Update Address Information ', async () => {
+test('TC_ADMIN_ORGANZATION_014: Update Address Information ', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Organization');
     await adminOrganization.selectDropDownItem('General Information');
