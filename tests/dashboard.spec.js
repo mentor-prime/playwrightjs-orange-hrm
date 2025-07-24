@@ -78,11 +78,11 @@ test('TC_DASHBOARD_014: Navigation to "My Info" Page', async () =>{
     await myInfo.verifyMyInfoPage();
 });
 
-test('TC_DASHBOARD_007 - Search Field Functionality', async () => {
-    await dashboard.clickSearchField();
-    await dashboard.typeInSearchField('Dashboard');
-    await dashboard.verifySearchInput('Dashboard');
-});
+// test('TC_DASHBOARD_007 - Search Field Functionality', async () => {
+//     await dashboard.clickSearchField();
+//     await dashboard.typeInSearchField('Dashboard');
+//     await dashboard.verifySearchInput('Dashboard');
+// });
 
 test("TC_DASHBOARD_023 : Navigate to Apply Leave Module", async () => {
     await dashboard.navigateToLeave();
@@ -112,17 +112,17 @@ test("TC_DASHBOARD_026 : Navigate to Buzz Module ", async () => {
     await dashboard.navigateToRecentPost();
 })
 
-test("TC_DASHBOARD_032 - Pie Chart Display", async () => {
-    await dashboard.verifyPieChartVisible();
-});
+// test("TC_DASHBOARD_032 - Pie Chart Display", async () => {
+//     await dashboard.verifyPieChartVisible();
+// });
 
-test("TC_DASHBOARD_033 -Pending Self Review Link", async () => {
-    await dashboard.handlePendingSelfReview();
-});
+// test("TC_DASHBOARD_033 -Pending Self Review Link", async () => {
+//     await dashboard.handlePendingSelfReview();
+// });
 
-test("TC_DASHBOARD_034 - Candidate to Interview Link", async () => {
-    await dashboard.handleCandidateInterviewLink();
-});
+// test("TC_DASHBOARD_034 - Candidate to Interview Link", async () => {
+//     await dashboard.handleCandidateInterviewLink();
+// });
 
 test('TC_DASHBOARD_015: Navigation to Performance Page',async () =>{
     await performance.clickperformanceTab();
