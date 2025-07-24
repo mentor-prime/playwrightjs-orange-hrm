@@ -32,3 +32,12 @@ test('TC_ADMIN_ORGANZATION_014: Update Address Information ', async () => {
     await adminOrganization.verifyUpdatingAddressInformation();
 
 })
+
+test.only('TC_ADMIN_ORGANZATION_014: Update Address Information ', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('General Information');
+    await adminOrganization.verifyOrganizationName();
+    await adminOrganization.verifyUpdatingNoteField();
+    
+})
