@@ -37,13 +37,19 @@ class AdminOrganizationPage {
 
         await expect(fieldLocator).toBeVisible();
     }
-     async clickEditToggle() {
+    async clickEditToggle() {
         await this.generalInfoEditToggle.check();
     }
-     async clickSaveButton() {
+    async clickSaveButton() {
         await this.saveButton.click();
     }
-
+    async editFieldByLabel(labelText, data) {
+        const fieldLocator = this.page.locator(`.oxd-input-group:has-text("${labelText}") input`);
+        await expect(fieldLocator).toBeEditable();
+        console.log(`Field with label "${labelText}" is Editable.`);
+        await fieldLocator.fill(data);
+        console.log('data:', data);
+    }
 }
 
 module.exports = { AdminOrganizationPage };
