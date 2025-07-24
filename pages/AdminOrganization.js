@@ -13,6 +13,7 @@ class AdminOrganizationPage {
         this.editCityField = this.page.locator('.oxd-input.oxd-input--active').nth(4);
         this.editState = this.page.locator('.oxd-input.oxd-input--active').nth(5);
         this.editZip = this.page.locator('.oxd-input.oxd-input--active').nth(6);
+        this.editemailField = this.page.locator('.oxd-input.oxd-input--active').nth(7);
         this.countryDropdownOption = (country) => this.page.locator(`div[role="listbox"] >> text=${country}`);
         this.saveButton = page.getByRole('button', { name: 'Save' });
         this.editNoteField = this.page.locator('.oxd-textarea oxd-textarea--active oxd-textarea--resize-vertical');
@@ -50,11 +51,12 @@ class AdminOrganizationPage {
         await this.saveButton.click();
     }
 
-    async verifyInputValidationRequiredFields(orgName = '', address1 = '', address2 = '', city = '', state = '', zip = '', phone = '', fax = '') {
+    async verifyInputValidationRequiredFields(orgName = '', address1 = '', address2 = '', city = '', state = '', zip = '', phone = '', fax = '', email = '') {
         await this.editToggleOnADminOrg.check();
         await this.editOrganizationName.fill(orgName);
         await this.phoneField.fill(phone);
         await this.faxField.fill(fax);
+        await this.editemailField.fill(email);
         await this.editAddress1Field.fill(address1);
         await this.editAddress2Field.fill(address2);
         await this.editCityField.fill(city);
@@ -66,7 +68,7 @@ class AdminOrganizationPage {
     }
 
     async verifyErrorMessage() {
-        await expect(this.errorMessage).toHaveText('Required');
+        await expect(this.errorMessage).toHaveText(/Required|Expected format: admin@example\.com/);
     }
 }
 
