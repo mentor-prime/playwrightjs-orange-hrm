@@ -12,6 +12,8 @@ class ResetPasswordPage {
         this.errorMessage = this.page.locator('span.oxd-input-field-error-message');
         this.cancelButton = this.page.locator('button.orangehrm-forgot-password-button--cancel');
         this.resetPasswordTitle = this.page.locator('h6.orangehrm-forgot-password-title');
+        this.placeholder =  page.locator('input[name="username"]');
+        this.textVisibility = page.locator('p.oxd-text.oxd-text--p').nth(1);
     }
 
     async clickForgetPassword() {
@@ -41,6 +43,17 @@ class ResetPasswordPage {
 
     async verifyResetPasswordTitle() {
         await expect(this.resetPasswordTitle).toHaveText('Reset Password');
+
+    async verifyUserNameField(){
+      await expect(this.userNameInput).toBeVisible();
+    }
+      
+    async verifyPlaceholderText() {
+        await expect(this.placeholder).toHaveAttribute('placeholder', 'Username');
+    }
+      
+    async verifyTextVisibility() {
+        await expect(this.textVisibility).toHaveText("Please enter your username to identify your account to reset your password");
     }
 }
 

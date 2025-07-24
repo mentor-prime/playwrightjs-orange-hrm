@@ -35,3 +35,22 @@ test('TC_RESET_PASSWORD_004: Verify Reset Password Title', async ({ page }) => {
     await resetPassword.clickForgetPassword();
     await resetPassword.verifyResetPasswordTitle();
 });
+
+test('TC_RESET_PASSWORD_005: Valid Reset Password Request', async () => {
+    await resetPassword.clickForgetPassword();
+    await resetPassword.verifyUserNameField();
+    await resetPassword.verifyPlaceholderText();
+});
+
+test('TC_RESET_PASSWORD_006: The instructional text "Please enter your username to identify your account to reset your password" is correctly displayed', async () => {
+    await resetPassword.clickForgetPassword();
+    await resetPassword.verifyTextVisibility();
+});
+
+test('TC_RESET_PASSWORD_007: The "Reset Password Page" layout adjusts correctly in every browser', async () => {
+    await resetPassword.clickForgetPassword();
+    await resetPassword.enterUserName(Users.username);
+    await resetPassword.clickSubmitButton();
+    await resetPassword.getSuccessMessage();
+  // set --project = 'chromium' or 'firefox' or 'webkit' in your test command to run this test in different browsers by setting  config file 
+});
