@@ -8,17 +8,37 @@ class AdminOrganizationPage {
         this.organizationName = page.locator('.oxd-label.oxd-input-field-required');
         this.generalInfoEditToggle = page.locator(".oxd-switch-input.oxd-switch-input--active.--label-left");
         this.saveButton = page.getByRole('button', { name: 'Save' });
+        this.noOfEmployee = page.locator('.no-of-employees-value');
+        this.successToast = page.locator('.oxd-toast-content');
+        this.registrationNumber = page.getByRole('textbox', { name: 'Search' })
+        this.editToggleOnADminOrg = this.page.locator('input[type="checkbox"]');
+        this.editOrganizationName = this.page.locator('input.oxd-input').nth(0);
+        this.editAddress1Field = this.page.locator('.oxd-input.oxd-input--active').nth(2);
+        this.editAddress2Field = this.page.locator('.oxd-input.oxd-input--active').nth(3);
+        this.editCityField = this.page.locator('.oxd-input.oxd-input--active').nth(4);
+        this.editState = this.page.locator('.oxd-input.oxd-input--active').nth(5);
+        this.editZip = this.page.locator('.oxd-input.oxd-input--active').nth(6);
+        this.editemailField = this.page.locator('.oxd-input.oxd-input--active').nth(7);
+        this.countryDropdownOption = (country) => this.page.locator(`div[role="listbox"] >> text=${country}`);
+        this.saveButton = page.getByRole('button', { name: 'Save' });
+        this.editNoteField = this.page.locator('.oxd-textarea oxd-textarea--active oxd-textarea--resize-vertical');
+        this.phoneField = page.locator("input[modelmodifiers='[object Object]']");
+        this.faxField = page.locator("(//input[@class='oxd-input oxd-input--active'])[6]");
+        this.errorMessage = this.page.locator('span.oxd-input-field-error-message');
     }
 
     async selectDropDownItem(itemText) {
         await this.page.click(`ul.oxd-dropdown-menu >> text="${itemText}"`);
     }
+  
     async clickTopMenu(menuItemText) {
         await this.page.locator(`nav[role='navigation'] li:has-text("${menuItemText}")`).click();
     }
+
     async clickOrganization() {
         await this.organizationDropDown.click();
     }
+  
     async verifyOrganizationName() {
         await expect(this.organizationName).toBeVisible();
     }
@@ -26,9 +46,7 @@ class AdminOrganizationPage {
         const labelLocator = this.page.locator(`.oxd-input-group:has-text("${labelText}")`);
         await expect(labelLocator).toBeVisible();
         console.log(`Label "${labelText}" is visible.`);
-
         let fieldLocator;
-
         if (labelText === "Country") {
             fieldLocator = this.page.locator('div.oxd-select-text-input');
         } else {
@@ -50,6 +68,83 @@ class AdminOrganizationPage {
         await fieldLocator.fill(data);
         console.log('data:', data);
     }
+    async clickEditToggle() {
+        await this.generalInfoEditToggle.check();
+    }
+  
+    async clickSaveButton() {
+        await this.saveButton.click();
+    }
+  
+    async verifyNoOfEmployee() {
+        await expect(this.noOfEmployee).toBeVisible();
+    }
+  
+    async verifySuccessToast() {
+        await expect(this.successToast).toBeVisible();
+        await this.successToast.waitFor({ state: 'visible', timeout: 5000 });
+        await expect(this.successToast).toContainText('Success');
+    }
+  
+    async fillRegistrationNumber(RegistrationNumber) {
+        await (this.registrationNumber).fill(RegistrationNumber);
+    }
+  
+    async editFieldByLabel(labelText, data) {
+        const fieldLocator = this.page.locator(`.oxd-input-group:has-text("${labelText}") input`);
+        await expect(fieldLocator).toBeEditable();
+        console.log(`Field with label "${labelText}" is Editable.`);
+        await fieldLocator.fill(data);
+        console.log('data:', data);
+
+    async verifyUpdatingAddressInformation() {
+        await this.editToggleOnADminOrg.check();
+        await this.editAddress1Field.fill('123 Main St');
+        await this.editAddress2Field.fill('Anytown');
+        await this.editCityField.fill('New York');
+        await this.editState.fill('NA');
+        await this.editZip.fill('855');
+        await this.page.locator('div.oxd-select-text-input').click();
+        await this.countryDropdownOption('Benin').click();
+        await this.saveButton.click();
+    }
+    async verifyUpdatingNoteField() {
+        await this.editToggleOnADminOrg.check();
+        await this.editNoteField.fill('Hi there');
+        await this.saveButton.click();
+    }
+
+    async enableEditMode() {
+    await this.editToggleOnADminOrg.check();
+}
+
+async fillBasicOrgDetails(orgName, phone, fax, email) {
+    await this.editOrganizationName.fill(orgName);
+    await this.phoneField.fill(phone);
+    await this.faxField.fill(fax);
+    await this.editemailField.fill(email);
+}
+
+async fillAddressDetails(address1, address2, city, state, zip) {
+    await this.editAddress1Field.fill(address1);
+    await this.editAddress2Field.fill(address2);
+    await this.editCityField.fill(city);
+    await this.editState.fill(state);
+    await this.editZip.fill(zip);
+}
+
+async selectCountry(country) {
+    await this.page.locator('div.oxd-select-text-input').click();
+    await this.page.locator('div[role="option"]', { hasText: country }).click();
+}
+
+async clickSaveButton() {
+    await this.saveButton.click();
+}
+
+async verifyErrorMessage() {
+    await expect(this.errorMessage).toHaveText(/Required|Expected format: admin@example\.com/);
+}
 }
 
 module.exports = { AdminOrganizationPage };

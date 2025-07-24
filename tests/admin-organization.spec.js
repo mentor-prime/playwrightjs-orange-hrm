@@ -22,7 +22,6 @@ test('Admin Organization - Select Organization Item', async () => {
     await adminOrganization.clickTopMenu('Organization');
     await adminOrganization.selectDropDownItem('General Information');
     await adminOrganization.verifyOrganizationName();
-
 })
 
 test('TC_ADMIN_ORGANZATION_006: Verify Visibility of Address Information Fields', async () => {
@@ -57,6 +56,52 @@ test('TC_ADMIN_ORGANZATION_009: Verify Save Button Functionality', async () => {
     await adminOrganization.clickTopMenu('Organization');
     await adminOrganization.selectDropDownItem('General Information');
     await adminOrganization.clickEditToggle();
-    await adminOrganization.editFieldByLabel("Organization Name", "Acme Corp. Inc");
+    await adminOrganization.editFieldByLabel('Tax ID', '987654321');
+    await adminOrganization.editFieldByLabel('Phone', '987654321');
+    await adminOrganization.editFieldByLabel('Fax', '987654321');
+    await adminOrganization.editFieldByLabel('Email', 'sa98@gmail.com');
     await adminOrganization.clickSaveButton();
+    await adminOrganization.verifySuccessToast();
+});
+
+test('TC_ADMIN_ORGANZATION_014: Update Address Information ', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('General Information');
+    await adminOrganization.verifyOrganizationName();
+    await adminOrganization.verifyUpdatingAddressInformation();
+});
+
+test('TC_ADMIN_ORGANZATION_015: Update Note Information ', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('General Information');
+    await adminOrganization.verifyOrganizationName();
+    await adminOrganization.verifyUpdatingNoteField();  
+});
+
+test('TC_ADMIN_ORGANZATION_016: Input Validation - Required Fields ', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('General Information');
+    await adminOrganization.verifyOrganizationName();
+    await adminOrganization.enableEditMode();
+    await adminOrganization.fillBasicOrgDetails(' ',' ',' ',' ');
+    await adminOrganization.fillAddressDetails(' ',' ',' ',' ',' ');
+    await adminOrganization.selectCountry('Benin');
+    await adminOrganization.clickSaveButton();
+    await adminOrganization.verifyErrorMessage();
+});
+
+test('TC_ADMIN_ORGANZATION_017: Input Validation - Invalid Format ', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('General Information');
+    await adminOrganization.verifyOrganizationName();
+    await adminOrganization.enableEditMode();
+    await adminOrganization.fillBasicOrgDetails(' ',' ',' ',' 11#gmial');
+    await adminOrganization.fillAddressDetails(' ',' ',' ',' ',' ');
+    await adminOrganization.selectCountry('Benin');
+    await adminOrganization.clickSaveButton();
+    await adminOrganization.verifyErrorMessage();
 });
