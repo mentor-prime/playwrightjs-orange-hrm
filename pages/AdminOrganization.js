@@ -7,7 +7,7 @@ class AdminOrganizationPage {
         this.organizationDropDown = this.page.locator('span.oxd-topbar-body-nav-tab-item:has-text("Organization")')
         this.organizationName = page.locator('.oxd-label.oxd-input-field-required');
         this.editToggleOnADminOrg = this.page.locator('input[type="checkbox"]');
-        this.editAddress1Field = this.page.locator('.oxd-input.oxd-input--active').nth(2); // Adjust index
+        this.editAddress1Field = this.page.locator('.oxd-input.oxd-input--active').nth(2);
         this.editAddress2Field = this.page.locator('.oxd-input.oxd-input--active').nth(3);
         this.editCityField = this.page.locator('.oxd-input.oxd-input--active').nth(4);
         this.editState = this.page.locator('.oxd-input.oxd-input--active').nth(5);
