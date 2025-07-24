@@ -71,25 +71,33 @@ test('TC_DASHBOARD_007 - Search Field Functionality', async () => {
     await dashboard.verifySearchInput('Dashboard');
 });
 
-test('TC_DASHBOARD_008 - "Dashboard" Menu Item Active State', async () => {
-    await dashboard.clickMenuItem('Admin');
-    await dashboard.verifyMenuItemIsActive('Admin');
+test("TC_DASHBOARD_023 : Navigate to Apply Leave Module", async () => {
+    await dashboard.navigateToLeave();
+    await expect(dashboard.leaveLink).toBeVisible();
+    await expect(dashboard.leaveLink).toHaveText('Leave');
+    await dashboard.navigateToApplyLeave();
+    await expect(dashboard.applyLeave).toBeVisible();
+    await expect(dashboard.applyLeave).toHaveText('Apply');
 });
 
-test("TC_DASHBOARD_009 - Navigation to Admin Page", async () => {
-    await dashboard.clickMenuItem('Admin');
-    await dashboard.verifyPageHeading('Admin');
+test("TC_DASHBOARD_024 : Navigate to My Leave Module", async () => {
+    await dashboard.navigateToLeave();
+    await expect(dashboard.leaveLink).toBeVisible();
+    await expect(dashboard.leaveLink).toHaveText('Leave');
+    await dashboard.navigateToMyLeave();
+    await expect(dashboard.myLeave).toBeVisible();
+    await expect(dashboard.myLeave).toHaveText('My Leave');
 });
 
-test("TC_DASHBOARD_010 - Navigation to PIM Page", async () => {
-    await dashboard.clickMenuItem('PIM');
-    await dashboard.verifyPageHeading('PIM');
+test("TC_DASHBOARD_025 : Navigate to My TimeSheet Module", async () => {
+    await dashboard.navigateToTimeSheet();
+    await dashboard.navigateToMyTimeSheet();
 });
 
-test("TC_DASHBOARD_031 - Settings Icon Functionality", async () => {
-    await dashboard.clickWidgetSettingsIcon();
-    await dashboard.verifySettingsMenuVisible();
-});
+test("TC_DASHBOARD_026 : Navigate to Buzz Module ", async () => {
+    await dashboard.navigateToBuzz();
+    await dashboard.navigateToRecentPost();
+})
 
 test("TC_DASHBOARD_032 - Pie Chart Display", async () => {
     await dashboard.verifyPieChartVisible();
@@ -125,4 +133,3 @@ test('TC_DASHBOARD_018: Navigation to "Claim" Page',async () =>{
     await claim.clickClaimTab();
     await claim.verifyClaimPage();
 });
-
