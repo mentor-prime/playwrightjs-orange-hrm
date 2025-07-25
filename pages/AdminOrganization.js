@@ -40,6 +40,9 @@ class AdminOrganizationPage {
         this.phoneField = page.locator("input[modelmodifiers='[object Object]']");
         this.faxField = page.locator("(//input[@class='oxd-input oxd-input--active'])[6]");
         this.errorMessage = this.page.locator('span.oxd-input-field-error-message');
+        this.nameFieldOnSearch = this.page.getByRole('textbox').nth(1);
+        this.cityFieldOnSearch = this.page.getByRole('textbox').nth(2);
+        this.resetBtn =  page.getByRole('button', { name: 'reset' });
     }
 
     async selectDropDownItem(itemText) {
@@ -48,6 +51,18 @@ class AdminOrganizationPage {
   
     async clickTopMenu(menuItemText) {
         await this.page.locator(`nav[role='navigation'] li:has-text("${menuItemText}")`).click();
+    }
+
+    async enterName(){
+        await this.nameFieldOnSearch.fill('test')
+    }
+
+    async enterCity(){
+        await this.cityFieldOnSearch.fill('test')
+    }
+    
+    async clickResetBtn(){
+        await this.resetBtn.click()
     }
   
     async clickOrganization() {
