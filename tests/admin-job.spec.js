@@ -1,0 +1,33 @@
+import { test, expect } from '@playwright/test';
+import { LoginPage } from '../pages/LoginPage.js';
+import { AdminJob } from '../pages/AdminJob.js';
+import { AdminUserManagementPage } from '../pages/AdminUserManagement.js';
+import { AdminOrganizationPage } from '../pages/AdminOrganization.js';
+ 
+let login;
+let adminJob;
+let adminOrganization;
+let adminUserManagement;
+ 
+test.beforeEach(async ({ page }) => {
+    login = new LoginPage(page);
+    adminJob = new AdminJob(page);
+    adminOrganization = new AdminOrganizationPage(page);
+    adminUserManagement = new AdminUserManagementPage(page);
+    await login.navigate();
+    await login.verifySuccessfulllogin();
+});
+
+test('TC_ADMIN_JOB_001: "Job" Menu Item Active State', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Job');
+    await adminOrganization.selectDropDownItem('Job Titles');
+    await adminJob. verifyJobTitilePage();
+})
+
+test('TC_ADMIN_JOB_006: "Add" Button Functionality', async()=>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Job');
+    await adminOrganization.selectDropDownItem('Pay Grades');
+    await adminJob.verifyAddButtonFunctionality();
+});

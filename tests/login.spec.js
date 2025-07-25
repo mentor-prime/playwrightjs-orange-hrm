@@ -32,11 +32,6 @@ test('TC_LOGIN_003: Invalid Login - Incorrect Password', async () => {
     await login.getErrorMessage()
 });
 
-test('TC_LOGIN_012: Verify Social Media Icons', async () => {
-    test.setTimeout(60_000);
-    await login.verifysocialMediaIcons();
-});
-
 test('TC_LOGIN_004: Invalid Login - Both Incorrect', async () => {
     await login.enterUsername(Users.inValidUsername);
     await login.enterPassword(Users.inValidPassword);
@@ -85,3 +80,9 @@ test(' TC_LOGIN_011: Cross Browser', async () =>{
     // npx playwright test -g "TC_LOGIN_011: Cross Browser" --headed --browser=firefox
     // npx playwright test -g "TC_LOGIN_011: Cross Browser" --headed --browser=webkit
 })
+
+test('TC_LOGIN_012: Verify Social Media Icons', async () => {
+    test.setTimeout(60_000);
+    await login.verifysocialMediaIcons();
+});
+
