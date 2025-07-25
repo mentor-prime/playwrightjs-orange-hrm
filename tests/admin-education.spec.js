@@ -6,13 +6,13 @@ import { AdminOrganizationPage } from '../pages/AdminOrganization.js';
 
 
 let login;
-let admineducation;
+let adminEducation;
 let adminUserManagement;
 let adminOrganization; 
 
 test.beforeEach(async ({ page }) => {
     login = new LoginPage(page);
-    admineducation = new AdminEducationPage(page);
+    adminEducation = new AdminEducationPage(page);
     adminUserManagement = new AdminUserManagementPage(page);
     adminOrganization = new AdminOrganizationPage(page);
     await login.navigate();
@@ -23,6 +23,6 @@ test('TC_ADMIN_QUALIFICATION_006: Delete Single Education Record', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Qualifications');
     await adminOrganization.selectDropDownItem('Education');
-    await admineducation.clickDeleteIcon(2);
-    await admineducation.confirmDelete();
+    await adminEducation.clickDeleteIcon(2);
+    await adminEducation.confirmDelete();
 })
