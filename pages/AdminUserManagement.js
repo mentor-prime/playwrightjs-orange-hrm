@@ -13,15 +13,19 @@ class AdminUserManagementPage {
     async clickAdminTab() {
         await this.adminTab.click();
     }
+
     async verifyAdminUserManagementPage() {
         await expect(this.assertadminUserManagement).toContainText('User Management');
     }
+
     async searchUser(username) {
         await this.searchInput.fill(username);
     }
+
     async clickSearchButton() {
         await this.searchBtn.click();
     }
+    
     async verifySearchInput() {
         await expect(this.assertSearchInput).toContainText('Admin');
     }
