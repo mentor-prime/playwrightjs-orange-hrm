@@ -3,12 +3,12 @@ import { LoginPage } from '../pages/LoginPage.js';
 import { AdminJob } from '../pages/AdminJob.js';
 import { AdminUserManagementPage } from '../pages/AdminUserManagement.js';
 import { AdminOrganizationPage } from '../pages/AdminOrganization.js';
- 
+
 let login;
 let adminJob;
 let adminOrganization;
 let adminUserManagement;
- 
+
 test.beforeEach(async ({ page }) => {
     login = new LoginPage(page);
     adminJob = new AdminJob(page);
@@ -16,6 +16,14 @@ test.beforeEach(async ({ page }) => {
     adminUserManagement = new AdminUserManagementPage(page);
     await login.navigate();
     await login.verifySuccessfulllogin();
+});
+
+test('TC_ADMIN_JOB_004: Delete Single Job Title', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Job');
+    await adminOrganization.selectDropDownItem('Job Titles');
+    await adminJob.clickDeleteIcon(1);
+    await adminJob.confirmDelete();
 });
 
 test('TC_ADMIN_JOB_001: "Job" Menu Item Active State', async () => {
