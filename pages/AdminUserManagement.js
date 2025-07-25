@@ -27,7 +27,7 @@ class AdminUserManagementPage {
         await expect(this.assertSearchInput).toContainText('Admin');
     }
 
-    async selectDropdowmItem(itemText) {
+    async selectUserRoleDropdowmItem(itemText) {
         await this.dropdownMenu.first().click();
         await this.page.getByText(`${itemText}`, { exact: true }).click();
     }
