@@ -73,7 +73,7 @@ test('TC_ADMIN_ORGANZATION_018 - Input Validation - Numeric Fields', async () =>
     await adminOrganization.clickSaveButton();
 });
 
-test('TC_ADMIN_ORGANZATION_019 - Search by Existing Location Name', async () => {
+test('TC_ADMIN_ORGANIZATION_019 - Search by Existing Location Name', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Organization');
     await adminOrganization.selectDropDownItem('Locations');
@@ -82,7 +82,7 @@ test('TC_ADMIN_ORGANZATION_019 - Search by Existing Location Name', async () => 
     await adminOrganization.getRecordCount();
 });
 
-test('TC_ADMIN_ORGANZATION_020 - Search by Non-Existing Location Name', async () => {
+test('TC_ADMIN_ORGANIZATION_020 - Search by Non-Existing Location Name', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Organization');
     await adminOrganization.selectDropDownItem('Locations');
@@ -91,7 +91,7 @@ test('TC_ADMIN_ORGANZATION_020 - Search by Non-Existing Location Name', async ()
     await adminOrganization.isNoRecordFoundVisible();
 });
 
-test('TC_ADMIN_ORGANZATION_021 - Search by City', async () => {
+test('TC_ADMIN_ORGANIZATION_021 - Search by City', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Organization');
     await adminOrganization.selectDropDownItem('Locations');
@@ -180,4 +180,13 @@ test('TC_ADMIN_ORGANZATION_017: Input Validation - Invalid Format ', async () =>
     await adminOrganization.selectCountry('Benin');
     await adminOrganization.clickSaveButton();
     await adminOrganization.verifyErrorMessage();
+});
+
+test('TC_ADMIN_ORGANIZATION_022 - Filter by Country', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('Locations');
+    await adminOrganization.selectCountry('United States');
+    await adminOrganization.clickSearchButton();
+    await adminOrganization.verifyRecordsFoundLabel();
 });

@@ -40,6 +40,7 @@ class AdminOrganizationPage {
         this.phoneField = page.locator("input[modelmodifiers='[object Object]']");
         this.faxField = page.locator("(//input[@class='oxd-input oxd-input--active'])[6]");
         this.errorMessage = this.page.locator('span.oxd-input-field-error-message');
+        this.recordsFoundLabel = this.page.getByText(/\(\d+\) Records Found/);
     }
 
     async selectDropDownItem(itemText) {
@@ -218,7 +219,7 @@ async fillAddressDetails(address1, address2, city, state, zip) {
 
 async selectCountry(country) {
     await this.page.locator('div.oxd-select-text-input').click();
-    await this.page.locator('div[role="option"]', { hasText: country }).click();
+    await this.page.locator(`div[role="option"] >> text="${country}"`).click();
 }
 
 async clickSaveButton() {
@@ -228,6 +229,11 @@ async clickSaveButton() {
 async verifyErrorMessage() {
     await expect(this.errorMessage).toHaveText(/Required|Expected format: admin@example\.com/);
 }
+
+async verifyRecordsFoundLabel(){
+    await expect(this.recordsFoundLabel).toBeVisible()
+}
+
 }
 
 module.exports = { AdminOrganizationPage };
