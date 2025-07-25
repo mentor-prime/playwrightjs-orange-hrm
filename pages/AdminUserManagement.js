@@ -8,7 +8,8 @@ class AdminUserManagementPage {
         this.searchInput = this.page.locator("div[class='oxd-input-group oxd-input-field-bottom-space'] div input[class='oxd-input oxd-input--active']");
         this.assertSearchInput = this.page.locator(".orangehrm-container");
         this.searchBtn = this.page.locator("button[type='submit']");
-    }
+        this.dropdownMenu = this.page.locator('.oxd-select-text-input') 
+       }
 
     async clickAdminTab() {
         await this.adminTab.click();
@@ -24,6 +25,11 @@ class AdminUserManagementPage {
     }
     async verifySearchInput() {
         await expect(this.assertSearchInput).toContainText('Admin');
+    }
+
+    async selectDropdowmItem(itemText) {
+        await this.dropdownMenu.first().click();
+        await this.page.getByText(`${itemText}`, { exact: true }).click();
     }
 
 }

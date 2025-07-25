@@ -19,3 +19,8 @@ test('Admin User Management - Search User', async ({page}) => {
     await adminUserManagement.clickSearchButton();
     await adminUserManagement.verifySearchInput();
 });
+
+test('TC_ADMIN_USER_003: Filter by User Role', async() =>{
+    await adminUserManagement.clickAdminTab();
+    await adminUserManagement.selectDropdowmItem('ESS');
+});
