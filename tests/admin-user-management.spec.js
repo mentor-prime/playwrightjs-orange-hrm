@@ -19,3 +19,8 @@ test('Admin User Management - Search User', async ({page}) => {
     await adminUserManagement.clickSearchButton();
     await adminUserManagement.verifySearchInput();
 });
+
+test('TC_ADMIN_USER_006: Combined Search Filters',async()=>{
+    await adminUserManagement.clickAdminTab();
+    await adminUserManagement.verifyAdminUserManagementPage('Admin','Admin','user','Enabled');
+});
