@@ -3,18 +3,21 @@ const { expect } = require('@playwright/test');
 class AdminJob {
     constructor(page) {
         this.page = page;
-        this.deleteIcon = this.page.locator('.oxd-icon.bi-trash');
-        this.confirmDeleteBtn = this.page.getByRole('button', { name: 'Yes, Delete' });
+        this.addButtonOnPageGrade = this.page.getByRole('button', { name: 'Add' });
+        this.assertJobTitlePage = page.locator(".oxd-text.oxd-text--h6.orangehrm-main-title");
+    }
+ 
+    async verifyAddButtonFunctionality() {
+        await this.addButtonOnPageGrade.click();
     }
 
-    async clickDeleteIcon(elementIndex) {
-        await this.deleteIcon.nth(elementIndex).click();
+    async verifyJobTitilePage(){
+        await expect(this.assertJobTitlePage).toHaveText('Job Titles')
     }
 
-    async confirmDelete() {
-        await this.confirmDeleteBtn.click();
+    async verifyAddButtonFunctionality() {
+        await this.addButtonOnPageGrade.click();
     }
-
 }
 
 module.exports = { AdminJob };

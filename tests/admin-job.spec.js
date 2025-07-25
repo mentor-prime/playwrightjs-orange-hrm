@@ -25,3 +25,17 @@ test('TC_ADMIN_JOB_004: Delete Single Job Title', async () => {
     await adminJob.clickDeleteIcon(1);
     await adminJob.confirmDelete();
 });
+
+test('TC_ADMIN_JOB_001: "Job" Menu Item Active State', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Job');
+    await adminOrganization.selectDropDownItem('Job Titles');
+    await adminJob. verifyJobTitilePage();
+})
+
+test('TC_ADMIN_JOB_006: "Add" Button Functionality', async()=>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Job');
+    await adminOrganization.selectDropDownItem('Pay Grades');
+    await adminJob.verifyAddButtonFunctionality();
+});

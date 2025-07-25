@@ -23,6 +23,9 @@ class AdminEducationPage {
         console.log("Verify 'Add' button functionality is present, clickable and redirect to Add Skill Page.");
     }
 
+    async verifyRecordsCount() {
+        await expect(this.recordsFound).toHaveText(/\(\d+\) Record Found/);
+    }
 }
 
-module.exports = { AdminEducationPage };
+module.exports = { AdminEducationPage };              
