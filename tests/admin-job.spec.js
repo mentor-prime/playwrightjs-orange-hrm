@@ -18,6 +18,13 @@ test.beforeEach(async ({ page }) => {
     await login.verifySuccessfulllogin();
 });
 
+test('TC_ADMIN_JOB_001: "Job" Menu Item Active State', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Job');
+    await adminOrganization.selectDropDownItem('Job Titles');
+    await adminJob. verifyJobTitilePage();
+})
+
 test('TC_ADMIN_JOB_006: "Add" Button Functionality', async()=>{
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Job');
