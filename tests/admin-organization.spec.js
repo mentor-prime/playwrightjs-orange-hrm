@@ -181,7 +181,7 @@ test('TC_ADMIN_ORGANZATION_017: Input Validation - Invalid Format ', async () =>
     await adminOrganization.clickSaveButton();
     await adminOrganization.verifyErrorMessage();
 });
-test.only('TC_ADMIN_ORGANZATION_027 : Edit Existing Location', async () => {
+test('TC_ADMIN_ORGANZATION_027 : Edit Existing Location', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Organization');
     await adminOrganization.selectDropDownItem('Locations');
