@@ -23,7 +23,7 @@ test('Admin User Management - Search User', async ({ page }) => {
     await adminUserManagement.verifySearchInput();
 });
 
-test.only('TC_ADMIN_USER_004: Search by Employee Name (Partial Match)', async () => {
+test('TC_ADMIN_USER_004: Search by Employee Name (Partial Match)', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('User Management');
     await adminOrganization.selectDropDownItem('Users');
