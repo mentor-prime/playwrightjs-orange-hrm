@@ -22,6 +22,18 @@ test('Admin User Management - Search User', async ({ page }) => {
     await adminUserManagement.clickSearchButton();
     await adminUserManagement.verifySearchInput();
 });
+
+test('TC_ADMIN_USER_005 : Filter by Status', async ({ page }) => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('User Management');
+    await adminUserManagement.verifyAdminUserManagementPage();
+    await adminOrganization.selectDropDownItem('Users');
+    await adminUserManagement.clickStatusDropdown();
+    await adminUserManagement.selectEnabledStatusFromDronDown();
+    await adminUserManagement.clickSearchButton();
+
+});
+
 test('TC_ADMIN_USER_002: Search by Non-Existing Username', async ({page}) => {
     await adminUserManagement.clickAdminTab();
     await adminUserManagement.verifyAdminUserManagementPage();
@@ -51,4 +63,5 @@ test('TC_ADMIN_USER_006: Combined Search Filters',async()=>{
     await adminUserManagement.clickAdminTab();
     await adminUserManagement.verifyAdminUserManagementPage('Admin','Admin','user','Enabled');
 });
+
 
