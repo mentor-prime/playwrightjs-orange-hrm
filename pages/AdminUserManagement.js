@@ -10,21 +10,30 @@ class AdminUserManagementPage {
         this.searchBtn = this.page.locator("button[type='submit']");
         this.statusDropdown = this.page.locator('.oxd-select-wrapper').nth(1);
         this.enabledOption = page.locator('div:has-text("Enabled")').first();
-
+        this.dropdownMenu = this.page.locator('.oxd-select-text-input');
+        this.usernameOnSearch = this.page.getByRole('textbox').nth(1);
+        this.userRoleOnSearch = this.page.locator('.oxd-select-text');
+        this.employeeNameOnSearch = this.page.locator('.oxd-autocomplete-text-input');
+        this.statusOnSearch = this.page.locator('.oxd-input-group:has-text("Status") .oxd-select-text');
+        this.submitButtonOnSearch = this.page.getByRole('button', { name: 'Search' });
     }
 
     async clickAdminTab() {
         await this.adminTab.click();
     }
+
     async verifyAdminUserManagementPage() {
         await expect(this.assertadminUserManagement).toContainText('User Management');
     }
+
     async searchUser(username) {
         await this.searchInput.fill(username);
     }
+
     async clickSearchButton() {
         await this.searchBtn.click();
     }
+
     async verifySearchInput() {
         await expect(this.assertSearchInput).toContainText('Admin');
     }
@@ -35,7 +44,23 @@ class AdminUserManagementPage {
         await this.enabledOption.waitFor({ state: 'visible', timeout: 5000 });
         await this.enabledOption.click();
         console.log('Enabled status selected');
+    }
 
+
+    async selectUserRoleDropdowmItem(itemText) {
+        await this.dropdownMenu.first().click();
+        await this.page.getByText(`${itemText}`, { exact: true }).click();
+    }
+
+
+    async verifyCombinedSearchFilter(username, role, employeeName, userStatus) {
+        await this.usernameOnSearch.fill(username);
+        await this.userRoleOnSearch.click();
+        await this.page.locator('.oxd-select-option >> text=' + role).click();
+        await this.employeeNameOnSearch.fill(employeeName);
+        await this.statusOnSearch.click();
+        await this.page.locator('.oxd-select-option >> text=' + userStatus).click();
+        await this.submitButtonOnSearch.click();
     }
 }
 module.exports = { AdminUserManagementPage };

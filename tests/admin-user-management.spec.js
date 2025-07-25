@@ -22,6 +22,7 @@ test('Admin User Management - Search User', async ({ page }) => {
     await adminUserManagement.clickSearchButton();
     await adminUserManagement.verifySearchInput();
 });
+
 test('TC_ADMIN_USER_005 : Filter by Status', async ({ page }) => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('User Management');
@@ -32,3 +33,35 @@ test('TC_ADMIN_USER_005 : Filter by Status', async ({ page }) => {
     await adminUserManagement.clickSearchButton();
 
 });
+
+test('TC_ADMIN_USER_002: Search by Non-Existing Username', async ({page}) => {
+    await adminUserManagement.clickAdminTab();
+    await adminUserManagement.verifyAdminUserManagementPage();
+    await adminUserManagement.searchUser('invalid');
+    await adminUserManagement.clickSearchButton();
+    await adminOrganization.isNoRecordFoundVisible();
+});
+
+
+test('TC_ADMIN_USER_003: Filter by User Role', async() =>{
+    await adminUserManagement.clickAdminTab();
+    await adminUserManagement.selectDropdowmItem('ESS');
+});
+
+test('TC_ADMIN_USER_004: Search by Employee Name (Partial Match)', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('User Management');
+    await adminOrganization.selectDropDownItem('Users');
+    await adminUserManagement.verifyAdminUserManagementPage();
+    await adminUserManagement.searchUser('Admin');
+    await adminUserManagement.clickSearchButton();
+    await adminUserManagement.verifySearchInput();
+});
+
+
+test('TC_ADMIN_USER_006: Combined Search Filters',async()=>{
+    await adminUserManagement.clickAdminTab();
+    await adminUserManagement.verifyAdminUserManagementPage('Admin','Admin','user','Enabled');
+});
+
+
