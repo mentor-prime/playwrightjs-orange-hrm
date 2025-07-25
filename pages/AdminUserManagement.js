@@ -8,6 +8,7 @@ class AdminUserManagementPage {
         this.searchInput = this.page.locator("div[class='oxd-input-group oxd-input-field-bottom-space'] div input[class='oxd-input oxd-input--active']");
         this.assertSearchInput = this.page.locator(".orangehrm-container");
         this.searchBtn = this.page.locator("button[type='submit']");
+        this.dropdownMenu = this.page.locator('.oxd-select-text-input');
         this.usernameOnSearch = this.page.getByRole('textbox').nth(1);
         this.userRoleOnSearch = this.page.locator('.oxd-select-text');
         this.employeeNameOnSearch = this.page.locator('.oxd-autocomplete-text-input');
@@ -35,6 +36,13 @@ class AdminUserManagementPage {
         await expect(this.assertSearchInput).toContainText('Admin');
     }
 
+
+    async selectUserRoleDropdowmItem(itemText) {
+        await this.dropdownMenu.first().click();
+        await this.page.getByText(`${itemText}`, { exact: true }).click();
+    }
+
+
     async verifyCombinedSearchFilter(username, role, employeeName, userStatus) {
         await this.usernameOnSearch.fill(username);
         await this.userRoleOnSearch.click();
@@ -44,5 +52,6 @@ class AdminUserManagementPage {
         await this.page.locator('.oxd-select-option >> text=' + userStatus).click();
         await this.submitButtonOnSearch.click();
     }
+
 }
 module.exports = { AdminUserManagementPage };

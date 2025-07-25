@@ -40,6 +40,7 @@ class AdminOrganizationPage {
         this.phoneField = page.locator("input[modelmodifiers='[object Object]']");
         this.faxField = page.locator("(//input[@class='oxd-input oxd-input--active'])[6]");
         this.errorMessage = this.page.locator('span.oxd-input-field-error-message');
+        this.recordsFoundLabel = this.page.getByText(/\(\d+\) Records Found/);
         this.addLocationButton = page.getByRole('button', { name: 'Add' });
         this.nameFieldOnSearch = this.page.getByRole('textbox').nth(1);
         this.cityFieldOnSearch = this.page.getByRole('textbox').nth(2);
@@ -263,12 +264,16 @@ async verifyErrorMessage() {
     await expect(this.errorMessage).toHaveText(/Required|Expected format: admin@example\.com/);
 }
 
+async verifyRecordsFoundLabel(){
+    await expect(this.recordsFoundLabel).toBeVisible()
+}
 async verifyLocationSearchFunctionality(name,city,country){
     await this.nameFieldOnSearch.fill(name);
     await this.cityFieldOnSearch.fill(city);
     await this.countryFieldOnSearch.click();
     await this.page.locator('.oxd-select-option >> text=' + country).click();
     await this.submitButtonOnSearch.click();
+
 }
 
 }

@@ -18,6 +18,16 @@ test.beforeEach(async ({ page }) => {
     await login.verifySuccessfulllogin();
 });
 
+ 
+test('TC_ADMIN_JOB_003: Edit Existing Job Title', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Job');
+    await adminOrganization.selectDropDownItem('Job Titles');
+    await adminJob.clickEditIcon(1);
+    await adminJob.editJobTitle('Senior Software Engineer');
+    await adminOrganization.clickSaveButton();
+});
+
 test('TC_ADMIN_JOB_004: Delete Single Job Title', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Job');
@@ -39,3 +49,4 @@ test('TC_ADMIN_JOB_006: "Add" Button Functionality', async()=>{
     await adminOrganization.selectDropDownItem('Pay Grades');
     await adminJob.verifyAddButtonFunctionality();
 });
+

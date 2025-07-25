@@ -1,11 +1,13 @@
 const { expect } = require('@playwright/test');
 
 class AdminEducationPage {
+
     constructor(page) {
         this.page = page;
         this.deleteIcon = this.page.locator('.oxd-icon.bi-trash');
         this.confirmDeleteBtn = this.page.getByRole('button', { name: 'Yes, Delete' });
         this.addButton = this.page.getByRole('button', { name: 'Add' });
+
     }
 
     async clickDeleteIcon(elementIndex) {
