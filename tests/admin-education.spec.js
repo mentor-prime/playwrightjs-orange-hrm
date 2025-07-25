@@ -3,7 +3,6 @@ import { LoginPage } from '../pages/LoginPage.js';
 import { AdminEducationPage } from '../pages/AdminEducation.js';
 import { AdminOrganizationPage } from '../pages/AdminOrganization.js';
 import { AdminUserManagementPage } from '../pages/AdminUserManagement.js';
-import { AdminOrganizationPage } from '../pages/AdminOrganization.js';
 
 let login;
 let adminEducation;
@@ -17,6 +16,13 @@ test.beforeEach(async ({ page }) => {
     adminUserManagement = new AdminUserManagementPage(page);
     await login.navigate();
     await login.verifySuccessfulllogin();
+});
+
+test('TC_ADMIN_QUALIFICATION_001: Verify "Add" Button Functionality', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Qualifications');
+    await adminOrganization.selectDropDownItem('Skills');
+    await adminEducation.clickAddButton();
 });
 
 test('TC_ADMIN_QUALIFICATION_005: "Add" Button Functionality', async () => {
