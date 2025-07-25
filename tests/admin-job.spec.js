@@ -18,7 +18,7 @@ test.beforeEach(async ({ page }) => {
     await login.verifySuccessfulllogin();
 });
 
-test.only("TC_ADMIN_JOB_007 - Edit Existing Pay Grade", async()=>{
+test("TC_ADMIN_JOB_007 - Edit Existing Pay Grade", async()=>{
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Job');
     await adminOrganization.selectDropDownItem('Pay Grades');
