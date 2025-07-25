@@ -26,5 +26,10 @@ class AdminUserManagementPage {
         await expect(this.assertSearchInput).toContainText('Admin');
     }
 
+    async clickResetButton() {
+        await this.page.getByRole('button', { name: 'Reset' }).click();
+    }
+
+
 }
 module.exports = { AdminUserManagementPage };

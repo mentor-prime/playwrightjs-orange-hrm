@@ -1,13 +1,16 @@
 import { test, expect } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage.js';
 import { AdminUserManagementPage } from '../pages/AdminUserManagement.js';
-
+import { AdminOrganizationPage } from '../pages/AdminOrganization.js';
+ 
 let login;
 let adminUserManagement;
-
+let adminOrganization;
+ 
 test.beforeEach(async ({ page }) => {
     login = new LoginPage(page);
     adminUserManagement = new AdminUserManagementPage(page);
+    adminOrganization = new AdminOrganizationPage(page);
     await login.navigate();
     await login.verifySuccessfulllogin();
 });
@@ -18,4 +21,11 @@ test('Admin User Management - Search User', async ({page}) => {
     await adminUserManagement.searchUser('Admin');
     await adminUserManagement.clickSearchButton();
     await adminUserManagement.verifySearchInput();
+});
+
+test('TC_ADMIN_USER_007 - "Reset" Button Functionality', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('User Management');
+    await adminOrganization.selectDropDownItem('Users');
+    await adminUserManagement.clickResetButton();
 });
