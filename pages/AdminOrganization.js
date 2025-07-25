@@ -43,6 +43,8 @@ class AdminOrganizationPage {
         this.nameFieldOnSearch = this.page.getByRole('textbox').nth(1);
         this.cityFieldOnSearch = this.page.getByRole('textbox').nth(2);
         this.resetBtn =  page.getByRole('button', { name: 'reset' });
+        this.countryFieldOnSearch = this.page.locator('.oxd-select-text');
+        this.submitButtonOnSearch = this.page.getByRole('button', { name: 'Search' });
     }
 
     async selectDropDownItem(itemText) {
@@ -244,7 +246,13 @@ async verifyErrorMessage() {
     await expect(this.errorMessage).toHaveText(/Required|Expected format: admin@example\.com/);
 }
 
-
+async verifyLocationSearchFunctionality(name,city,country){
+    await this.nameFieldOnSearch.fill(name);
+    await this.cityFieldOnSearch.fill(city);
+    await this.countryFieldOnSearch.click();
+    await this.page.locator('.oxd-select-option >> text=' + country).click();
+    await this.submitButtonOnSearch.click();
+}
 }
 
 module.exports = { AdminOrganizationPage };

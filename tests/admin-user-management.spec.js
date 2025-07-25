@@ -30,3 +30,8 @@ test('TC_ADMIN_USER_002: Search by Non-Existing Username', async ({page}) => {
     await adminUserManagement.clickSearchButton();
     await adminOrganization.isNoRecordFoundVisible();
 });
+
+test('TC_ADMIN_USER_006: Combined Search Filters',async()=>{
+    await adminUserManagement.clickAdminTab();
+    await adminUserManagement.verifyAdminUserManagementPage('Admin','Admin','user','Enabled');
+});

@@ -1,5 +1,5 @@
 const { expect } = require('@playwright/test');
- 
+
 class AdminJob {
     constructor(page) {
         this.page = page;
@@ -14,6 +14,10 @@ class AdminJob {
     async verifyJobTitilePage(){
         await expect(this.assertJobTitlePage).toHaveText('Job Titles')
     }
+
+    async verifyAddButtonFunctionality() {
+        await this.addButtonOnPageGrade.click();
+    }
 }
- 
-module.exports = { AdminJob };        
+
+module.exports = { AdminJob };

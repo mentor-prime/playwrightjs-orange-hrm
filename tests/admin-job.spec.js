@@ -25,5 +25,9 @@ test('TC_ADMIN_JOB_001: "Job" Menu Item Active State', async () => {
     await adminJob. verifyJobTitilePage();
 })
 
-
- 
+test('TC_ADMIN_JOB_006: "Add" Button Functionality', async()=>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Job');
+    await adminOrganization.selectDropDownItem('Pay Grades');
+    await adminJob.verifyAddButtonFunctionality();
+});

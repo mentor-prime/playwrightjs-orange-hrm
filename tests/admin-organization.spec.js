@@ -190,3 +190,10 @@ test('TC_ADMIN_ORGANZATION_024: "Reset" Button Functionality', async () => {
     await adminOrganization.selectCountry("Pakistan");
     await adminOrganization.clickResetBtn();
 });
+
+test('TC_ADMIN_ORGANIZATION_023: Combined Search Filters',async()=>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('Locations');    
+    await adminOrganization.verifyLocationSearchFunctionality('New','new york','America');
+});
