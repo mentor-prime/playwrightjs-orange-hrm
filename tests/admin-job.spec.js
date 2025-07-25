@@ -23,4 +23,4 @@ test('TC_ADMIN_JOB_006: "Add" Button Functionality', async()=>{
     await adminOrganization.clickTopMenu('Job');
     await adminOrganization.selectDropDownItem('Pay Grades');
     await adminJob.verifyAddButtonFunctionality();
-})
+});
