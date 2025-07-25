@@ -7,7 +7,7 @@ class AdminOrganizationPage {
         this.organizationDropDown = this.page.locator('span.oxd-topbar-body-nav-tab-item:has-text("Organization")')
         this.organizationName = page.locator('.oxd-label.oxd-input-field-required');
         this.employeeCountText = page.locator('p.no-of-employees-value');
-        this.registrationNumber = page.locator('div.oxd-grid-item:has(label:text("Registration Number")) input');
+        //this.registrationNumber = page.locator('div.oxd-grid-item:has(label:text("Registration Number")) input');
         this.taxIdField = this.page.locator('div.oxd-grid-item:has(label:text("Tax ID")) input');
         this.editToggleOnADminOrg = this.page.locator('input[type="checkbox"]');
         this.phone = this.page.locator("input[modelmodifiers='[object Object]']");
@@ -40,6 +40,11 @@ class AdminOrganizationPage {
         this.phoneField = page.locator("input[modelmodifiers='[object Object]']");
         this.faxField = page.locator("(//input[@class='oxd-input oxd-input--active'])[6]");
         this.errorMessage = this.page.locator('span.oxd-input-field-error-message');
+        this.nameFieldOnSearch = this.page.getByRole('textbox').nth(1);
+        this.cityFieldOnSearch = this.page.getByRole('textbox').nth(2);
+        this.countryFieldOnSearch = this.page.locator('.oxd-select-text');
+        this.countryDropdown = this.page.locator('div.oxd-select-text:below(label:text("Country"))');
+        this.resetBtn = this.page.getByRole('button', { name: 'Reset' });
     }
 
     async selectDropDownItem(itemText) {
@@ -49,7 +54,24 @@ class AdminOrganizationPage {
     async clickTopMenu(menuItemText) {
         await this.page.locator(`nav[role='navigation'] li:has-text("${menuItemText}")`).click();
     }
-  
+
+    async enterName(){
+        await this.nameFieldOnSearch.fill('test')
+    }
+
+    async enterCity(){
+        await this.cityFieldOnSearch.fill('Test')
+    }
+
+    async selectCountry(countryName){
+        await this.countryDropdown.click();
+        await this.page.locator(`div[role='option']:has-text("${countryName}")`).click();
+    }
+
+    async clickResetBtn(){
+        await this.resetBtn.click();
+    }
+
     async clickOrganization() {
         await this.organizationDropDown.click();
     }
@@ -228,6 +250,8 @@ async clickSaveButton() {
 async verifyErrorMessage() {
     await expect(this.errorMessage).toHaveText(/Required|Expected format: admin@example\.com/);
 }
+
+
 }
 
 module.exports = { AdminOrganizationPage };

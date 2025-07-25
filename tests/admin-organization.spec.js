@@ -181,3 +181,13 @@ test('TC_ADMIN_ORGANZATION_017: Input Validation - Invalid Format ', async () =>
     await adminOrganization.clickSaveButton();
     await adminOrganization.verifyErrorMessage();
 });
+
+test('TC_ADMIN_ORGANZATION_024: "Reset" Button Functionality', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('Locations');
+    await adminOrganization.enterName();
+    await adminOrganization.enterCity();
+    await adminOrganization.selectCountry("Pakistan");
+    await adminOrganization.clickResetBtn();
+});
