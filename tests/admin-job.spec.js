@@ -5,13 +5,13 @@ import { AdminUserManagementPage } from '../pages/AdminUserManagement.js';
 import { AdminOrganizationPage } from '../pages/AdminOrganization.js';
  
 let login;
-let adminjob;
+let adminJob;
 let adminOrganization;
 let adminUserManagement;
  
 test.beforeEach(async ({ page }) => {
     login = new LoginPage(page);
-    adminjob = new AdminJob(page);
+    adminJob = new AdminJob(page);
     adminOrganization = new AdminOrganizationPage(page);
     adminUserManagement = new AdminUserManagementPage(page);
     await login.navigate();
@@ -22,5 +22,5 @@ test('TC_ADMIN_JOB_006: "Add" Button Functionality', async()=>{
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Job');
     await adminOrganization.selectDropDownItem('Pay Grades');
-    await adminjob.verifyAddButtonFunctionality();
+    await adminJob.verifyAddButtonFunctionality();
 })
