@@ -7,7 +7,7 @@ class AdminOrganizationPage {
         this.organizationDropDown = this.page.locator('span.oxd-topbar-body-nav-tab-item:has-text("Organization")')
         this.organizationName = page.locator('.oxd-label.oxd-input-field-required');
         this.employeeCountText = page.locator('p.no-of-employees-value');
-        this.registrationNumber = page.locator('div.oxd-grid-item:has(label:text("Registration Number")) input');
+        //this.registrationNumber = page.locator('div.oxd-grid-item:has(label:text("Registration Number")) input');
         this.taxIdField = this.page.locator('div.oxd-grid-item:has(label:text("Tax ID")) input');
         this.editToggleOnADminOrg = this.page.locator('input[type="checkbox"]');
         this.phone = this.page.locator("input[modelmodifiers='[object Object]']");
@@ -41,6 +41,11 @@ class AdminOrganizationPage {
         this.faxField = page.locator("(//input[@class='oxd-input oxd-input--active'])[6]");
         this.errorMessage = this.page.locator('span.oxd-input-field-error-message');
         this.addLocationButton = page.getByRole('button', { name: 'Add' });
+        this.nameFieldOnSearch = this.page.getByRole('textbox').nth(1);
+        this.cityFieldOnSearch = this.page.getByRole('textbox').nth(2);
+        this.resetBtn =  page.getByRole('button', { name: 'reset' });
+        this.countryFieldOnSearch = this.page.locator('.oxd-select-text');
+        this.submitButtonOnSearch = this.page.getByRole('button', { name: 'Search' });
     }
 
     async selectDropDownItem(itemText) {
@@ -51,6 +56,18 @@ class AdminOrganizationPage {
         await this.page.locator(`nav[role='navigation'] li:has-text("${menuItemText}")`).click();
     }
 
+    async enterName(){
+        await this.nameFieldOnSearch.fill('test')
+    }
+
+    async enterCity(){
+        await this.cityFieldOnSearch.fill('test')
+    }
+    
+    async clickResetBtn(){
+        await this.resetBtn.click()
+    }
+  
     async clickOrganization() {
         await this.organizationDropDown.click();
     }
@@ -58,47 +75,53 @@ class AdminOrganizationPage {
     async verifyOrganizationName() {
         await expect(this.organizationName).toBeVisible();
     }
+  
     async getEmployeeCount() {
         const countText = await this.employeeCountText.textContent();
         const count = parseInt(countText.trim(), 10);
         return count;
     }
+  
     async verifyRegistrationNumberIsDisplayed() {
         await expect(this.registrationNumber).toBeVisible();
     }
+  
     async verifyTaxIdValue() {
         await this.editToggleOnADminOrg.click();
         const taxIdValue = await this.taxIdField.inputValue();
         const taxID = parseInt(taxIdValue.trim(), 10);
         return taxID;
     }
+  
     async verifyContactFields() {
         await this.editToggleOnADminOrg.click();
         const phoneValue = await this.phone.inputValue();
         const phoneNo = parseInt(phoneValue.trim(), 10);
-
         const faxValue = await this.fax.inputValue();
         const faxNo = parseInt(faxValue.trim(), 10);
-
         return phoneNo, faxNo;
-
     }
 
     async clickEditToggle() {
         await this.generalInfoEditToggle.click();
     }
+  
     async clickAndEnterPhoneNum(value) {
         await this.phoneField.fill(value);
     }
+  
     async clickAndEnterFaxNum(num) {
         await this.faxField.fill(num);
     }
+  
     async clickSaveButton() {
         await this.saveButton.click();
     }
+  
     async EnterLocationName(value) {
         await this.organizationLocationField.fill(value);
     }
+  
     async clickSearchButton() {
         await this.locationSearchButton.click();
     }
@@ -135,7 +158,6 @@ class AdminOrganizationPage {
         } else {
             fieldLocator = labelLocator.locator('input[disabled], textarea[disabled]');
         }
-
         await expect(fieldLocator).toBeVisible();
     }
     async clickEditToggle() {
@@ -236,6 +258,19 @@ class AdminOrganizationPage {
         await expect(this.page).toHaveURL(/.*saveLocation/);
         console.log("Verify the Add button is present, clickable, and opens the form for adding a new location");
     }
+
+async verifyErrorMessage() {
+    await expect(this.errorMessage).toHaveText(/Required|Expected format: admin@example\.com/);
+}
+
+async verifyLocationSearchFunctionality(name,city,country){
+    await this.nameFieldOnSearch.fill(name);
+    await this.cityFieldOnSearch.fill(city);
+    await this.countryFieldOnSearch.click();
+    await this.page.locator('.oxd-select-option >> text=' + country).click();
+    await this.submitButtonOnSearch.click();
+}
+
 }
 
 module.exports = { AdminOrganizationPage };

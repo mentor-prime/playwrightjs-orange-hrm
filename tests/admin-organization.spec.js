@@ -61,7 +61,6 @@ test('TC_ADMIN_ORGANZATION_004: Tax ID Display', async () => {
 //     //console.log(`fax: ${faxNo}`);
 // });
 
-
 test('TC_ADMIN_ORGANZATION_018 - Input Validation - Numeric Fields', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Organization');
@@ -187,4 +186,58 @@ test('TC_ADMIN_ORGANZATION_026: Verify "Add" Button Functionality', async () => 
     await adminOrganization.clickTopMenu('Organization');
     await adminOrganization.selectDropDownItem('Locations');
     await adminOrganization.clickAddButtonOnLocationPage();
+
+test('TC_ADMIN_ORGANZATION_018 - Input Validation - Numeric Fields', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('General Information');
+    await adminOrganization.verifyOrganizationName();
+    await adminOrganization.clickEditToggle();
+    await adminOrganization.clickAndEnterPhoneNum('32512551658');
+    await adminOrganization.clickAndEnterFaxNum('300016');
+    await adminOrganization.clickSaveButton();
+});
+
+test('TC_ADMIN_ORGANZATION_019 - Search by Existing Location Name', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('Locations');
+    await adminOrganization.EnterLocationName('new york');
+    await adminOrganization.clickSearchButton();
+    await adminOrganization.getRecordCount();
+});
+
+test('TC_ADMIN_ORGANZATION_020 - Search by Non-Existing Location Name', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('Locations');
+    await adminOrganization.EnterLocationName('non existing');
+    await adminOrganization.clickSearchButton();
+    await adminOrganization.isNoRecordFoundVisible();
+});
+
+test('TC_ADMIN_ORGANZATION_021 - Search by City', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('Locations');
+    await adminOrganization.EnterLocationCity('new york');
+    await adminOrganization.clickSearchButton();
+    await adminOrganization.getRecordCount();
+});  
+
+test('TC_ADMIN_ORGANZATION_024: "Reset" Button Functionality', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('Locations');
+    await adminOrganization.enterName();
+    await adminOrganization.enterCity();
+    await adminOrganization.selectCountry("Pakistan");
+    await adminOrganization.clickResetBtn();
+});
+
+test('TC_ADMIN_ORGANIZATION_023: Combined Search Filters',async()=>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('Locations');    
+    await adminOrganization.verifyLocationSearchFunctionality('New','new york','America');
 });
