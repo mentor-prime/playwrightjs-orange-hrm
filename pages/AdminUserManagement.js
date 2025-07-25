@@ -30,7 +30,7 @@ class AdminUserManagementPage {
     async clickSearchButton() {
         await this.searchBtn.click();
     }
-    
+
     async verifySearchInput() {
         await expect(this.assertSearchInput).toContainText('Admin');
     }
