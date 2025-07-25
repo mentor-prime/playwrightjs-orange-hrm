@@ -190,4 +190,3 @@ test('TC_ADMIN_ORGANZATION_024: "Reset" Button Functionality', async () => {
     await adminOrganization.selectCountry("Pakistan");
     await adminOrganization.clickResetBtn();
 });
-

@@ -7,7 +7,7 @@ class AdminOrganizationPage {
         this.organizationDropDown = this.page.locator('span.oxd-topbar-body-nav-tab-item:has-text("Organization")')
         this.organizationName = page.locator('.oxd-label.oxd-input-field-required');
         this.employeeCountText = page.locator('p.no-of-employees-value');
-        this.registrationNumber = page.locator('div.oxd-grid-item:has(label:text("Registration Number")) input');
+        //this.registrationNumber = page.locator('div.oxd-grid-item:has(label:text("Registration Number")) input');
         this.taxIdField = this.page.locator('div.oxd-grid-item:has(label:text("Tax ID")) input');
         this.editToggleOnADminOrg = this.page.locator('input[type="checkbox"]');
         this.phone = this.page.locator("input[modelmodifiers='[object Object]']");
@@ -243,6 +243,8 @@ async clickSaveButton() {
 async verifyErrorMessage() {
     await expect(this.errorMessage).toHaveText(/Required|Expected format: admin@example\.com/);
 }
+
+
 }
 
 module.exports = { AdminOrganizationPage };
