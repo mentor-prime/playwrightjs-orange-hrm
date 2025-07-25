@@ -12,8 +12,18 @@ test.beforeEach(async ({ page }) => {
     await login.verifySuccessfulllogin();
 });
 
-test('Admin User Management - Search User', async ({page}) => {
+test('Admin User Management - Search User', async ({ page }) => {
     await adminUserManagement.clickAdminTab();
+    await adminUserManagement.verifyAdminUserManagementPage();
+    await adminUserManagement.searchUser('Admin');
+    await adminUserManagement.clickSearchButton();
+    await adminUserManagement.verifySearchInput();
+});
+
+test('TC_ADMIN_USER_004: Search by Employee Name (Partial Match)', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminUserManagement.clickTopMenu('User Management');
+    await adminUserManagement.selectDropDownItem('Users');
     await adminUserManagement.verifyAdminUserManagementPage();
     await adminUserManagement.searchUser('Admin');
     await adminUserManagement.clickSearchButton();
