@@ -4,19 +4,31 @@ import { AdminEducationPage } from '../pages/AdminEducation.js';
 import { AdminUserManagementPage } from '../pages/AdminUserManagement.js';
 import { AdminOrganizationPage } from '../pages/AdminOrganization.js';
 
+
+
+
 let login;
-let admineducation;
+let adminEducation;
 let adminUserManagement;
-let adminOrganization;
+let adminOrganization; 
 
 test.beforeEach(async ({ page }) => {
     login = new LoginPage(page);
-    admineducation = new AdminEducationPage(page);
-    adminUserManagement = new AdminUserManagementPage(page);
+    adminEducation = new AdminEducationPage(page);
     adminOrganization = new AdminOrganizationPage(page);
+    adminUserManagement = new AdminUserManagementPage(page);
     await login.navigate();
     await login.verifySuccessfulllogin();
 });
+
+
+test('TC_ADMIN_QUALIFICATION_001: Verify "Add" Button Functionality', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Qualifications');
+    await adminOrganization.selectDropDownItem('Skills');
+    await adminEducation.clickAddButton();
+});
+
 test('TC_ADMIN_QUALIFICATION_002: Edit Education Record', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Qualifications');
@@ -26,3 +38,26 @@ test('TC_ADMIN_QUALIFICATION_002: Edit Education Record', async () => {
     await admineducation.verifySuccessToast();
 
 })
+test('TC_ADMIN_QUALIFICATION_004: "Records Found" Count Accuracy', async()=>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Qualifications');
+    await adminOrganization.selectDropDownItem('Skills');
+    await admineducation.verifyRecordsCount();
+});
+
+
+test('TC_ADMIN_QUALIFICATION_005: "Add" Button Functionality', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Qualifications');
+    await adminOrganization.selectDropDownItem('Education');
+    await adminEducation.clickAddBtn();
+    await adminEducation.verifyAddEducationPage();
+})
+
+test('TC_ADMIN_QUALIFICATION_006: Delete Single Education Record', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Qualifications');
+    await adminOrganization.selectDropDownItem('Education');
+    await adminEducation.clickDeleteIcon(2);
+    await adminEducation.confirmDelete();
+});
