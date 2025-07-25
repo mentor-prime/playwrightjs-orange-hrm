@@ -13,8 +13,8 @@ let adminOrganization;
 test.beforeEach(async ({ page }) => {
     login = new LoginPage(page);
     adminEducation = new AdminEducationPage(page);
-    adminUserManagement = new AdminUserManagementPage(page);
     adminOrganization = new AdminOrganizationPage(page);
+    adminUserManagement = new AdminUserManagementPage(page);
     await login.navigate();
     await login.verifySuccessfulllogin();
 });
@@ -25,4 +25,26 @@ test('TC_ADMIN_QUALIFICATION_006: Delete Single Education Record', async () => {
     await adminOrganization.selectDropDownItem('Education');
     await adminEducation.clickDeleteIcon(2);
     await adminEducation.confirmDelete();
+});
+test('TC_ADMIN_QUALIFICATION_001: Verify "Add" Button Functionality', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Qualifications');
+    await adminOrganization.selectDropDownItem('Skills');
+    await adminEducation.clickAddButton();
+});
+
+test('TC_ADMIN_QUALIFICATION_005: "Add" Button Functionality', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Qualifications');
+    await adminOrganization.selectDropDownItem('Education');
+    await adminEducation.clickAddBtn();
+    await adminEducation.verifyAddEducationPage();
 })
+
+test('TC_ADMIN_QUALIFICATION_004: "Records Found" Count Accuracy', async()=>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Qualifications');
+    await adminOrganization.selectDropDownItem('Skills');
+    await admineducation.verifyRecordsCount();
+});
+
