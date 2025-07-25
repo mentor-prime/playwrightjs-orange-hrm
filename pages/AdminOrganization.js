@@ -40,6 +40,7 @@ class AdminOrganizationPage {
         this.phoneField = page.locator("input[modelmodifiers='[object Object]']");
         this.faxField = page.locator("(//input[@class='oxd-input oxd-input--active'])[6]");
         this.errorMessage = this.page.locator('span.oxd-input-field-error-message');
+        this.recordsFoundLabel = this.page.getByText(/\(\d+\) Records Found/);
     }
 
     async selectDropDownItem(itemText) {
@@ -228,6 +229,11 @@ async clickSaveButton() {
 async verifyErrorMessage() {
     await expect(this.errorMessage).toHaveText(/Required|Expected format: admin@example\.com/);
 }
+
+async verifyRecordsFoundLabel(){
+    await expect(this.recordsFoundLabel).toBeVisible()
+}
+
 }
 
 module.exports = { AdminOrganizationPage };
