@@ -71,12 +71,12 @@ test('TC_ADMIN_QUALIFICATION_006: Delete Single Education Record', async () => {
     await adminEducation.confirmDelete();
 });
 
-test('TC_ADMIN_QUALIFICATION_007: "Records Found" Count Accuracy', async () => {
+test.only('TC_ADMIN_QUALIFICATION_007: "Records Found" Count Accuracy', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Qualifications');
-    await adminOrganization.selectDropDownItem('Education');
-    await adminEducation.verifyPageTitle("Education");
-   // await adminEducation.verifyRecordsCount();
+    await adminOrganization.selectDropDownItem('Licenses');
+    await adminEducation.verifyPageTitle("Licenses");
+   await adminEducation.verifyRecordsCount();
 });
 
 
