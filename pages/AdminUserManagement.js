@@ -66,6 +66,10 @@ class AdminUserManagementPage {
         await this.page.getByRole('button', { name: 'Reset' }).click();
     }
 
+    async clickAddButton() {
+        await this.page.getByRole('button', { name: 'Add' }).click();
+    }
+
 
 }
 module.exports = { AdminUserManagementPage };
