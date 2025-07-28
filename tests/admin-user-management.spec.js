@@ -83,3 +83,11 @@ test('TC_ADMIN_USER_008 - Empty Search', async () => {
     await adminUserManagement.clickSearchButton();
     await adminEducation.verifyRecordsCount();
 });
+
+test('TC_ADMIN_USER_009 - "Add" Button Functionality', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('User Management');
+    await adminOrganization.selectDropDownItem('Users');
+    await adminUserManagement.clickAddButton();
+    await adminEducation.verifyPageTitle("Add User");
+});
