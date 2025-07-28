@@ -91,3 +91,11 @@ test('TC_ADMIN_USER_009 - "Add" Button Functionality', async () => {
     await adminUserManagement.clickAddButton();
     await adminEducation.verifyPageTitle("Add User");
 });
+
+test('TC_ADMIN_USER_010 - Edit Existing User', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('User Management');
+    await adminOrganization.selectDropDownItem('Users');
+    await adminEducation.clickEditIcon(0);
+    await adminEducation.verifyPageTitle("Edit User");
+});
