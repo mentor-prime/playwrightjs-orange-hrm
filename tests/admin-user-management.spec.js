@@ -81,5 +81,5 @@ test('TC_ADMIN_USER_008 - Empty Search', async () => {
     await adminOrganization.clickTopMenu('User Management');
     await adminOrganization.selectDropDownItem('Users');
     await adminUserManagement.clickSearchButton();
-    await adminEducation.verifyRecordsCount(4);
+    await adminEducation.verifyRecordsCount();
 });

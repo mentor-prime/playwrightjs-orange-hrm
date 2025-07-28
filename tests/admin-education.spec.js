@@ -33,9 +33,9 @@ test('TC_ADMIN_QUALIFICATION_002: Edit Education Record', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Qualifications');
     await adminOrganization.selectDropDownItem('Education');
-    await admineducation.clickEditButton();
-    await admineducation.clickSaveButton();
-    await admineducation.verifySuccessToast();
+    await adminEducation.clickEditButton();
+    await adminEducation.clickSaveButton();
+    await adminEducation.verifySuccessToast();
 
 });
 
@@ -69,6 +69,23 @@ test('TC_ADMIN_QUALIFICATION_006: Delete Single Education Record', async () => {
     await adminOrganization.selectDropDownItem('Education');
     await adminEducation.clickDeleteIcon(2);
     await adminEducation.confirmDelete();
+});
+
+test('TC_ADMIN_QUALIFICATION_007: "Records Found" Count Accuracy', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Qualifications');
+    await adminOrganization.selectDropDownItem('Education');
+    await adminEducation.verifyPageTitle("Education");
+   await adminEducation.verifyRecordsCount();
+});
+
+test('TC_ADMIN_QUALIFICATION_008: "Edit Existing Education Record', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Qualifications');
+    await adminOrganization.selectDropDownItem('Education');
+    await adminEducation.clickEditIcon(0);
+    await adminEducation.clickSaveButton();
+    await adminEducation.verifySuccessToast();
 });
 
 
