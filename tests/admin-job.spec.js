@@ -4,6 +4,7 @@ import { AdminJob } from '../pages/AdminJob.js';
 import { AdminUserManagementPage } from '../pages/AdminUserManagement.js';
 import { AdminOrganizationPage } from '../pages/AdminOrganization.js';
 
+
 let login;
 let adminJob;
 let adminOrganization;
@@ -18,7 +19,13 @@ test.beforeEach(async ({ page }) => {
     await login.verifySuccessfulllogin();
 });
 
- 
+test('TC_ADMIN_JOB_001: "Job" Menu Item Active State', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Job');
+    await adminOrganization.selectDropDownItem('Job Titles');
+    await adminJob. verifyJobTitilePage();
+});
+
 test('TC_ADMIN_JOB_003: Edit Existing Job Title', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Job');
@@ -36,12 +43,12 @@ test('TC_ADMIN_JOB_004: Delete Single Job Title', async () => {
     await adminJob.confirmDelete();
 });
 
-test('TC_ADMIN_JOB_001: "Job" Menu Item Active State', async () => {
+test('TC_ADMIN_JOB_005 : "Records Found" Count Accuracy', async()=>{
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Job');
     await adminOrganization.selectDropDownItem('Job Titles');
-    await adminJob. verifyJobTitilePage();
-})
+    await adminjob.verifyRecordsCount();
+});
 
 test('TC_ADMIN_JOB_006: "Add" Button Functionality', async()=>{
     await adminUserManagement.clickAdminTab();
@@ -49,4 +56,5 @@ test('TC_ADMIN_JOB_006: "Add" Button Functionality', async()=>{
     await adminOrganization.selectDropDownItem('Pay Grades');
     await adminJob.verifyAddButtonFunctionality();
 });
+
 

@@ -40,6 +40,7 @@ class AdminOrganizationPage {
         this.phoneField = page.locator("input[modelmodifiers='[object Object]']");
         this.faxField = page.locator("(//input[@class='oxd-input oxd-input--active'])[6]");
         this.errorMessage = this.page.locator('span.oxd-input-field-error-message');
+        this.editLocation = page.locator('button:has(i.bi-pencil-fill)').nth(0);
         this.recordsFoundLabel = this.page.getByText(/\(\d+\) Records Found/);
         this.addLocationButton = page.getByRole('button', { name: 'Add' });
         this.nameFieldOnSearch = this.page.getByRole('textbox').nth(1);
@@ -47,6 +48,7 @@ class AdminOrganizationPage {
         this.resetBtn =  page.getByRole('button', { name: 'reset' });
         this.countryFieldOnSearch = this.page.locator('.oxd-select-text');
         this.submitButtonOnSearch = this.page.getByRole('button', { name: 'Search' });
+
     }
 
     async selectDropDownItem(itemText) {
@@ -98,6 +100,11 @@ class AdminOrganizationPage {
         await this.editToggleOnADminOrg.click();
         const phoneValue = await this.phone.inputValue();
         const phoneNo = parseInt(phoneValue.trim(), 10);
+
+        const faxValue = await this.fax.inputValue();
+        const faxNo = parseInt(faxValue.trim(), 10);
+
+        return phoneNo, faxNo;
         const faxValue = await this.fax.inputValue();
         const faxNo = parseInt(faxValue.trim(), 10);
         return phoneNo, faxNo;
@@ -247,6 +254,13 @@ class AdminOrganizationPage {
 
     async clickSaveButton() {
         await this.saveButton.click();
+    }
+
+    async verifyErrorMessage() {
+        await expect(this.errorMessage).toHaveText(/Required|Expected format: admin@example\.com/);
+    }
+    async clickEditLocation() {
+        await this.editLocation.click();
     }
 
     async verifyErrorMessage() {

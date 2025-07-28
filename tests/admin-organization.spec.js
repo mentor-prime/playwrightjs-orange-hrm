@@ -144,6 +144,15 @@ test('TC_ADMIN_ORGANZATION_017: Input Validation - Invalid Format ', async () =>
     await adminOrganization.verifyErrorMessage();
 });
 
+test('TC_ADMIN_ORGANZATION_027 : Edit Existing Location', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('Locations');
+    await adminOrganization.clickEditLocation();
+    await adminOrganization.clickSaveButton();
+    await adminOrganization.verifySuccessToast();
+});
+
 test('TC_ADMIN_ORGANZATION_018 - Input Validation - Numeric Fields', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Organization');
