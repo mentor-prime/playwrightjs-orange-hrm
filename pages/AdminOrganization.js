@@ -48,6 +48,20 @@ class AdminOrganizationPage {
         this.resetBtn =  page.getByRole('button', { name: 'reset' });
         this.countryFieldOnSearch = this.page.locator('.oxd-select-text');
         this.submitButtonOnSearch = this.page.getByRole('button', { name: 'Search' });
+        this.rowCards = page.locator('.oxd-table-card');
+        this.deleteButton = page.locator('i.oxd-icon.bi-trash');
+        this.confirmDeleteButton = page.locator('button:has-text("Yes, Delete")');
+        this.toastMessage = page.locator('.oxd-toast-content');
+    }
+
+    async deleteLocationByIndex(index = 0) {
+        const row = this.rowCards.nth(index);
+        const checkbox = row.locator('.oxd-checkbox-wrapper');
+        await checkbox.click();
+        const deleteIcon = row.locator('i.oxd-icon.bi-trash');
+        await deleteIcon.click();
+        await this.confirmDeleteButton.click();
+        await expect(this.toastMessage).toContainText('Successfully Deleted');
     }
 
     async selectDropDownItem(itemText) {
