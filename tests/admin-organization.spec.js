@@ -2,17 +2,20 @@ import { test, expect } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage.js';
 import { AdminOrganizationPage } from '../pages/AdminOrganization.js';
 import { AdminUserManagementPage } from '../pages/AdminUserManagement.js';
+import { AdminEducationPage } from '../pages/AdminEducation.js';
 
 
 let login;
 let adminOrganization;
 let adminUserManagement;
+let adminEducation;
 
 
 test.beforeEach(async ({ page }) => {
     login = new LoginPage(page);
     adminOrganization = new AdminOrganizationPage(page);
     adminUserManagement = new AdminUserManagementPage(page);
+    adminEducation = new AdminEducationPage(page);
     await login.navigate();
     await login.verifySuccessfulllogin();
 });
@@ -247,5 +250,27 @@ test('TC_ADMIN_ORGANZATION_029 : Root Node Display', async () => {
     await adminOrganization.selectDropDownItem('Structure');
     await adminOrganization.verifyTopLevelNodeText();
 });
+
+test('TC_ADMIN_ORGANIZATION_030 - Verify Hierarchical Display of Organization Structure', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('Structure');
+    await adminEducation.verifyPageTitle('Organization Structure');
+
+    await adminOrganization.verifyOrgNodeVisible('100: Administration');
+    await adminOrganization.verifyOrgNodeVisible('Engineering');
+    await adminOrganization.verifyOrgNodeVisible('Sales & Marketing');
+    await adminOrganization.verifyOrgNodeVisible('Client Services');
+    await adminOrganization.verifyOrgNodeVisible('Finance');
+    await adminOrganization.verifyOrgNodeVisible('Human Resources');
+    await adminOrganization.verifyOrgNodeVisible('1: hola');
+    await adminOrganization.verifyOrgNodeVisible('juan perez');
+        
+});
+
+
+
+
+
 
 

@@ -84,6 +84,8 @@ class AdminOrganizationPage {
     this.confirmDeleteButton = page.locator('button:has-text("Yes, Delete")');
     this.toastMessage = page.locator(".oxd-toast-content");
     this.topLevelNode = page.locator('.oxd-text.oxd-text--p.--parent')
+    this.hierarchicalStucture = page.locator(".oxd-tree-view");
+    this.nodeByName = (name) => this.page.locator('.org-name', { hasText: name });
   }
 
   async deleteLocationByIndex(index = 0) {
@@ -280,7 +282,7 @@ class AdminOrganizationPage {
     await this.page.locator("div.oxd-select-text-input").click();
     await this.page.locator('div[role="option"]', { hasText: country }).click();
   }
-  
+
   async selectCountry(country) {
     await this.page.locator("div.oxd-select-text-input").click();
     await this.page.locator(`div[role="option"] >> text="${country}"`).click();
@@ -315,12 +317,17 @@ class AdminOrganizationPage {
     await this.page.locator(".oxd-select-option >> text=" + country).click();
     await this.submitButtonOnSearch.click();
   }
-  
-  async verifyTopLevelNodeText(){
+
+  async verifyTopLevelNodeText() {
     const textTopNode = await this.topLevelNode.textContent();
-    console.log('node text',textTopNode);
+    console.log('node text', textTopNode);
     await expect(this.topLevelNode).toHaveText(textTopNode)
   }
+
+  async verifyOrgNodeVisible(name) {
+    await expect(this.nodeByName(name)).toBeVisible();
+  }
+
 }
 
 module.exports = { AdminOrganizationPage };
