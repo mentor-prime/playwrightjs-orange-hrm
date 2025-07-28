@@ -234,4 +234,12 @@ test('TC_ADMIN_ORGANZATION_027 : Edit Existing Location', async () => {
     await adminOrganization.verifySuccessToast();
 });
 
+test('TC_ADMIN_ORGANZATION_028 : Delete Single Location', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('Locations');
+    await adminOrganization.deleteLocationByIndex(0);
+});
+
+
 
