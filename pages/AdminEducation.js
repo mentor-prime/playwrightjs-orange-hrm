@@ -8,7 +8,9 @@ class AdminEducationPage {
         this.editIcon = this.page.locator('.oxd-icon.bi-pencil-fill');
         this.saveButton = page.getByRole('button', { name: 'Save' });
         this.successToast = page.locator('.oxd-toast-content');
-      this.addButton = this.page.getByRole('button', { name: 'Add' });
+        this.addButton = this.page.getByRole('button', { name: 'Add' });
+        //this.recordsFound = this.page.locator('.oxd-text.oxd-text--span.oxd-table-pagination-total');
+        this.recordsFound = this.page.getByText(/\(\d+\) Records Found/);
     }
     async clickDeleteIcon(elementIndex) {
         await this.deleteIcon.nth(elementIndex).click();
@@ -35,8 +37,10 @@ class AdminEducationPage {
         console.log("Verify 'Add' button functionality is present, clickable and redirect to Add Skill Page.");
     }
 
-    async verifyRecordsCount() {
-        await expect(this.recordsFound).toHaveText(/\(\d+\) Record Found/);
+    async verifyRecordsCount(recordsCount) {
+        const recordText = await this.recordsFound.textContent();
+        await expect(this.recordsFound).toHaveText(` (${recordsCount}\) Records Found`);
+        console.log('the count is', recordText);
  }
 }
 
