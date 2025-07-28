@@ -8,7 +8,9 @@ class AdminEducationPage {
         this.editIcon = this.page.locator('.oxd-icon.bi-pencil-fill');
         this.saveButton = page.getByRole('button', { name: 'Save' });
         this.successToast = page.locator('.oxd-toast-content');
-      this.addButton = this.page.getByRole('button', { name: 'Add' });
+        this.addButton = this.page.getByRole('button', { name: 'Add' });
+        this.recordsFound = this.page.getByText(/\(\d+\) Records Found/);
+        this.assertAddPage = page.locator(".oxd-text.oxd-text--h6.orangehrm-main-title");
     }
     async clickDeleteIcon(elementIndex) {
         await this.deleteIcon.nth(elementIndex).click();
@@ -37,7 +39,15 @@ class AdminEducationPage {
 
     async verifyRecordsCount() {
         await expect(this.recordsFound).toHaveText(/\(\d+\) Record Found/);
- }
+    }
+
+    async verifyAddEducationPage() {
+        await expect(this.assertAddPage).toHaveText("Add Education");
+    }
+
+    async verifyPageTitle(value) {
+        await expect(this.assertAddPage).toHaveText(value);
+    }
 }
 
 module.exports = { AdminEducationPage };
