@@ -115,7 +115,7 @@ test('TC_ADMIN_ORGANZATION_015: Update Note Information ', async () => {
     await adminOrganization.clickTopMenu('Organization');
     await adminOrganization.selectDropDownItem('General Information');
     await adminOrganization.verifyOrganizationName();
-    await adminOrganization.verifyUpdatingNoteField();
+    await adminOrganization.verifyUpdatingNoteField();  
 });
 
 test('TC_ADMIN_ORGANZATION_016: Input Validation - Required Fields ', async () => {
@@ -124,8 +124,8 @@ test('TC_ADMIN_ORGANZATION_016: Input Validation - Required Fields ', async () =
     await adminOrganization.selectDropDownItem('General Information');
     await adminOrganization.verifyOrganizationName();
     await adminOrganization.enableEditMode();
-    await adminOrganization.fillBasicOrgDetails(' ', ' ', ' ', ' ');
-    await adminOrganization.fillAddressDetails(' ', ' ', ' ', ' ', ' ');
+    await adminOrganization.fillBasicOrgDetails(' ',' ',' ',' ');
+    await adminOrganization.fillAddressDetails(' ',' ',' ',' ',' ');
     await adminOrganization.selectCountry('Benin');
     await adminOrganization.clickSaveButton();
     await adminOrganization.verifyErrorMessage();
@@ -137,20 +137,11 @@ test('TC_ADMIN_ORGANZATION_017: Input Validation - Invalid Format ', async () =>
     await adminOrganization.selectDropDownItem('General Information');
     await adminOrganization.verifyOrganizationName();
     await adminOrganization.enableEditMode();
-    await adminOrganization.fillBasicOrgDetails(' ', ' ', ' ', ' 11#gmial');
-    await adminOrganization.fillAddressDetails(' ', ' ', ' ', ' ', ' ');
+    await adminOrganization.fillBasicOrgDetails(' ',' ',' ',' 11#gmial');
+    await adminOrganization.fillAddressDetails(' ',' ',' ',' ',' ');
     await adminOrganization.selectCountry('Benin');
     await adminOrganization.clickSaveButton();
     await adminOrganization.verifyErrorMessage();
-});
-
-test('TC_ADMIN_ORGANZATION_027 : Edit Existing Location', async () => {
-    await adminUserManagement.clickAdminTab();
-    await adminOrganization.clickTopMenu('Organization');
-    await adminOrganization.selectDropDownItem('Locations');
-    await adminOrganization.clickEditLocation();
-    await adminOrganization.clickSaveButton();
-    await adminOrganization.verifySuccessToast();
 });
 
 test('TC_ADMIN_ORGANZATION_018 - Input Validation - Numeric Fields', async () => {
@@ -191,10 +182,19 @@ test('TC_ADMIN_ORGANZATION_021 - Search by City', async () => {
     await adminOrganization.getRecordCount();
 });
 
+test('TC_ADMIN_ORGANIZATION_022 - Filter by Country', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('Locations');
+    await adminOrganization.selectCountry('United States');
+    await adminOrganization.clickSearchButton();
+    await adminOrganization.verifyRecordsFoundLabel();
+});
+
 test('TC_ADMIN_ORGANIZATION_023: Combined Search Filters',async()=>{
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Organization');
-    await adminOrganization.selectDropDownItem('Locations');    
+    await adminOrganization.selectDropDownItem('Locations');
     await adminOrganization.verifyLocationSearchFunctionality('New','new york','America');
 });
 
@@ -223,7 +223,15 @@ test('TC_ADMIN_ORGANZATION_026: Verify "Add" Button Functionality', async () => 
     await adminOrganization.selectDropDownItem('Locations');
     await adminOrganization.clickAddButtonOnLocationPage();
 
+});
 
+test('TC_ADMIN_ORGANZATION_027 : Edit Existing Location', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('Locations');
+    await adminOrganization.clickEditLocation();
+    await adminOrganization.clickSaveButton();
+    await adminOrganization.verifySuccessToast();
 });
 
 

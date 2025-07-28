@@ -10,7 +10,7 @@ import { AdminOrganizationPage } from '../pages/AdminOrganization.js';
 let login;
 let adminEducation;
 let adminUserManagement;
-let adminOrganization; 
+let adminOrganization;
 
 test.beforeEach(async ({ page }) => {
     login = new LoginPage(page);
@@ -37,7 +37,16 @@ test('TC_ADMIN_QUALIFICATION_002: Edit Education Record', async () => {
     await admineducation.clickSaveButton();
     await admineducation.verifySuccessToast();
 
-})
+});
+
+test("TC_ADMIN_QUALIFICATION_003 - Delete Single Skill", async()=>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Qualifications');
+    await adminOrganization.selectDropDownItem('Skills');
+    await adminEducation.clickDeleteIcon(1);
+    await adminEducation.confirmDelete();
+});
+
 test('TC_ADMIN_QUALIFICATION_004: "Records Found" Count Accuracy', async()=>{
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Qualifications');
@@ -61,3 +70,5 @@ test('TC_ADMIN_QUALIFICATION_006: Delete Single Education Record', async () => {
     await adminEducation.clickDeleteIcon(2);
     await adminEducation.confirmDelete();
 });
+
+

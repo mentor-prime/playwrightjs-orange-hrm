@@ -7,9 +7,10 @@ class AdminJob {
         this.editIcon = this.page.locator('.oxd-icon.bi-pencil-fill');
         this.jobTitleInput = this.page.locator("div[class='oxd-input-group oxd-input-field-bottom-space'] div input[class='oxd-input oxd-input--active']");
         this.assertJobTitlePage = page.locator(".oxd-text.oxd-text--h6.orangehrm-main-title");
+        this.pageTitle = this.page.locator("h6.oxd-text.oxd-text--h6.orangehrm-main-title");
         this.recordsFound = this.page.locator('text=/\\(\\d+\\) Records? Found/');
     }
- 
+
     async verifyAddButtonFunctionality() {
         await this.addButtonOnPageGrade.click();
     }
@@ -27,12 +28,14 @@ class AdminJob {
         await expect(this.assertJobTitlePage).toHaveText('Job Titles')
     }
 
-    async verifyAddButtonFunctionality() {
-        await this.addButtonOnPageGrade.click();
-    }
     async verifyRecordsCount() {
         await expect(this.recordsFound).toHaveText(/ *\(\d+\) Records? Found/);
     }
+
+    async verifyPageTitle(expectedTitle) {
+        await expect(this.pageTitle.filter({ hasText: expectedTitle })).toHaveText(expectedTitle);
+    }
+
 }
 
 module.exports = { AdminJob };

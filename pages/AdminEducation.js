@@ -26,7 +26,7 @@ class AdminEducationPage {
         await expect(this.successToast).toBeVisible();
         await this.successToast.waitFor({ state: 'visible', timeout: 5000 });
         await expect(this.successToast).toContainText('Success');
-    }  
+    }
 
     async clickAddButton() {
         await expect(this.addButton).toBeVisible();
@@ -40,4 +40,4 @@ class AdminEducationPage {
  }
 }
 
-module.exports = { AdminEducationPage };              
+module.exports = { AdminEducationPage };

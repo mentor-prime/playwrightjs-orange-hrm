@@ -62,5 +62,10 @@ class AdminUserManagementPage {
         await this.page.locator('.oxd-select-option >> text=' + userStatus).click();
         await this.submitButtonOnSearch.click();
     }
+    async clickResetButton() {
+        await this.page.getByRole('button', { name: 'Reset' }).click();
+    }
+
+
 }
 module.exports = { AdminUserManagementPage };

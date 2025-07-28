@@ -58,3 +58,11 @@ test('TC_ADMIN_JOB_006: "Add" Button Functionality', async()=>{
 });
 
 
+
+test("TC_ADMIN_JOB_007 - Edit Existing Pay Grade", async()=>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Job');
+    await adminOrganization.selectDropDownItem('Pay Grades');
+    await adminJob.clickEditIcon(1);
+    await adminJob.verifyPageTitle('Edit Pay Grade');
+});
