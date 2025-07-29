@@ -72,12 +72,18 @@ class AdminUserManagementPage {
         await this.page.getByRole('button', { name: 'Add' }).click();
     }
 
-    async verifyRecordsCount(){
+    async verifyRecordsCount() {
         await this.page.waitForSelector('.oxd-table-card');
         const recordCount = await this.parentRecordsCard.count();
         console.log('count reocrods', recordCount);
         await expect(this.recordsFoundLabel).toBeVisible();
         await expect(this.recordsFoundLabel).toHaveText(`(${recordCount}) Records Found`)
+    }
+
+    async verifyTableHeader(expectedHeaders) {
+        for (const headerText of expectedHeaders) {
+            await expect(this.page.locator('.oxd-label', { hasText: headerText }), `Missing header: "${headerText}"`).toBeVisible();
+        }
     }
 }
 module.exports = { AdminUserManagementPage };
