@@ -88,4 +88,20 @@ test('TC_ADMIN_QUALIFICATION_008: "Edit Existing Education Record', async () => 
     await adminEducation.verifySuccessToast();
 });
 
+test('TC_ADMIN_QUALIFICATION_009: "Add" Button Functionality', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Qualifications');
+    await adminOrganization.selectDropDownItem('Licenses');
+    await adminEducation.clickOnAddButton();
+    await adminEducation.verifyPageTitle("Add License")
+});
 
+test('TC_ADMIN_QUALIFICATION_010: Edit Existing License Record', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Qualifications');
+    await adminOrganization.selectDropDownItem('Licenses');
+    await adminEducation.clickEditIcon(0);
+    await adminEducation.verifyPageTitle("Edit License")
+    await adminEducation.clickSaveButton();
+    await adminEducation.verifySuccessToast();
+});

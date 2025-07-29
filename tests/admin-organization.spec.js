@@ -241,5 +241,11 @@ test('TC_ADMIN_ORGANZATION_028 : Delete Single Location', async () => {
     await adminOrganization.deleteLocationByIndex(0);
 });
 
+test('TC_ADMIN_ORGANZATION_029 : Root Node Display', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('Structure');
+    await adminOrganization.verifyTopLevelNodeText();
+});
 
 
