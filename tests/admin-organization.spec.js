@@ -316,5 +316,17 @@ test('TC_ADMIN_ORGANIZATION_033: "Edit" Toggle Button Functionality', async()=>{
     await adminOrganization.verifyEditModeEnabled();
 })
 
+test('TC_ADMIN_ORGANIZATION_034: Add New Organizational Unit', async()=>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('Structure');
+    await adminEducation.verifyPageTitle('Organization Structure');
+    await adminOrganization.enableEditMode();
+    await adminOrganization.AddNewOrganizationUnit();
+    await adminOrganization.enterNewOrganizationName();
+    await adminOrganization.clickSaveButton();
+
+});
+
 
 
