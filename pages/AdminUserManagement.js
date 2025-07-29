@@ -75,7 +75,7 @@ class AdminUserManagementPage {
     async verifyRecordsCount() {
         await this.page.waitForSelector('.oxd-table-card');
         const recordCount = await this.parentRecordsCard.count();
-        console.log('count reocrods', recordCount);
+        console.log('count records', recordCount);
         await expect(this.recordsFoundLabel).toBeVisible();
         await expect(this.recordsFoundLabel).toHaveText(`(${recordCount}) Records Found`)
     }
