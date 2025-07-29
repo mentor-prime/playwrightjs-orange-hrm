@@ -271,6 +271,20 @@ test('TC_ADMIN_ORGANIZATION_030 - Verify Hierarchical Display of Organization St
     await adminOrganization.verifyOrgNodeVisible('juan perez');
 });
 
+test('TC_ADMIN_ORGANIZATION_031 - Department/Unit Names Display', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('Structure');
+    await adminEducation.verifyPageTitle('Organization Structure');
+    await adminOrganization.verifyOrgNodeVisible('100: Administration');
+    await adminOrganization.verifyOrgNodeVisible('Engineering');
+    await adminOrganization.verifyOrgNodeVisible('Client Services');
+    await adminOrganization.verifyOrgNodeVisible('Finance');
+    await adminOrganization.verifyOrgNodeVisible('Human Resources');
+    await adminOrganization.verifyOrgNodeVisible('1: hola');
+    await adminOrganization.verifyOrgNodeVisible('juan perez');
+});
+
 
 
 
