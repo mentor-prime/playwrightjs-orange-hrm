@@ -105,3 +105,12 @@ test('TC_ADMIN_QUALIFICATION_010: Edit Existing License Record', async () => {
     await adminEducation.clickSaveButton();
     await adminEducation.verifySuccessToast();
 });
+
+test('TC_ADMIN_QUALIFICATION_011: Delete Single License Record', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Qualifications');
+    await adminOrganization.selectDropDownItem('Licenses');
+    await adminOrganization.deleteLocationByIndex(1);
+
+});
+
