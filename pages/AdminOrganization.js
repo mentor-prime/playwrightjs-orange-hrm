@@ -80,10 +80,15 @@ class AdminOrganizationPage {
       name: "Search",
     });
     this.rowCards = page.locator(".oxd-table-card");
-    this.deleteButton = page.locator("i.oxd-icon.bi-trash");
+    this.deleteButton = page.locator('i.oxd-icon.bi-trash');
     this.confirmDeleteButton = page.locator('button:has-text("Yes, Delete")');
     this.toastMessage = page.locator(".oxd-toast-content");
     this.topLevelNode = page.locator('.oxd-text.oxd-text--p.--parent')
+    this.hierarchicalStucture = page.locator(".oxd-tree-view");
+    this.nodeByName = (name) => this.page.locator('.org-name', { hasText: name });
+    this.editIcon = this.page.locator('.oxd-icon.bi-pencil-fill');
+    this.addPlusIcon = this.page.locator('.oxd-icon.bi-plus');
+    this.orgActionClass = this.page.locator('.org-action')
   }
 
   async deleteLocationByIndex(index = 0) {
@@ -258,7 +263,7 @@ class AdminOrganizationPage {
   }
 
   async enableEditMode() {
-    await this.editToggleOnADminOrg.check();
+    await this.editToggleOnADminOrg.click();
   }
 
   async fillBasicOrgDetails(orgName, phone, fax, email) {
@@ -280,7 +285,7 @@ class AdminOrganizationPage {
     await this.page.locator("div.oxd-select-text-input").click();
     await this.page.locator('div[role="option"]', { hasText: country }).click();
   }
-  
+
   async selectCountry(country) {
     await this.page.locator("div.oxd-select-text-input").click();
     await this.page.locator(`div[role="option"] >> text="${country}"`).click();
@@ -315,12 +320,77 @@ class AdminOrganizationPage {
     await this.page.locator(".oxd-select-option >> text=" + country).click();
     await this.submitButtonOnSearch.click();
   }
-  
-  async verifyTopLevelNodeText(){
+
+  async verifyTopLevelNodeText() {
     const textTopNode = await this.topLevelNode.textContent();
-    console.log('node text',textTopNode);
+    console.log('node text', textTopNode);
     await expect(this.topLevelNode).toHaveText(textTopNode)
   }
+
+  async verifyOrgNodeVisible(name) {
+    await expect(this.nodeByName(name)).toBeVisible();
+  }
+
+  async clickToggle_Engineering() {
+  const toggle = this.page.locator("(//button[@role='none'])[2]");
+  if (await toggle.isVisible()) {
+    await toggle.click();
+    console.log("Clicked Engineering toggle");
+  } else {
+    console.warn("Engineering toggle not visible");
+  }
+}
+
+async clickToggle_SalesAndMarketing() {
+  const toggle = this.page.locator("(//button[@role='none'])[3]");
+  if (await toggle.isVisible()) {
+    await toggle.click();
+    console.log("Clicked Sales & Marketing toggle");
+  } else {
+    console.warn("Sales & Marketing toggle not visible");
+  }
+}
+
+async clickToggle_ClientServices() {
+  const toggle = this.page.locator("(//button[@role='none'])[4]");
+  if (await toggle.isVisible()) {
+    await toggle.click();
+    console.log("Clicked Client Services toggle");
+  } else {
+    console.warn("Client Services toggle not visible");
+  }
+}
+
+async verifyEngineeringChildNodes(expectedChildNames) {
+  const parentNode = this.page.locator('li.oxd-tree-node', {
+    has: this.page.locator('.org-name', { hasText: 'Engineering' }),
+  });
+
+  const childNodesContainer = parentNode.locator('ul.oxd-tree-node-child');
+
+  for (const childName of expectedChildNames) {
+    const childNode = childNodesContainer.locator('.org-name', { hasText: childName });
+    await expect(childNode, `Child node "${childName}" should be visible under Engineering`).toBeVisible();
+  }
+}
+
+async verifyClientServicesChildNodes(expectedChildNames) {
+  const parentNode = this.page.locator('li.oxd-tree-node', {
+    has: this.page.locator('.org-name', { hasText: 'Client Services' }),
+  });
+
+  const childNodesContainer = parentNode.locator('ul.oxd-tree-node-child');
+
+  for (const childName of expectedChildNames) {
+    const childNode = childNodesContainer.locator('.org-name', { hasText: childName });
+    await expect(childNode, `Child node "${childName}" should be visible under Client Services`).toBeVisible();
+  }
+}
+
+async verifyEditModeEnabled(){
+    await expect(this.orgActionClass.first()).toBeVisible();
+}
+
 }
 
 module.exports = { AdminOrganizationPage };
