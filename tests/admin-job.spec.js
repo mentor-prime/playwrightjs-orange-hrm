@@ -57,12 +57,17 @@ test('TC_ADMIN_JOB_006: "Add" Button Functionality', async()=>{
     await adminJob.verifyAddButtonFunctionality();
 });
 
-
-
 test("TC_ADMIN_JOB_007 - Edit Existing Pay Grade", async()=>{
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Job');
     await adminOrganization.selectDropDownItem('Pay Grades');
     await adminJob.clickEditIcon(1);
     await adminJob.verifyPageTitle('Edit Pay Grade');
+});
+
+test('TC_ADMIN_JOB_008: Delete Single Pay Grade', async() =>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Job');
+    await adminOrganization.selectDropDownItem('Pay Grades');
+    await adminOrganization.deleteLocationByIndex(0);
 });

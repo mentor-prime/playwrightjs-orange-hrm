@@ -2,15 +2,18 @@ import { test, expect } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage.js';
 import { AdminUserManagementPage } from '../pages/AdminUserManagement.js';
 import { AdminOrganizationPage } from '../pages/AdminOrganization.js';
+import { AdminEducationPage } from '../pages/AdminEducation.js';
 
 let login;
 let adminUserManagement;
 let adminOrganization;
+let adminEducation;
 
 test.beforeEach(async ({ page }) => {
     login = new LoginPage(page);
     adminUserManagement = new AdminUserManagementPage(page);
     adminOrganization = new AdminOrganizationPage(page);
+    adminEducation = new AdminEducationPage(page);
     await login.navigate();
     await login.verifySuccessfulllogin();
 });
@@ -71,4 +74,20 @@ test('TC_ADMIN_USER_007 - "Reset" Button Functionality', async () => {
     await adminOrganization.clickTopMenu('User Management');
     await adminOrganization.selectDropDownItem('Users');
     await adminUserManagement.clickResetButton();
+});
+
+test('TC_ADMIN_USER_008 - Empty Search', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('User Management');
+    await adminOrganization.selectDropDownItem('Users');
+    await adminUserManagement.clickSearchButton();
+    await adminEducation.verifyRecordsCount();
+});
+
+test('TC_ADMIN_USER_009 - "Add" Button Functionality', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('User Management');
+    await adminOrganization.selectDropDownItem('Users');
+    await adminUserManagement.clickAddButton();
+    await adminEducation.verifyPageTitle("Add User");
 });
