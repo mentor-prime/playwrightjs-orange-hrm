@@ -33,9 +33,9 @@ test('TC_ADMIN_QUALIFICATION_002: Edit Education Record', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Qualifications');
     await adminOrganization.selectDropDownItem('Education');
-    await admineducation.clickEditButton();
-    await admineducation.clickSaveButton();
-    await admineducation.verifySuccessToast();
+    await adminEducation.clickEditButton();
+    await adminEducation.clickSaveButton();
+    await adminEducation.verifySuccessToast();
 
 });
 
@@ -79,4 +79,38 @@ test('TC_ADMIN_QUALIFICATION_007: "Records Found" Count Accuracy', async () => {
     await adminEducation.verifyRecordsCount();
 });
 
+test('TC_ADMIN_QUALIFICATION_008: "Edit Existing Education Record', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Qualifications');
+    await adminOrganization.selectDropDownItem('Education');
+    await adminEducation.clickEditIcon(0);
+    await adminEducation.clickSaveButton();
+    await adminEducation.verifySuccessToast();
+});
+
+test('TC_ADMIN_QUALIFICATION_009: "Add" Button Functionality', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Qualifications');
+    await adminOrganization.selectDropDownItem('Licenses');
+    await adminEducation.clickOnAddButton();
+    await adminEducation.verifyPageTitle("Add License")
+});
+
+test('TC_ADMIN_QUALIFICATION_010: Edit Existing License Record', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Qualifications');
+    await adminOrganization.selectDropDownItem('Licenses');
+    await adminEducation.clickEditIcon(0);
+    await adminEducation.verifyPageTitle("Edit License")
+    await adminEducation.clickSaveButton();
+    await adminEducation.verifySuccessToast();
+});
+
+test('TC_ADMIN_QUALIFICATION_011: Delete Single License Record', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Qualifications');
+    await adminOrganization.selectDropDownItem('Licenses');
+    await adminOrganization.deleteLocationByIndex(1);
+
+});
 

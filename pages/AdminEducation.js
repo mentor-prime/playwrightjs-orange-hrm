@@ -56,6 +56,10 @@ class AdminEducationPage {
         // expect(this.recordsFound);
         console.log('the count is', recordText);
  }
+
+ async clickOnAddButton(){
+    await this.addButton.click();
+ }
 }
 
 module.exports = { AdminEducationPage };

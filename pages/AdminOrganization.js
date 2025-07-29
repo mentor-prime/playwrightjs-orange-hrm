@@ -88,7 +88,9 @@ class AdminOrganizationPage {
     this.nodeByName = (name) => this.page.locator('.org-name', { hasText: name });
     this.editIcon = this.page.locator('.oxd-icon.bi-pencil-fill');
     this.addPlusIcon = this.page.locator('.oxd-icon.bi-plus');
-    this.orgActionClass = this.page.locator('.org-action')
+    this.orgActionClass = this.page.locator('.org-action');
+    this.addOrganization = this.page.getByRole("button", { name: "Add" });
+    this.enterOrganizationName = this.page.locator(".oxd-input oxd-input-focus");
   }
 
   async deleteLocationByIndex(index = 0) {
@@ -390,6 +392,22 @@ async verifyClientServicesChildNodes(expectedChildNames) {
 async verifyEditModeEnabled(){
     await expect(this.orgActionClass.first()).toBeVisible();
 }
+
+async AddNewOrganizationUnit(){
+    await this.addOrganization.click();
+}
+
+async enterNewOrganizationName(){
+    await this.enterOrganizationName.fill('Marketing');
+}
+
+
+
+
+
+
+
+
 
 }
 
