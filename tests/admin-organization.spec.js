@@ -285,6 +285,28 @@ test('TC_ADMIN_ORGANIZATION_031 - Department/Unit Names Display', async () => {
     await adminOrganization.verifyOrgNodeVisible('juan perez');
 });
 
+test('TC_ADMIN_ORGANIZATION_032 - Expand/Collapse Functionality', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('Structure');
+    await adminEducation.verifyPageTitle('Organization Structure');
+    await adminOrganization.verifyOrgNodeVisible('100: Administration');
+    await adminOrganization.verifyOrgNodeVisible('Engineering');
+    await adminOrganization.clickToggle_Engineering();
+    await adminOrganization.verifyOrgNodeVisible('Sales & Marketing');
+    await adminOrganization.clickToggle_SalesAndMarketing();
+    await adminOrganization.verifyOrgNodeVisible('Client Services');
+    await adminOrganization.clickToggle_ClientServices();
+    await adminOrganization.verifyOrgNodeVisible('Finance');
+    await adminOrganization.verifyOrgNodeVisible('Human Resources');
+    await adminOrganization.verifyOrgNodeVisible('1: hola');
+    await adminOrganization.verifyOrgNodeVisible('juan perez');
+    // for Collapsing the node again call this 
+    await adminOrganization.clickToggle_Engineering();
+    await adminOrganization.clickToggle_SalesAndMarketing();
+    await adminOrganization.clickToggle_ClientServices();
+});
+
 
 
 
