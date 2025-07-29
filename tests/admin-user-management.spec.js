@@ -100,6 +100,13 @@ test('TC_ADMIN_USER_010 - Edit Existing User', async () => {
     await adminEducation.verifyPageTitle("Edit User");
 });
 
+test('TC_ADMIN_USER_011 - Delete single User', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('User Management');
+    await adminOrganization.selectDropDownItem('Users');
+    await adminOrganization.deleteLocationByIndex(1);
+});
+
 test('TC_ADMIN_USER_012: Records Found Accuracy', async()=>{
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('User Management');
