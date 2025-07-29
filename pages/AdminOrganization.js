@@ -401,14 +401,6 @@ async enterNewOrganizationName(){
     await this.enterOrganizationName.fill('Marketing');
 }
 
-
-
-
-
-
-
-
-
 }
 
 module.exports = { AdminOrganizationPage };

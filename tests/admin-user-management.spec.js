@@ -18,7 +18,7 @@ test.beforeEach(async ({ page }) => {
     await login.verifySuccessfulllogin();
 });
 
-test('Admin User Management - Search User', async ({page}) => {
+test('Admin User Management - Search User', async ({ page }) => {
     await adminUserManagement.clickAdminTab();
     await adminUserManagement.verifyAdminUserManagementPage();
     await adminUserManagement.searchUser('Admin');
@@ -26,7 +26,7 @@ test('Admin User Management - Search User', async ({page}) => {
     await adminUserManagement.verifySearchInput();
 });
 
-test('TC_ADMIN_USER_002: Search by Non-Existing Username', async ({page}) => {
+test('TC_ADMIN_USER_002: Search by Non-Existing Username', async ({ page }) => {
     await adminUserManagement.clickAdminTab();
     await adminUserManagement.verifyAdminUserManagementPage();
     await adminUserManagement.searchUser('invalid');
@@ -35,7 +35,7 @@ test('TC_ADMIN_USER_002: Search by Non-Existing Username', async ({page}) => {
 });
 
 
-test('TC_ADMIN_USER_003: Filter by User Role', async() =>{
+test('TC_ADMIN_USER_003: Filter by User Role', async () => {
     await adminUserManagement.clickAdminTab();
     await adminUserManagement.selectDropdowmItem('ESS');
 });
@@ -62,9 +62,9 @@ test('TC_ADMIN_USER_005 : Filter by Status', async ({ page }) => {
 });
 
 
-test('TC_ADMIN_USER_006: Combined Search Filters',async()=>{
+test('TC_ADMIN_USER_006: Combined Search Filters', async () => {
     await adminUserManagement.clickAdminTab();
-    await adminUserManagement.verifyAdminUserManagementPage('Admin','Admin','user','Enabled');
+    await adminUserManagement.verifyAdminUserManagementPage('Admin', 'Admin', 'user', 'Enabled');
 });
 
 
@@ -105,4 +105,23 @@ test('TC_ADMIN_USER_011 - Delete single User', async () => {
     await adminOrganization.clickTopMenu('User Management');
     await adminOrganization.selectDropDownItem('Users');
     await adminOrganization.deleteLocationByIndex(1);
+});
+
+test('TC_ADMIN_USER_012: Records Found Accuracy', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('User Management');
+    await adminOrganization.selectDropDownItem('Users');
+    await adminUserManagement.verifyRecordsCount();
+});
+
+test('TC_ADMIN_USER_013: Table Headers Display', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('User Management');
+    await adminOrganization.selectDropDownItem('Users');
+    await adminUserManagement.verifyTableHeader([
+        'Username',
+        'User Role',
+        'Employee Name',
+        'Status'
+    ]);;
 });

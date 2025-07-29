@@ -114,3 +114,11 @@ test('TC_ADMIN_QUALIFICATION_011: Delete Single License Record', async () => {
 
 });
 
+test('TC_ADMIN_QUALIFICATION_012: "Records Found" Count Accuracy', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Qualifications');
+    await adminOrganization.selectDropDownItem('Licenses');
+    await adminUserManagement.verifyRecordsCount();
+
+});
+
