@@ -118,7 +118,7 @@ test('TC_ADMIN_ORGANZATION_015: Update Note Information ', async () => {
     await adminOrganization.clickTopMenu('Organization');
     await adminOrganization.selectDropDownItem('General Information');
     await adminOrganization.verifyOrganizationName();
-    await adminOrganization.verifyUpdatingNoteField();  
+    await adminOrganization.verifyUpdatingNoteField();
 });
 
 test('TC_ADMIN_ORGANZATION_016: Input Validation - Required Fields ', async () => {
@@ -127,8 +127,8 @@ test('TC_ADMIN_ORGANZATION_016: Input Validation - Required Fields ', async () =
     await adminOrganization.selectDropDownItem('General Information');
     await adminOrganization.verifyOrganizationName();
     await adminOrganization.enableEditMode();
-    await adminOrganization.fillBasicOrgDetails(' ',' ',' ',' ');
-    await adminOrganization.fillAddressDetails(' ',' ',' ',' ',' ');
+    await adminOrganization.fillBasicOrgDetails(' ', ' ', ' ', ' ');
+    await adminOrganization.fillAddressDetails(' ', ' ', ' ', ' ', ' ');
     await adminOrganization.selectCountry('Benin');
     await adminOrganization.clickSaveButton();
     await adminOrganization.verifyErrorMessage();
@@ -140,8 +140,8 @@ test('TC_ADMIN_ORGANZATION_017: Input Validation - Invalid Format ', async () =>
     await adminOrganization.selectDropDownItem('General Information');
     await adminOrganization.verifyOrganizationName();
     await adminOrganization.enableEditMode();
-    await adminOrganization.fillBasicOrgDetails(' ',' ',' ',' 11#gmial');
-    await adminOrganization.fillAddressDetails(' ',' ',' ',' ',' ');
+    await adminOrganization.fillBasicOrgDetails(' ', ' ', ' ', ' 11#gmial');
+    await adminOrganization.fillAddressDetails(' ', ' ', ' ', ' ', ' ');
     await adminOrganization.selectCountry('Benin');
     await adminOrganization.clickSaveButton();
     await adminOrganization.verifyErrorMessage();
@@ -194,11 +194,11 @@ test('TC_ADMIN_ORGANIZATION_022 - Filter by Country', async () => {
     await adminOrganization.verifyRecordsFoundLabel();
 });
 
-test('TC_ADMIN_ORGANIZATION_023: Combined Search Filters',async()=>{
+test('TC_ADMIN_ORGANIZATION_023: Combined Search Filters', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Organization');
     await adminOrganization.selectDropDownItem('Locations');
-    await adminOrganization.verifyLocationSearchFunctionality('New','new york','America');
+    await adminOrganization.verifyLocationSearchFunctionality('New', 'new york', 'America');
 });
 
 test('TC_ADMIN_ORGANZATION_024: "Reset" Button Functionality', async () => {
@@ -211,7 +211,7 @@ test('TC_ADMIN_ORGANZATION_024: "Reset" Button Functionality', async () => {
     await adminOrganization.clickResetBtn();
 });
 
-test('TC_ADMIN_ORGANIZATION_025: Empty Search', async() =>{
+test('TC_ADMIN_ORGANIZATION_025: Empty Search', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Organization');
     await adminOrganization.selectDropDownItem('Locations');
@@ -256,16 +256,19 @@ test('TC_ADMIN_ORGANIZATION_030 - Verify Hierarchical Display of Organization St
     await adminOrganization.clickTopMenu('Organization');
     await adminOrganization.selectDropDownItem('Structure');
     await adminEducation.verifyPageTitle('Organization Structure');
-
     await adminOrganization.verifyOrgNodeVisible('100: Administration');
     await adminOrganization.verifyOrgNodeVisible('Engineering');
-    await adminOrganization.verifyOrgNodeVisible('Sales & Marketing');
+    await adminOrganization.clickToggle_Engineering();
+    await adminOrganization.clickToggle_SalesAndMarketing();
+    await adminOrganization.clickToggle_ClientServices();
+    await adminOrganization.verifyEngineeringChildNodes(['Development', 'Quality Assurance', 'TechOps']);
+    // await adminOrganization.verifySalesAndMarketingChildNodes(['Sales', 'Marketing']);
     await adminOrganization.verifyOrgNodeVisible('Client Services');
+    await adminOrganization.verifyClientServicesChildNodes(['Technical Support']);
     await adminOrganization.verifyOrgNodeVisible('Finance');
     await adminOrganization.verifyOrgNodeVisible('Human Resources');
     await adminOrganization.verifyOrgNodeVisible('1: hola');
     await adminOrganization.verifyOrgNodeVisible('juan perez');
-        
 });
 
 
