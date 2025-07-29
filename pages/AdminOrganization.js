@@ -80,12 +80,15 @@ class AdminOrganizationPage {
       name: "Search",
     });
     this.rowCards = page.locator(".oxd-table-card");
-    this.deleteButton = page.locator("i.oxd-icon.bi-trash");
+    this.deleteButton = page.locator('i.oxd-icon.bi-trash');
     this.confirmDeleteButton = page.locator('button:has-text("Yes, Delete")');
     this.toastMessage = page.locator(".oxd-toast-content");
     this.topLevelNode = page.locator('.oxd-text.oxd-text--p.--parent')
     this.hierarchicalStucture = page.locator(".oxd-tree-view");
     this.nodeByName = (name) => this.page.locator('.org-name', { hasText: name });
+    this.editIcon = this.page.locator('.oxd-icon.bi-pencil-fill');
+    this.addPlusIcon = this.page.locator('.oxd-icon.bi-plus');
+    this.orgActionClass = this.page.locator('.org-action')
   }
 
   async deleteLocationByIndex(index = 0) {
@@ -260,7 +263,7 @@ class AdminOrganizationPage {
   }
 
   async enableEditMode() {
-    await this.editToggleOnADminOrg.check();
+    await this.editToggleOnADminOrg.click();
   }
 
   async fillBasicOrgDetails(orgName, phone, fax, email) {
@@ -384,7 +387,9 @@ async verifyClientServicesChildNodes(expectedChildNames) {
   }
 }
 
-
+async verifyEditModeEnabled(){
+    await expect(this.orgActionClass.first()).toBeVisible();
+}
 
 }
 
