@@ -307,9 +307,26 @@ test('TC_ADMIN_ORGANIZATION_032 - Expand/Collapse Functionality', async () => {
     await adminOrganization.clickToggle_ClientServices();
 });
 
+test('TC_ADMIN_ORGANIZATION_033: "Edit" Toggle Button Functionality', async()=>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('Structure');
+    await adminEducation.verifyPageTitle('Organization Structure');
+    await adminOrganization.enableEditMode();
+    await adminOrganization.verifyEditModeEnabled();
+})
 
+test('TC_ADMIN_ORGANIZATION_034: Add New Organizational Unit', async()=>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('Structure');
+    await adminEducation.verifyPageTitle('Organization Structure');
+    await adminOrganization.enableEditMode();
+    await adminOrganization.AddNewOrganizationUnit();
+    await adminOrganization.enterNewOrganizationName();
+    await adminOrganization.clickSaveButton();
 
-
+});
 
 
 
