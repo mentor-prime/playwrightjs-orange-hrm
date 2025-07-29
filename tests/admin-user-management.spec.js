@@ -99,3 +99,10 @@ test('TC_ADMIN_USER_010 - Edit Existing User', async () => {
     await adminEducation.clickEditIcon(0);
     await adminEducation.verifyPageTitle("Edit User");
 });
+
+test('TC_ADMIN_USER_012: Records Found Accuracy', async()=>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('User Management');
+    await adminOrganization.selectDropDownItem('Users');
+    await adminUserManagement.verifyRecordsCount();
+});

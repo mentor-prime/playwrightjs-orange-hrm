@@ -16,6 +16,8 @@ class AdminUserManagementPage {
         this.employeeNameOnSearch = this.page.locator('.oxd-autocomplete-text-input');
         this.statusOnSearch = this.page.locator('.oxd-input-group:has-text("Status") .oxd-select-text');
         this.submitButtonOnSearch = this.page.getByRole('button', { name: 'Search' });
+        this.parentRecordsCard = this.page.locator('.oxd-table-card')
+        this.recordsFoundLabel = this.page.getByText(/\(\d+\) Records Found/);
     }
 
     async clickAdminTab() {
@@ -70,6 +72,12 @@ class AdminUserManagementPage {
         await this.page.getByRole('button', { name: 'Add' }).click();
     }
 
-
+    async verifyRecordsCount(){
+        await this.page.waitForSelector('.oxd-table-card');
+        const recordCount = await this.parentRecordsCard.count();
+        console.log('count reocrods', recordCount);
+        await expect(this.recordsFoundLabel).toBeVisible();
+        await expect(this.recordsFoundLabel).toHaveText(`(${recordCount}) Records Found`)
+    }
 }
 module.exports = { AdminUserManagementPage };
