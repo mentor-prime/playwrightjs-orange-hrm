@@ -126,7 +126,6 @@ test('TC_ADMIN_QUALIFICATION_013: "Add" Button Functionality', async () => {
     await adminOrganization.clickTopMenu('Qualifications');
     await adminOrganization.selectDropDownItem('Languages');
     await adminEducation.clickOnAddButton();
-<<<<<<< HEAD
     await adminEducation.verifyPageTitle("Add Language")
 }); 
 
@@ -137,8 +136,3 @@ test('TC_ADMIN_QUALIFICATION_014: Delete  Record', async () => {
     await adminOrganization.deleteLocationByIndex(1);
 })
 
-=======
-    await adminEducation.verifyPageTitle("Add License")
-}); 
-
->>>>>>> f7187283213311316fe0f835327e2b602c48c3a2

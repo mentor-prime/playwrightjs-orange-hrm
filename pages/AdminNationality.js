@@ -44,6 +44,14 @@ class AdminNationalityPage {
     async verifyRequiredFieldErrorMessage(){
         await expect(this.requiredFieldError).toBeVisible();
     }
+
+    async AddNationalityName(nationality){
+        await this.nationalityName.fill(nationality);
+    }
+
+    async clearNationalityName(){
+        await this.nationalityName.fill('');
+    }
 }
 
 module.exports = {AdminNationalityPage}
