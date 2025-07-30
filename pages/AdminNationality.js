@@ -10,6 +10,7 @@ class AdminNationalityPage {
         this.saveBtn = this.page.getByRole('button', { name: 'Save' });
         this.success = this.page.getByText('Success', { exact: true });
         this.nationalityErrorMessage = this.page.getByText('Already exists', { exact: true });
+        this.requiredFieldError = this.page.getByText('Required', { exact: true });
 
     }
     async clickOnNationalities(){
@@ -24,8 +25,8 @@ class AdminNationalityPage {
         await this.addButton.click();
     }
     
-    async AddNationalityName(){
-        await this.nationalityName.fill('USA');
+    async AddNationalityName(nationalityName = 'USA'){
+        await this.nationalityName.fill(nationalityName);
     }
 
     async clickSave(){
@@ -40,10 +41,9 @@ class AdminNationalityPage {
         await expect(this.nationalityErrorMessage).toBeVisible();
     }
 
-
-
-
-
+    async verifyRequiredFieldErrorMessage(){
+        await expect(this.requiredFieldError).toBeVisible();
+    }
 }
 
 module.exports = {AdminNationalityPage}
