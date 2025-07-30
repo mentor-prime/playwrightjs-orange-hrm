@@ -3,12 +3,14 @@ import { LoginPage } from '../pages/LoginPage.js';
 import { AdminNationalityPage } from '../pages/AdminNationality.js';
 import { AdminUserManagementPage } from '../pages/AdminUserManagement.js';
 import { AdminOrganizationPage } from '../pages/AdminOrganization.js';
+import { AdminJob } from '../pages/AdminJob.js';
 
 let login;
 let adminNationality;
 let adminUserManagement;
 let adminEducation;
 let adminOrganization;
+let adminJob;
 
 test.beforeEach(async ({ page }) => {
     login = new LoginPage(page);
@@ -16,6 +18,7 @@ test.beforeEach(async ({ page }) => {
     adminUserManagement = new AdminUserManagementPage(page);
     adminEducation = new AdminNationalityPage(page);
     adminOrganization = new AdminOrganizationPage(page);
+    adminJob = new AdminJob(page);
     await login.navigate();
     await login.verifySuccessfulllogin();
 });
@@ -42,8 +45,9 @@ test('TC_ADMIN_NAT_003: Attempt to Add a Duplicate Nationality', async () => {
     await adminOrganization.clickTopMenu('Nationalities');
     await adminNationality.clickAddnationality();
     await adminNationality.AddNationalityName();
-    await adminNationality.verifyNationalityErrorMessage();
     await adminNationality.clickSave();
+    await adminNationality.verifyNationalityErrorMessage();
+    
 
 });
 
@@ -55,3 +59,16 @@ test('TC_ADMIN_NAT_004: Attempt to Add a Empty Nationality', async () => {
     await adminNationality.clickSave();
     await adminNationality.verifyRequiredFieldErrorMessage();
 });
+
+test('TC_ADMIN_NAT_005: Edit an Existing Nationality Name', async () => {
+     await adminUserManagement.clickAdminTab();
+     await adminNationality.clickOnNationalities();
+    // await adminNationality.clickAddnationality();
+    // await adminNationality.AddNationalityName('Test123455');
+    // await adminNationality.clickSave();
+    await adminJob.clickEditIcon(1);
+    await adminNationality.clearNationalityName();
+    //await adminNationality.AddNationalityName('Test123');
+    //await adminNationality.clickSave();
+    //await adminNationality.nationalityAddedSuccessfully();
+})

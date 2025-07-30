@@ -142,4 +142,3 @@ test('TC_ADMIN_QUALIFICATION_015: "Records Found" Count Accuracy', async () => {
     await adminOrganization.selectDropDownItem('Languages');
     await adminUserManagement.verifyRecordsCount();
 })
-
