@@ -90,9 +90,10 @@ class AdminOrganizationPage {
     this.addPlusIcon = this.page.locator('.oxd-icon.bi-plus');
     this.orgActionClass = this.page.locator('.org-action');
     this.addOrganization = this.page.getByRole("button", { name: "Add" });
-    this.enterOrganizationName = this.page.locator(".oxd-input oxd-input-focus");
+    this.enterOrganizationName = this.page.getByRole('textbox').nth(2);
     this.inputFields = this.page.locator('.oxd-input.oxd-input');
-
+    this.structureDeleteButton = this.page.getByRole('listitem').filter({ hasText: /^IT$/ }).getByRole('button').first()
+    this.success = this.page.getByText('Success', { exact: true });
   }
 
   async deleteLocationByIndex(index = 0) {
@@ -399,9 +400,9 @@ class AdminOrganizationPage {
     await this.addOrganization.click();
   }
 
-  async enterNewOrganizationName() {
-    await this.enterOrganizationName.fill('Marketing');
-  }
+async enterNewOrganizationName(deptName = 'IT'){
+    await this.enterOrganizationName.fill(deptName);
+}
 
   async clickEditIconByIndex(index) {
     const targetIcon = this.editIcon.nth(index); // index is zero-based
@@ -413,6 +414,15 @@ class AdminOrganizationPage {
     await this.inputFields.nth(index).fill(text);
   }
 
+async deleteStructureByIndex() {
+    await this.structureDeleteButton.click();
+    await this.confirmDeleteButton.click();
+    await expect(this.toastMessage).toContainText("Successfully Deleted");
+  }
+
+  async verifySuccesMsg(){
+    await expect(this.success).toBeVisible();
+  }
 }
 
 module.exports = { AdminOrganizationPage };

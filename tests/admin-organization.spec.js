@@ -325,7 +325,7 @@ test('TC_ADMIN_ORGANIZATION_034: Add New Organizational Unit', async()=>{
     await adminOrganization.AddNewOrganizationUnit();
     await adminOrganization.enterNewOrganizationName();
     await adminOrganization.clickSaveButton();
-
+    await adminOrganization.verifySuccesMsg();
 });
 
 test('TC_ADMIN_ORGANIZATION_035: Edit Existing Organizational Unit', async()=>{
@@ -338,6 +338,20 @@ test('TC_ADMIN_ORGANIZATION_035: Edit Existing Organizational Unit', async()=>{
     await adminOrganization.editOrganizationInputField(2,"hrm orange");
     await adminOrganization.clickSaveButton();
 });
+
+test('TC_ADMIN_ORGANIZATION_036: Delete Organizational Unit', async()=>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('Structure');
+    await adminEducation.verifyPageTitle('Organization Structure');
+    await adminOrganization.enableEditMode();
+    await adminOrganization.AddNewOrganizationUnit();
+    await adminOrganization.enterNewOrganizationName();
+    await adminOrganization.clickSaveButton()
+    await adminOrganization.verifySuccesMsg();
+    await adminOrganization.deleteStructureByIndex();
+});
+
 
 
 
