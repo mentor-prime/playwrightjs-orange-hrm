@@ -134,5 +134,5 @@ test('TC_ADMIN_QUALIFICATION_014: Delete  Record', async () => {
     await adminOrganization.clickTopMenu('Qualifications');
     await adminOrganization.selectDropDownItem('Languages');
     await adminOrganization.deleteLocationByIndex(1);
-}); 
+})
 
