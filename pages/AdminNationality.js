@@ -9,6 +9,7 @@ class AdminNationalityPage {
         this.nationalityName = this.page.locator('form').getByRole('textbox');
         this.saveBtn = this.page.getByRole('button', { name: 'Save' });
         this.success = this.page.getByText('Success', { exact: true });
+        this.nationalityErrorMessage = this.page.getByText('Already exists', { exact: true });
 
     }
     async clickOnNationalities(){
@@ -33,6 +34,10 @@ class AdminNationalityPage {
 
     async nationalityAddedSuccessfully(){
         await expect(this.success).toBeVisible();
+    }
+
+    async verifyNationalityErrorMessage(){
+        await expect(this.nationalityErrorMessage).toBeVisible();
     }
 
 
