@@ -45,10 +45,6 @@ class AdminNationalityPage {
         await expect(this.requiredFieldError).toBeVisible();
     }
 
-    async AddNationalityName(nationality){
-        await this.nationalityName.fill(nationality);
-    }
-
     async clearNationalityName(){
         await this.nationalityName.fill('');
     }
