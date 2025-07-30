@@ -91,6 +91,8 @@ class AdminOrganizationPage {
     this.orgActionClass = this.page.locator('.org-action');
     this.addOrganization = this.page.getByRole("button", { name: "Add" });
     this.enterOrganizationName = this.page.locator(".oxd-input oxd-input-focus");
+    this.inputFields = this.page.locator('.oxd-input.oxd-input');
+
   }
 
   async deleteLocationByIndex(index = 0) {
@@ -399,6 +401,16 @@ async AddNewOrganizationUnit(){
 
 async enterNewOrganizationName(){
     await this.enterOrganizationName.fill('Marketing');
+}
+
+async clickEditIconByIndex(index) {
+  const targetIcon = this.editIcon.nth(index); // index is zero-based
+  await expect(targetIcon, `Edit icon at index ${index} should be visible`).toBeVisible();
+  await targetIcon.click();
+}
+
+async editOrganizationInputField(index, text) {
+  await this.inputFields.nth(index).fill(text);
 }
 
 }

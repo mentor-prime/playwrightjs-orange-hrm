@@ -328,5 +328,16 @@ test('TC_ADMIN_ORGANIZATION_034: Add New Organizational Unit', async()=>{
 
 });
 
+test('TC_ADMIN_ORGANIZATION_034: Edit Existing Organizational Unit', async()=>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('Structure');
+    await adminEducation.verifyPageTitle('Organization Structure');
+    await adminOrganization.enableEditMode();
+    await adminOrganization.clickEditIconByIndex(7);
+    await adminOrganization.editOrganizationInputField(2,"hrm orange");
+    await adminOrganization.clickSaveButton();
+});
+
 
 
