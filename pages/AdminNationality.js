@@ -5,14 +5,36 @@ class AdminNationalityPage {
         this.page = page;
         this.clickNationalities = this.page.locator("//a[normalize-space()='Nationalities']");
         this.table = this.page.locator("div[role='table']");
+        this.addButton = this.page.getByRole('button', { name: 'Add' });
+        this.nationalityName = this.page.locator('form').getByRole('textbox');
+        this.saveBtn = this.page.getByRole('button', { name: 'Save' });
+        this.success = this.page.getByText('Success', { exact: true });
 
     }
     async clickOnNationalities(){
         await this.clickNationalities.click();
     }
+
     async assertNationalitiesTable(){
         await expect(this.table).toBeVisible();
     }
+
+    async clickAddnationality(){
+        await this.addButton.click();
+    }
+    
+    async AddNationalityName(){
+        await this.nationalityName.fill('USA');
+    }
+
+    async clickSave(){
+        await this.saveBtn.click();
+    }
+
+    async nationalityAddedSuccessfully(){
+        await expect(this.success).toBeVisible();
+    }
+
 
 
 

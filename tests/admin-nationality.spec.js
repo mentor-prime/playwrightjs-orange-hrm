@@ -6,11 +6,13 @@ import { AdminUserManagementPage } from '../pages/AdminUserManagement.js';
 let login;
 let adminnationality;
 let adminUserManagement;
+let adminEducation;
 
 test.beforeEach(async ({ page }) => {
     login = new LoginPage(page);
     adminnationality = new AdminNationalityPage(page);
     adminUserManagement = new AdminUserManagementPage(page);
+    adminEducation = new AdminNationalityPage(page);
     await login.navigate();
     await login.verifySuccessfulllogin();
 });
@@ -19,6 +21,16 @@ test('Admin Nationality', async () => {
     await adminUserManagement.clickAdminTab();
     await adminnationality.clickOnNationalities();
     await adminnationality.assertNationalitiesTable();
+});
 
+test('TC_ADMIN_NAT_002: Add a Valid Unique Nationality', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminnationality.clickOnNationalities();
+    await adminnationality.clickAddnationality();
+    await adminnationality.AddNationalityName();
+    await adminnationality.clickSave();
+    await adminnationality.nationalityAddedSuccessfully();
+    
 
-})
+});
+
