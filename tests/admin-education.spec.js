@@ -129,3 +129,10 @@ test('TC_ADMIN_QUALIFICATION_013: "Add" Button Functionality', async () => {
     await adminEducation.verifyPageTitle("Add Language")
 }); 
 
+test('TC_ADMIN_QUALIFICATION_014: Delete  Record', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Qualifications');
+    await adminOrganization.selectDropDownItem('Languages');
+    await adminOrganization.deleteLocationByIndex(1);
+}); 
+
