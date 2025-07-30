@@ -328,7 +328,7 @@ test('TC_ADMIN_ORGANIZATION_034: Add New Organizational Unit', async()=>{
 
 });
 
-test('TC_ADMIN_ORGANIZATION_034: Edit Existing Organizational Unit', async()=>{
+test('TC_ADMIN_ORGANIZATION_035: Edit Existing Organizational Unit', async()=>{
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Organization');
     await adminOrganization.selectDropDownItem('Structure');
