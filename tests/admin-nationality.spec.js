@@ -45,8 +45,9 @@ test('TC_ADMIN_NAT_003: Attempt to Add a Duplicate Nationality', async () => {
     await adminOrganization.clickTopMenu('Nationalities');
     await adminNationality.clickAddnationality();
     await adminNationality.AddNationalityName();
-    await adminNationality.verifyNationalityErrorMessage();
     await adminNationality.clickSave();
+    await adminNationality.verifyNationalityErrorMessage();
+    
 
 });
 

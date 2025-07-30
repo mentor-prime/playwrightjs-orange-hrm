@@ -81,3 +81,18 @@ test('TC_ADMIN_JOB_009: Table Headers Display', async () => {
     await adminJob.verifyHeader('Actions');
 
 });
+
+test('TC_ADMIN_JOB_010: "Records Found" Count Accuracy', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Job');
+    await adminOrganization.selectDropDownItem('Pay Grades');
+    await adminUserManagement.verifyRecordsCount();
+});
+
+
+test('TC_ADMIN_JOB_011: "Add" Button Functionality', async() =>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Job');
+    await adminOrganization.selectDropDownItem('Employment Status');
+    await adminJob.verifyAddButtonFunctionality();
+});
