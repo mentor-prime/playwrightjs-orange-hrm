@@ -90,7 +90,10 @@ class AdminOrganizationPage {
     this.addPlusIcon = this.page.locator('.oxd-icon.bi-plus');
     this.orgActionClass = this.page.locator('.org-action');
     this.addOrganization = this.page.getByRole("button", { name: "Add" });
-    this.enterOrganizationName = this.page.locator(".oxd-input oxd-input-focus");
+    this.enterOrganizationName = this.page.getByRole('textbox').nth(2);
+    this.inputFields = this.page.locator('.oxd-input.oxd-input');
+    this.structureDeleteButton = this.page.getByRole('listitem').filter({ hasText: /^IT$/ }).getByRole('button').first()
+    this.success = this.page.getByText('Success', { exact: true });
   }
 
   async deleteLocationByIndex(index = 0) {
@@ -334,73 +337,92 @@ class AdminOrganizationPage {
   }
 
   async clickToggle_Engineering() {
-  const toggle = this.page.locator("(//button[@role='none'])[2]");
-  if (await toggle.isVisible()) {
-    await toggle.click();
-    console.log("Clicked Engineering toggle");
-  } else {
-    console.warn("Engineering toggle not visible");
+    const toggle = this.page.locator("(//button[@role='none'])[2]");
+    if (await toggle.isVisible()) {
+      await toggle.click();
+      console.log("Clicked Engineering toggle");
+    } else {
+      console.warn("Engineering toggle not visible");
+    }
   }
-}
 
-async clickToggle_SalesAndMarketing() {
-  const toggle = this.page.locator("(//button[@role='none'])[3]");
-  if (await toggle.isVisible()) {
-    await toggle.click();
-    console.log("Clicked Sales & Marketing toggle");
-  } else {
-    console.warn("Sales & Marketing toggle not visible");
+  async clickToggle_SalesAndMarketing() {
+    const toggle = this.page.locator("(//button[@role='none'])[3]");
+    if (await toggle.isVisible()) {
+      await toggle.click();
+      console.log("Clicked Sales & Marketing toggle");
+    } else {
+      console.warn("Sales & Marketing toggle not visible");
+    }
   }
-}
 
-async clickToggle_ClientServices() {
-  const toggle = this.page.locator("(//button[@role='none'])[4]");
-  if (await toggle.isVisible()) {
-    await toggle.click();
-    console.log("Clicked Client Services toggle");
-  } else {
-    console.warn("Client Services toggle not visible");
+  async clickToggle_ClientServices() {
+    const toggle = this.page.locator("(//button[@role='none'])[4]");
+    if (await toggle.isVisible()) {
+      await toggle.click();
+      console.log("Clicked Client Services toggle");
+    } else {
+      console.warn("Client Services toggle not visible");
+    }
   }
-}
 
-async verifyEngineeringChildNodes(expectedChildNames) {
-  const parentNode = this.page.locator('li.oxd-tree-node', {
-    has: this.page.locator('.org-name', { hasText: 'Engineering' }),
-  });
+  async verifyEngineeringChildNodes(expectedChildNames) {
+    const parentNode = this.page.locator('li.oxd-tree-node', {
+      has: this.page.locator('.org-name', { hasText: 'Engineering' }),
+    });
 
-  const childNodesContainer = parentNode.locator('ul.oxd-tree-node-child');
+    const childNodesContainer = parentNode.locator('ul.oxd-tree-node-child');
 
-  for (const childName of expectedChildNames) {
-    const childNode = childNodesContainer.locator('.org-name', { hasText: childName });
-    await expect(childNode, `Child node "${childName}" should be visible under Engineering`).toBeVisible();
+    for (const childName of expectedChildNames) {
+      const childNode = childNodesContainer.locator('.org-name', { hasText: childName });
+      await expect(childNode, `Child node "${childName}" should be visible under Engineering`).toBeVisible();
+    }
   }
-}
 
-async verifyClientServicesChildNodes(expectedChildNames) {
-  const parentNode = this.page.locator('li.oxd-tree-node', {
-    has: this.page.locator('.org-name', { hasText: 'Client Services' }),
-  });
+  async verifyClientServicesChildNodes(expectedChildNames) {
+    const parentNode = this.page.locator('li.oxd-tree-node', {
+      has: this.page.locator('.org-name', { hasText: 'Client Services' }),
+    });
 
-  const childNodesContainer = parentNode.locator('ul.oxd-tree-node-child');
+    const childNodesContainer = parentNode.locator('ul.oxd-tree-node-child');
 
-  for (const childName of expectedChildNames) {
-    const childNode = childNodesContainer.locator('.org-name', { hasText: childName });
-    await expect(childNode, `Child node "${childName}" should be visible under Client Services`).toBeVisible();
+    for (const childName of expectedChildNames) {
+      const childNode = childNodesContainer.locator('.org-name', { hasText: childName });
+      await expect(childNode, `Child node "${childName}" should be visible under Client Services`).toBeVisible();
+    }
   }
-}
 
-async verifyEditModeEnabled(){
+  async verifyEditModeEnabled() {
     await expect(this.orgActionClass.first()).toBeVisible();
-}
+  }
 
-async AddNewOrganizationUnit(){
+  async AddNewOrganizationUnit() {
     await this.addOrganization.click();
+  }
+
+async enterNewOrganizationName(deptName = 'IT'){
+    await this.enterOrganizationName.fill(deptName);
 }
 
-async enterNewOrganizationName(){
-    await this.enterOrganizationName.fill('Marketing');
-}
+  async clickEditIconByIndex(index) {
+    const targetIcon = this.editIcon.nth(index); // index is zero-based
+    await expect(targetIcon, `Edit icon at index ${index} should be visible`).toBeVisible();
+    await targetIcon.click();
+  }
 
+  async editOrganizationInputField(index, text) {
+    await this.inputFields.nth(index).fill(text);
+  }
+
+async deleteStructureByIndex() {
+    await this.structureDeleteButton.click();
+    await this.confirmDeleteButton.click();
+    await expect(this.toastMessage).toContainText("Successfully Deleted");
+  }
+
+  async verifySuccesMsg(){
+    await expect(this.success).toBeVisible();
+  }
 }
 
 module.exports = { AdminOrganizationPage };
