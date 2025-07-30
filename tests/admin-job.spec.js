@@ -23,7 +23,7 @@ test('TC_ADMIN_JOB_001: "Job" Menu Item Active State', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Job');
     await adminOrganization.selectDropDownItem('Job Titles');
-    await adminJob. verifyJobTitilePage();
+    await adminJob.verifyJobTitilePage();
 });
 
 test('TC_ADMIN_JOB_003: Edit Existing Job Title', async () => {
@@ -43,21 +43,21 @@ test('TC_ADMIN_JOB_004: Delete Single Job Title', async () => {
     await adminJob.confirmDelete();
 });
 
-test('TC_ADMIN_JOB_005 : "Records Found" Count Accuracy', async()=>{
+test('TC_ADMIN_JOB_005 : "Records Found" Count Accuracy', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Job');
     await adminOrganization.selectDropDownItem('Job Titles');
     await adminjob.verifyRecordsCount();
 });
 
-test('TC_ADMIN_JOB_006: "Add" Button Functionality', async()=>{
+test('TC_ADMIN_JOB_006: "Add" Button Functionality', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Job');
     await adminOrganization.selectDropDownItem('Pay Grades');
     await adminJob.verifyAddButtonFunctionality();
 });
 
-test("TC_ADMIN_JOB_007 - Edit Existing Pay Grade", async()=>{
+test("TC_ADMIN_JOB_007 - Edit Existing Pay Grade", async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Job');
     await adminOrganization.selectDropDownItem('Pay Grades');
@@ -65,9 +65,19 @@ test("TC_ADMIN_JOB_007 - Edit Existing Pay Grade", async()=>{
     await adminJob.verifyPageTitle('Edit Pay Grade');
 });
 
-test('TC_ADMIN_JOB_008: Delete Single Pay Grade', async() =>{
+test('TC_ADMIN_JOB_008: Delete Single Pay Grade', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Job');
     await adminOrganization.selectDropDownItem('Pay Grades');
     await adminOrganization.deleteLocationByIndex(0);
+});
+
+test('TC_ADMIN_JOB_009: Table Headers Display', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Job');
+    await adminOrganization.selectDropDownItem('Pay Grades');
+    await adminJob.verifyHeader('Name');
+    await adminJob.verifyHeader('Currency');
+    await adminJob.verifyHeader('Actions');
+
 });

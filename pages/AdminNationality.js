@@ -5,18 +5,45 @@ class AdminNationalityPage {
         this.page = page;
         this.clickNationalities = this.page.locator("//a[normalize-space()='Nationalities']");
         this.table = this.page.locator("div[role='table']");
+        this.addButton = this.page.getByRole('button', { name: 'Add' });
+        this.nationalityName = this.page.locator('form').getByRole('textbox');
+        this.saveBtn = this.page.getByRole('button', { name: 'Save' });
+        this.success = this.page.getByText('Success', { exact: true });
+        this.nationalityErrorMessage = this.page.getByText('Already exists', { exact: true });
+        this.requiredFieldError = this.page.getByText('Required', { exact: true });
 
     }
     async clickOnNationalities(){
         await this.clickNationalities.click();
     }
+
     async assertNationalitiesTable(){
         await expect(this.table).toBeVisible();
     }
 
+    async clickAddnationality(){
+        await this.addButton.click();
+    }
+    
+    async AddNationalityName(nationalityName = 'USA'){
+        await this.nationalityName.fill(nationalityName);
+    }
 
+    async clickSave(){
+        await this.saveBtn.click();
+    }
 
+    async nationalityAddedSuccessfully(){
+        await expect(this.success).toBeVisible();
+    }
 
+    async verifyNationalityErrorMessage(){
+        await expect(this.nationalityErrorMessage).toBeVisible();
+    }
+
+    async verifyRequiredFieldErrorMessage(){
+        await expect(this.requiredFieldError).toBeVisible();
+    }
 }
 
 module.exports = {AdminNationalityPage}

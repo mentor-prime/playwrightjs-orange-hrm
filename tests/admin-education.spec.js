@@ -119,6 +119,27 @@ test('TC_ADMIN_QUALIFICATION_012: "Records Found" Count Accuracy', async () => {
     await adminOrganization.clickTopMenu('Qualifications');
     await adminOrganization.selectDropDownItem('Licenses');
     await adminUserManagement.verifyRecordsCount();
-
 });
+
+test('TC_ADMIN_QUALIFICATION_013: "Add" Button Functionality', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Qualifications');
+    await adminOrganization.selectDropDownItem('Languages');
+    await adminEducation.clickOnAddButton();
+    await adminEducation.verifyPageTitle("Add Language")
+}); 
+
+test('TC_ADMIN_QUALIFICATION_014: Delete  Record', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Qualifications');
+    await adminOrganization.selectDropDownItem('Languages');
+    await adminOrganization.deleteLocationByIndex(1);
+})
+
+test('TC_ADMIN_QUALIFICATION_015: "Records Found" Count Accuracy', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Qualifications');
+    await adminOrganization.selectDropDownItem('Languages');
+    await adminUserManagement.verifyRecordsCount();
+})
 

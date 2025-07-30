@@ -9,6 +9,7 @@ class AdminJob {
         this.assertJobTitlePage = page.locator(".oxd-text.oxd-text--h6.orangehrm-main-title");
         this.pageTitle = this.page.locator("h6.oxd-text.oxd-text--h6.orangehrm-main-title");
         this.recordsFound = this.page.locator('text=/\\(\\d+\\) Records? Found/');
+        this.jobHeaders = this.page.locator("div[class='oxd-table-header'] div[role='row']");
     }
 
     async verifyAddButtonFunctionality() {
@@ -24,7 +25,7 @@ class AdminJob {
         await this.jobTitleInput.fill(jobTitle);
     }
 
-    async verifyJobTitilePage(){
+    async verifyJobTitilePage() {
         await expect(this.assertJobTitlePage).toHaveText('Job Titles')
     }
 
@@ -35,6 +36,11 @@ class AdminJob {
     async verifyPageTitle(expectedTitle) {
         await expect(this.pageTitle.filter({ hasText: expectedTitle })).toHaveText(expectedTitle);
     }
+
+    async verifyHeader(text) {
+        await expect(this.jobHeaders.filter({ hasText: text })).toBeVisible();
+    }
+
 
 }
 
