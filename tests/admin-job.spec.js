@@ -120,3 +120,9 @@ test('TC_ADMIN_JOB_014: "Records Found" Count Accuracy', async() =>{
     await adminOrganization.selectDropDownItem('Employment Status');
     await adminUserManagement.verifyRecordsCount();
 });
+test('TC_ADMIN_JOB_015: "Add" Button Functionality', async() =>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Job');
+    await adminOrganization.selectDropDownItem('Job Categories');
+    await adminJob.verifyAddButtonFunctionality();
+});
