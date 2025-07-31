@@ -19,7 +19,7 @@ test.beforeEach(async ({ page }) => {
     await login.verifySuccessfulllogin();
 });
 
-test('TC_ADMIN_CB_001: Admin Organization - Select Organization Item', async () => {
+test('TC_ADMIN_CONFI_001: Verify Navigation to Email Configuration', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Configuration');
     await adminOrganization.selectDropDownItem('Email Configuration');

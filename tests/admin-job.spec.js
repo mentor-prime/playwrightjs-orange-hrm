@@ -96,3 +96,40 @@ test('TC_ADMIN_JOB_011: "Add" Button Functionality', async() =>{
     await adminOrganization.selectDropDownItem('Employment Status');
     await adminJob.verifyAddButtonFunctionality();
 });
+
+test('TC_ADMIN_JOB_012: Edit Existing Employment Status', async() =>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Job');
+    await adminOrganization.selectDropDownItem('Employment Status');
+    await adminJob.clickEditIcon(0);
+    //this edit job title is valid for all input name fields thats why using this 
+    await adminJob.editJobTitle('Full TIME');
+    await adminOrganization.clickSaveButton();
+});
+
+test('TC_ADMIN_JOB_013: Delete Single Employment Status', async() =>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Job');
+    await adminOrganization.selectDropDownItem('Employment Status');
+    await adminOrganization.deleteLocationByIndex(0);
+});
+
+test('TC_ADMIN_JOB_014: "Records Found" Count Accuracy', async() =>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Job');
+    await adminOrganization.selectDropDownItem('Employment Status');
+    await adminUserManagement.verifyRecordsCount();
+});
+test('TC_ADMIN_JOB_015: "Add" Button Functionality', async() =>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Job');
+    await adminOrganization.selectDropDownItem('Job Categories');
+    await adminJob.verifyAddButtonFunctionality();
+});
+test('TC_ADMIN_JOB_016: Edit Existing Job Category', async()=>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Job');
+    await adminOrganization.selectDropDownItem('Job Categories');
+    await adminJob.clickEditIcon(1);
+    await adminJob.verifyPageTitle('Edit Job Category');
+});

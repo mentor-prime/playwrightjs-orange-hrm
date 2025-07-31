@@ -141,4 +141,12 @@ test('TC_ADMIN_QUALIFICATION_015: "Records Found" Count Accuracy', async () => {
     await adminOrganization.clickTopMenu('Qualifications');
     await adminOrganization.selectDropDownItem('Languages');
     await adminUserManagement.verifyRecordsCount();
-})
+});
+
+test('TC_ADMIN_QUALIFICATION_016: "Add" Button Functionality', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Qualifications');
+    await adminOrganization.selectDropDownItem('Memberships');
+    await adminEducation.clickOnAddButton();
+    await adminEducation.verifyPageTitle("Add Membership")
+}); 
