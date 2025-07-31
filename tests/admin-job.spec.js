@@ -96,3 +96,13 @@ test('TC_ADMIN_JOB_011: "Add" Button Functionality', async() =>{
     await adminOrganization.selectDropDownItem('Employment Status');
     await adminJob.verifyAddButtonFunctionality();
 });
+
+test('TC_ADMIN_JOB_011: Edit Existing Employment Status', async() =>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Job');
+    await adminOrganization.selectDropDownItem('Employment Status');
+    await adminJob.clickEditIcon(0);
+    //this edit job title is valid for all input name fields thats why using this 
+    await adminJob.editJobTitle('Full TIME');
+    await adminOrganization.clickSaveButton();
+});
