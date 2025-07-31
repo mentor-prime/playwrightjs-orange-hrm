@@ -37,3 +37,10 @@ test('TC_ADMIN_CB_003: Upload Valid Client Logo', async () => {
     await admincorporatebrandingpage.verifyLogoUpload();
     await admincorporatebrandingpage.clickPublishButton();
 });
+test('TC_ADMIN_CB_004: Upload Invalid Client Logo - Wrong File Type', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Corporate Branding');
+    await admincorporatebrandingpage.uploadLogoInTextFormatFileType();
+    await admincorporatebrandingpage.clickPublishButton();
+    console.log(" on uploading text file , 'publish ' button is not working ");
+});
