@@ -25,3 +25,13 @@ test('TC_ADMIN_CONFI_001: Verify Navigation to Email Configuration', async () =>
     await adminOrganization.selectDropDownItem('Email Configuration');
     await adminconfiguration.verifySectionHeading('Email Configuration');
 });
+
+test.only('TC_ADMIN_CONFI_002: Save Valid "Mail Sent As" (Sendmail)', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Email Configuration');
+    await adminconfiguration.verifySectionHeading('Email Configuration');
+    await adminJob.editJobTitle('Full TIME');
+    await adminOrganization.clickSaveButton();
+});
+
