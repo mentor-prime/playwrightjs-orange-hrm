@@ -11,7 +11,7 @@ class AdminNationalityPage {
         this.success = this.page.getByText('Success', { exact: true });
         this.nationalityErrorMessage = this.page.getByText('Already exists', { exact: true });
         this.requiredFieldError = this.page.getByText('Required', { exact: true });
-
+        this.cancelButton = this.page.getByRole('button', { name: 'Cancel' });
     }
     async clickOnNationalities(){
         await this.clickNationalities.click();
@@ -47,6 +47,10 @@ class AdminNationalityPage {
 
     async clearNationalityName(){
         await this.nationalityName.fill('');
+    }
+
+    async clickCancelButton(){
+        await this.cancelButton.click();
     }
 }
 

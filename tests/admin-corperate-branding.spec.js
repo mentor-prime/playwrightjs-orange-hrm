@@ -23,3 +23,32 @@ test('TC_ADMIN_CB_001: Verify Navigation to Corporate Branding Module ', async (
     await adminOrganization.clickTopMenu('Corporate Branding');
     await admincorporatebrandingpage.assertCorporateBranndinPage();
 })
+
+test('TC_ADMIN_CB_002: Update Primary Color ', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Corporate Branding');
+    await admincorporatebrandingpage.enterColorByIndex(0, '#33a3ffff');
+    await admincorporatebrandingpage.clickPublishButton();
+});
+
+test('TC_ADMIN_CB_003: Upload Valid Client Logo', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Corporate Branding');
+    await admincorporatebrandingpage.verifyLogoUpload();
+    await admincorporatebrandingpage.clickPublishButton();
+});
+
+test('TC_ADMIN_CB_004: Upload Invalid Client Logo - Wrong File Type', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Corporate Branding');
+    await admincorporatebrandingpage.uploadLogoInTextFormatFileType();
+    await admincorporatebrandingpage.clickPublishButton();
+    console.log(" on uploading text file , 'publish ' button is not working ");
+});
+
+test('TC_ADMIN_CB_005: Upload Invalid Client Logo - Exceeding File Size', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Corporate Branding');
+    await admincorporatebrandingpage.uploadInvalidLogo();
+    await admincorporatebrandingpage.clickPublishButton();
+});
