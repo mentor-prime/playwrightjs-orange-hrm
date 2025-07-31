@@ -92,3 +92,18 @@ test('TC_ADMIN_NAT_008: Cancel Add Nationality Operation', async () => {
     await adminNationality.AddNationalityName('TestCancel');
     await adminNationality.clickCancelButton();
 });
+
+test('TC_ADMIN_NAT_009  :  Cancel Edit Nationality Operation ', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Nationalities');
+    await adminJob.clickEditIcon(1);
+    await adminNationality.clickCancelButton();
+});
+
+test('TC_ADMIN_NAT_010: Verify Display of All Records and Pagination', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminNationality.clickOnNationalities();
+    await adminJob.verifyRecordsCount();
+    await adminNationality.paginateAllPages();
+});
+
