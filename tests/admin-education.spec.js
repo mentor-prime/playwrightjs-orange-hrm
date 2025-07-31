@@ -167,3 +167,10 @@ test('TC_ADMIN_QUALIFICATION_018: Delete Single Membership Record', async () => 
     await adminOrganization.selectDropDownItem('Memberships');
     await adminOrganization.deleteLocationByIndex(1);
 });
+
+test('TC_ADMIN_QUALIFICATION_019: "Records Found" Count Accuracy', async()=>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Qualifications');
+    await adminOrganization.selectDropDownItem('Memberships');
+    await adminUserManagement.verifyRecordsCount();
+});
