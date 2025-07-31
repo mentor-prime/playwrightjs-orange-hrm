@@ -14,6 +14,7 @@ class AdminEducationPage {
         this.addButton = this.page.getByRole('button', { name: 'Add' });
         //this.recordsFound = this.page.locator('.oxd-text.oxd-text--span.oxd-table-pagination-total');
         // this.recordsFound = this.page.getByText(/\(\d+\) Records Found/);
+        this.addMemberShip = this.page.getByRole('textbox', { name: 'Username' }).fill('your text');
     }
     async clickDeleteIcon(elementIndex) {
         await this.deleteIcon.nth(elementIndex).click();
@@ -55,11 +56,15 @@ class AdminEducationPage {
         const recordText = await this.recordsFound.textContent();
         // expect(this.recordsFound);
         console.log('the count is', recordText);
- }
+    }
 
- async clickOnAddButton(){
-    await this.addButton.click();
- }
+    async clickOnAddButton() {
+        await this.addButton.click();
+    }
+
+    async addMemberShipName(memberName) {
+        await this.addMemberShip.fill(memberName);
+    }
 }
 
 module.exports = { AdminEducationPage };

@@ -92,3 +92,10 @@ test('TC_ADMIN_NAT_008: Cancel Add Nationality Operation', async () => {
     await adminNationality.AddNationalityName('TestCancel');
     await adminNationality.clickCancelButton();
 });
+
+test.only('TC_ADMIN_NAT_009  :  Cancel Edit Nationality Operation ', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Nationalities');
+    await adminJob.clickEditIcon(1);
+    await adminNationality.clickCancelButton();
+});

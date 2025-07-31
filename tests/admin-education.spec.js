@@ -150,3 +150,20 @@ test('TC_ADMIN_QUALIFICATION_016: "Add" Button Functionality', async () => {
     await adminEducation.clickOnAddButton();
     await adminEducation.verifyPageTitle("Add Membership")
 }); 
+
+test('TC_ADMIN_QUALIFICATION_017: Add Membership Record', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Qualifications');
+    await adminOrganization.selectDropDownItem('Memberships');
+    await adminEducation.clickOnAddButton();
+    await adminEducation.addMemberShipName('Test Membership');
+    await adminEducation.clickSaveButton();
+    await adminEducation.verifySuccessToast();
+});
+
+test('TC_ADMIN_QUALIFICATION_018: Delete Single Membership Record', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Qualifications');
+    await adminOrganization.selectDropDownItem('Memberships');
+    await adminOrganization.deleteLocationByIndex(1);
+});
