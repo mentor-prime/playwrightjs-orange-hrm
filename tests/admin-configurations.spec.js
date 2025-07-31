@@ -3,18 +3,21 @@ import { LoginPage } from '../pages/LoginPage.js';
 import { AdminOrganizationPage } from '../pages/AdminOrganization.js';
 import { AdminUserManagementPage } from '../pages/AdminUserManagement.js';
 import { AdminConfigurationPage } from '../pages/AdminConfigurations.js';
+import { AdminJob } from '../pages/AdminJob.js';
 
 let login;
 let adminOrganization;
 let adminUserManagement;
-let adminconfiguration;
+let adminConfiguration;
+let adminJob;
 
 
 test.beforeEach(async ({ page }) => {
     login = new LoginPage(page);
     adminOrganization = new AdminOrganizationPage(page);
     adminUserManagement = new AdminUserManagementPage(page);
-    adminconfiguration = new AdminConfigurationPage(page);
+    adminConfiguration = new AdminConfigurationPage(page);
+    adminJob = new AdminJob(page);
     await login.navigate();
     await login.verifySuccessfulllogin();
 });
@@ -23,15 +26,15 @@ test('TC_ADMIN_CONFI_001: Verify Navigation to Email Configuration', async () =>
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Configuration');
     await adminOrganization.selectDropDownItem('Email Configuration');
-    await adminconfiguration.verifySectionHeading('Email Configuration');
+    await adminConfiguration.verifySectionHeading('Email Configuration');
 });
 
-test.only('TC_ADMIN_CONFI_002: Save Valid "Mail Sent As" (Sendmail)', async () => {
+test('TC_ADMIN_CONFI_002: Save Valid "Mail Sent As" (Sendmail)', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Configuration');
     await adminOrganization.selectDropDownItem('Email Configuration');
-    await adminconfiguration.verifySectionHeading('Email Configuration');
-    await adminJob.editJobTitle('Full TIME');
+    await adminConfiguration.verifySectionHeading('Email Configuration');
+    await adminConfiguration.enterMailInConfiguration("test@gmail.com");
     await adminOrganization.clickSaveButton();
 });
 
