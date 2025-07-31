@@ -1,7 +1,7 @@
 const { expect } = require('@playwright/test');
 
 class AdminNationalityPage {
-    constructor(page){
+    constructor(page) {
         this.page = page;
         this.clickNationalities = this.page.locator("//a[normalize-space()='Nationalities']");
         this.table = this.page.locator("div[role='table']");
@@ -12,46 +12,53 @@ class AdminNationalityPage {
         this.nationalityErrorMessage = this.page.getByText('Already exists', { exact: true });
         this.requiredFieldError = this.page.getByText('Required', { exact: true });
         this.cancelButton = this.page.getByRole('button', { name: 'Cancel' });
+        this.nextButton = this.page.locator('button.oxd-pagination-page-item--previous-next').nth(1);;
     }
-    async clickOnNationalities(){
+    async clickOnNationalities() {
         await this.clickNationalities.click();
     }
 
-    async assertNationalitiesTable(){
+    async assertNationalitiesTable() {
         await expect(this.table).toBeVisible();
     }
 
-    async clickAddnationality(){
+    async clickAddnationality() {
         await this.addButton.click();
     }
-    
-    async AddNationalityName(nationalityName = 'USA'){
+
+    async AddNationalityName(nationalityName = 'USA') {
         await this.nationalityName.fill(nationalityName);
     }
 
-    async clickSave(){
+    async clickSave() {
         await this.saveBtn.click();
     }
 
-    async nationalityAddedSuccessfully(){
+    async nationalityAddedSuccessfully() {
         await expect(this.success).toBeVisible();
     }
 
-    async verifyNationalityErrorMessage(){
+    async verifyNationalityErrorMessage() {
         await expect(this.nationalityErrorMessage).toBeVisible();
     }
 
-    async verifyRequiredFieldErrorMessage(){
+    async verifyRequiredFieldErrorMessage() {
         await expect(this.requiredFieldError).toBeVisible();
     }
 
-    async clearNationalityName(){
+    async clearNationalityName() {
         await this.nationalityName.fill('');
     }
 
-    async clickCancelButton(){
+    async clickCancelButton() {
         await this.cancelButton.click();
+    }
+
+    async paginateAllPages() {
+        while (await this.nextButton.isVisible() && await this.nextButton.isEnabled()) {
+            await this.nextButton.click();
+        }
     }
 }
 
-module.exports = {AdminNationalityPage}
+module.exports = { AdminNationalityPage }
