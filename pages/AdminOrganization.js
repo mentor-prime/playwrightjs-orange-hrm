@@ -106,6 +106,21 @@ class AdminOrganizationPage {
     await expect(this.toastMessage).toContainText("Successfully Deleted");
   }
 
+  async multipleDeleteByIndexes(indexes = []) {
+    // Select multiple rows by index
+    for (const index of indexes) {
+        const row = this.rowCards.nth(index);
+        const checkbox = row.locator(".oxd-checkbox-wrapper");
+        await checkbox.click();
+    }
+    const deleteSelectedBtn = this.page.getByRole("button", { name: " Delete Selected" });
+    await deleteSelectedBtn.click();
+    
+    await this.confirmDeleteButton.click();
+    
+    await expect(this.toastMessage).toContainText("Successfully Deleted");
+  }
+
   async selectDropDownItem(itemText) {
     await this.page.click(`ul.oxd-dropdown-menu >> text="${itemText}"`);
   }

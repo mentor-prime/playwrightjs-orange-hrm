@@ -78,3 +78,9 @@ test('TC_ADMIN_NAT_006: Delete a Single Nationality', async()=>{
     await adminOrganization.clickTopMenu('Nationalities');
     await adminOrganization.deleteLocationByIndex(0)
 })
+
+test('TC_ADMIN_NAT_007: Delete Multiple Nationalities', async()=>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Nationalities');
+    await adminOrganization.multipleDeleteByIndexes([0,1,2])
+})
