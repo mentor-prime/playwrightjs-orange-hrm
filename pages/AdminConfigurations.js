@@ -15,10 +15,6 @@ class AdminConfigurationPage {
         await this.mailSentAsField.fill(email);
     }
 
-    async clickMailMethod(methodType) {
-  await this.page.locator(`//label[normalize-space()='${methodType}']`).click();
-}
-
 
 }
 
