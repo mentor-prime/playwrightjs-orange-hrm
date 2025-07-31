@@ -126,3 +126,10 @@ test('TC_ADMIN_JOB_015: "Add" Button Functionality', async() =>{
     await adminOrganization.selectDropDownItem('Job Categories');
     await adminJob.verifyAddButtonFunctionality();
 });
+test('TC_ADMIN_JOB_016: Edit Existing Job Category', async()=>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Job');
+    await adminOrganization.selectDropDownItem('Job Categories');
+    await adminJob.clickEditIcon(1);
+    await adminJob.verifyPageTitle('Edit Job Category');
+});
