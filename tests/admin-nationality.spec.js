@@ -72,3 +72,9 @@ test('TC_ADMIN_NAT_005: Edit an Existing Nationality Name', async () => {
     //await adminNationality.clickSave();
     //await adminNationality.nationalityAddedSuccessfully();
 })
+
+test('TC_ADMIN_NAT_006: Delete a Single Nationality', async()=>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Nationalities');
+    await adminOrganization.deleteLocationByIndex(0)
+})
