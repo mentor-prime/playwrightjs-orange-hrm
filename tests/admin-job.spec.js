@@ -113,3 +113,10 @@ test('TC_ADMIN_JOB_013: Delete Single Employment Status', async() =>{
     await adminOrganization.selectDropDownItem('Employment Status');
     await adminOrganization.deleteLocationByIndex(0);
 });
+
+test('TC_ADMIN_JOB_014: "Records Found" Count Accuracy', async() =>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Job');
+    await adminOrganization.selectDropDownItem('Employment Status');
+    await adminUserManagement.verifyRecordsCount();
+});
