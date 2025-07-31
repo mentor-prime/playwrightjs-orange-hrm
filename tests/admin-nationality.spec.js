@@ -36,7 +36,7 @@ test('TC_ADMIN_NAT_002: Add a Valid Unique Nationality', async () => {
     await adminNationality.AddNationalityName();
     await adminNationality.clickSave();
     await adminNationality.nationalityAddedSuccessfully();
-    
+
 
 });
 
@@ -47,7 +47,7 @@ test('TC_ADMIN_NAT_003: Attempt to Add a Duplicate Nationality', async () => {
     await adminNationality.AddNationalityName();
     await adminNationality.clickSave();
     await adminNationality.verifyNationalityErrorMessage();
-    
+
 
 });
 
@@ -61,8 +61,8 @@ test('TC_ADMIN_NAT_004: Attempt to Add a Empty Nationality', async () => {
 });
 
 test('TC_ADMIN_NAT_005: Edit an Existing Nationality Name', async () => {
-     await adminUserManagement.clickAdminTab();
-     await adminNationality.clickOnNationalities();
+    await adminUserManagement.clickAdminTab();
+    await adminNationality.clickOnNationalities();
     // await adminNationality.clickAddnationality();
     // await adminNationality.AddNationalityName('Test123455');
     // await adminNationality.clickSave();
@@ -73,16 +73,16 @@ test('TC_ADMIN_NAT_005: Edit an Existing Nationality Name', async () => {
     //await adminNationality.nationalityAddedSuccessfully();
 })
 
-test('TC_ADMIN_NAT_006: Delete a Single Nationality', async()=>{
+test('TC_ADMIN_NAT_006: Delete a Single Nationality', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Nationalities');
     await adminOrganization.deleteLocationByIndex(0)
 })
 
-test('TC_ADMIN_NAT_007: Delete Multiple Nationalities', async()=>{
+test('TC_ADMIN_NAT_007: Delete Multiple Nationalities', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Nationalities');
-    await adminOrganization.multipleDeleteByIndexes([0,1,2])
+    await adminOrganization.multipleDeleteByIndexes([0, 1, 2])
 })
 
 test('TC_ADMIN_NAT_008: Cancel Add Nationality Operation', async () => {
@@ -107,3 +107,13 @@ test('TC_ADMIN_NAT_010: Verify Display of All Records and Pagination', async () 
     await adminNationality.paginateAllPages();
 });
 
+test('TC_ADMIN_NAT_011: Add Nationality with Max Allowed Length', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Nationalities');
+    await adminNationality.clickAddnationality();
+    //change the words to check this save max 100 characters
+    await adminNationality.AddNationalityName("sdfasdfas4fasdfadscsfsfasfasfcsafcsacfsacfsacfsafcsafcsacfascfsacfasfcreytrhytnynyyththrthrthtrhrthw");
+    await adminNationality.clickSave();
+    //this is to added to verify that nationality is added after succesfully saving
+    await adminJob.verifyPageTitle("Nationalities");
+});

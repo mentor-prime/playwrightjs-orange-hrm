@@ -24,7 +24,7 @@ class AdminConfigurationPage {
     async enterSMTPPort(port){
         await this.SMTPPort.fill(port);
     }
- 
+
     async enterSMTPHost(host){
         await this.SMTPPort.fill(host);
     }
