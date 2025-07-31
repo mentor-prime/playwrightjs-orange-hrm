@@ -133,3 +133,11 @@ test('TC_ADMIN_JOB_016: Edit Existing Job Category', async()=>{
     await adminJob.clickEditIcon(1);
     await adminJob.verifyPageTitle('Edit Job Category');
 });
+
+test('TC_ADMIN_JOB_017: Delete Single Job Category', async()=>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Job');
+    await adminOrganization.selectDropDownItem('Job Categories');
+    await adminOrganization.deleteLocationByIndex(0);
+    await adminUserManagement.verifyRecordsCount();
+});
