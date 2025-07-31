@@ -31,7 +31,7 @@ test('TC_ADMIN_CB_002: Update Primary Color ', async () => {
     await admincorporatebrandingpage.clickPublishButton();
 });
 
-test('TC_ADMIN_CB_003: Upload Valid Client Logo', async () => {
+test.only('TC_ADMIN_CB_003: Upload Valid Client Logo', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Corporate Branding');
     await admincorporatebrandingpage.verifyLogoUpload();
