@@ -117,3 +117,12 @@ test('TC_ADMIN_NAT_011: Add Nationality with Max Allowed Length', async () => {
     //this is to added to verify that nationality is added after succesfully saving
     await adminJob.verifyPageTitle("Nationalities");
 });
+
+test('TC_ADMIN_NAT_012: Add Nationality with Special Characters', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Nationalities');
+    await adminNationality.clickAddnationality();
+    //add special characters before excuting the test 
+    await adminNationality.AddNationalityName("@US$M^&!@");
+    await adminNationality.clickSave();
+});
