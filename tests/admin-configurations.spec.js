@@ -48,3 +48,25 @@ test('TC_ADMIN_CONFI_003: Save Valid "Mail Sent As" (SMTP)', async () => {
     await adminConfiguration.enterSMTPHost("smtp.mail.com");
     await adminOrganization.clickSaveButton();
 });
+
+test('TC_ADMIN_CONFI_004: Attempt to Save with Empty "Mail Sent As', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Email Configuration');
+    await adminConfiguration.verifySectionHeading('Email Configuration');
+    await adminConfiguration.enterMailInConfiguration(" ");
+    await adminOrganization.clickSaveButton();  
+});
+
+test('TC_ADMIN_CONFI_005: Test "Send Test Mail" Toggle and Functionality', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Email Configuration');
+    await adminConfiguration.verifySectionHeading('Email Configuration');
+    await adminConfiguration.toggleSendTestMailSwitch();
+    await adminConfiguration.fillTestEmailAddress("hr.test@example.com");
+    await adminOrganization.clickSaveButton();
+    await adminConfiguration.verifySuccessToast();
+    await adminConfiguration.verifySuccessToastOnSendTestMail();
+});
+
