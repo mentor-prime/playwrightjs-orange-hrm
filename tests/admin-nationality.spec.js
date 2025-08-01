@@ -4,6 +4,7 @@ import { AdminNationalityPage } from '../pages/AdminNationality.js';
 import { AdminUserManagementPage } from '../pages/AdminUserManagement.js';
 import { AdminOrganizationPage } from '../pages/AdminOrganization.js';
 import { AdminJob } from '../pages/AdminJob.js';
+import { AdminEducationPage } from '../pages/AdminEducation.js';
 
 let login;
 let adminNationality;
@@ -16,7 +17,7 @@ test.beforeEach(async ({ page }) => {
     login = new LoginPage(page);
     adminNationality = new AdminNationalityPage(page);
     adminUserManagement = new AdminUserManagementPage(page);
-    adminEducation = new AdminNationalityPage(page);
+    adminEducation = new AdminEducationPage(page);
     adminOrganization = new AdminOrganizationPage(page);
     adminJob = new AdminJob(page);
     await login.navigate();
@@ -145,4 +146,17 @@ test('TC_ADMIN_NAT_014: Attempt to Delete Without Selection', async () => {
     await adminNationality.clickDeleteIcon(0);
 
 
+});
+
+test('TC_ADMIN_NAT_015: Verify "Select All" Checkbox Functionality', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Nationalities');
+    await adminNationality.clickOnAllNationalityCheckbox();
+});
+
+test('TC_ADMIN_NAT_016: Verify Confirmation Dialog on Delete', async()=>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Nationalities');
+    await adminEducation.clickDeleteIcon(0)
+    await adminEducation.verifyDeleteConfirmationDialog();
 });
