@@ -66,3 +66,10 @@ test('TC_ADMIN_CB_007  :Test "Reset to Default" Functionality', async () => {
     await admincorporatebrandingpage.uploadLogoWithIncorrectDimensions();
     await admincorporatebrandingpage.clickResetDefaultButton();
 });
+
+test('TC_ADMIN_CB_008  :Test "Preview" Functionality', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Corporate Branding');
+    await admincorporatebrandingpage.uploadLogoWithIncorrectDimensions();
+    await admincorporatebrandingpage.clickPreviewButton();
+});
