@@ -155,3 +155,25 @@ test('TC_ADMIN_JOB_019: "Add" Button Functionality', async() =>{
     await adminOrganization.selectDropDownItem('Work Shifts');
     await adminJob.verifyAddButtonFunctionality();
 });
+
+test('TC_ADMIN_JOB_020: Edit Existing Work Shif', async() =>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Job');
+    await adminOrganization.selectDropDownItem('Work Shifts');
+    await adminJob.clickEditIcon(1);
+    await adminJob.verifyPageTitle('Edit Work Shift');
+});
+
+test('TC_ADMIN_JOB_021: Delete Single Work Shift', async() =>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Job');
+    await adminOrganization.selectDropDownItem('Work Shifts');
+    await adminOrganization.deleteLocationByIndex(0);
+});
+
+test('TC_ADMIN_JOB_022: "Records Found" Count Accuracy', async() =>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Job');
+    await adminOrganization.selectDropDownItem('Work Shifts');
+    await adminUserManagement.verifyRecordsCount();
+});
