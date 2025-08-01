@@ -134,3 +134,21 @@ test('TC_ADMIN_NAT_013: Add Nationality with Leading/Trailing Spaces', async () 
     await adminNationality.AddNationalityName('  German  ');
     await adminNationality.clickSave();
 });
+
+test('TC_ADMIN_NAT_014: Attempt to Delete Without Selection', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Nationalities');
+    await adminNationality.clickAddnationality();
+    await adminNationality.AddNationalityName('  American  ');
+    await adminNationality.clickSave();
+    await adminOrganization.verifySuccessToast();
+    await adminNationality.clickDeleteIcon(0);
+
+
+});
+
+test('TC_ADMIN_NAT_015: Verify "Select All" Checkbox Functionality', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Nationalities');
+    await adminNationality.clickOnAllNationalityCheckbox();
+});

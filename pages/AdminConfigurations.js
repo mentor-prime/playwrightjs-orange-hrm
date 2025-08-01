@@ -6,6 +6,10 @@ class AdminConfigurationPage {
         this.mailSentAsField = this.page.locator("(//input[@class='oxd-input oxd-input--active'])[2]");
         this.SMTPPort = this.page.locator("body > div:nth-child(3) > div:nth-child(1) > div:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > form:nth-child(3) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > input:nth-child(1)");
         this.SMTPHost = this.page.locator("(//input[@class='oxd-input oxd-input--active'])[3]");
+        this.sendTestMailToggle = this.page.locator('span.oxd-switch-input').nth(1);
+        this.TestEmailAddressField = this.page.locator('.oxd-input-group:has-text("Test Email Address") input.oxd-input');
+        this.testMailSuccessToast = this.page.getByText('SuccessTest Email Sent', { exact: true });
+        this.saveSuccessToast = this.page.getByText('SuccessSuccessfully Saved', { exact: true });
     }
 
     async verifySectionHeading(expectedText) {
@@ -29,6 +33,25 @@ class AdminConfigurationPage {
         await this.SMTPPort.fill(host);
     }
 
+    async toggleSendTestMailSwitch() {
+        await this.sendTestMailToggle.click();
+    }
+
+    async fillTestEmailAddress(emailAddress) {
+        await this.TestEmailAddressField.fill(emailAddress);
+    }
+
+    async verifySuccessToastOnSendTestMail() {
+        await expect(this.testMailSuccessToast).toBeVisible();
+        await this.testMailSuccessToast.waitFor({ state: "visible", timeout: 5000 });
+        await expect(this.testMailSuccessToast).toContainText("SuccessTest Email Sent");
+    }
+
+    async verifySuccessToast() {
+        await expect(this.saveSuccessToast).toBeVisible();
+        await this.saveSuccessToast.waitFor({ state: "visible", timeout: 5000 });
+        await expect(this.saveSuccessToast).toContainText("SuccessSuccessfully Saved");
+    }
 }
 
 module.exports = { AdminConfigurationPage }
