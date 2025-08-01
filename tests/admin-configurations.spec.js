@@ -85,3 +85,11 @@ test('TC_ADMIN_CONFI_007: Path to Sendmail Field Validation', async () => {
     await adminConfiguration.verifySectionHeading('Email Configuration');
     await adminConfiguration.verifyVisibilityOfPathToSendEmail();  
 }); 
+
+test('TC_ADMIN_CONFI_008: Verify Navigation to Email Subscriptions', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Email Subscriptions');
+    await adminConfiguration.verifySectionHeading('Email Subscriptions');
+});
+
