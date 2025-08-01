@@ -21,11 +21,11 @@ class AdminConfigurationPage {
         await this.page.locator(`//label[normalize-space()='${methodType}']`).click();
     }
 
-    async enterSMTPPort(port){
+    async enterSMTPPort(port) {
         await this.SMTPPort.fill(port);
     }
 
-    async enterSMTPHost(host){
+    async enterSMTPHost(host) {
         await this.SMTPPort.fill(host);
     }
 
