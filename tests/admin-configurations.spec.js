@@ -55,7 +55,7 @@ test('TC_ADMIN_CONFI_004: Attempt to Save with Empty "Mail Sent As', async () =>
     await adminOrganization.selectDropDownItem('Email Configuration');
     await adminConfiguration.verifySectionHeading('Email Configuration');
     await adminConfiguration.enterMailInConfiguration(" ");
-    await adminOrganization.clickSaveButton();  
+    await adminOrganization.clickSaveButton();
 });
 
 test('TC_ADMIN_CONFI_005: Test "Send Test Mail" Toggle and Functionality', async () => {
@@ -70,3 +70,10 @@ test('TC_ADMIN_CONFI_005: Test "Send Test Mail" Toggle and Functionality', async
     await adminConfiguration.verifySuccessToastOnSendTestMail();
 });
 
+test('TC_ADMIN_CONFI_006: Verify "Reset" Functionality', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Email Configuration');
+    await adminConfiguration.verifySectionHeading('Email Configuration');
+    await adminConfiguration.clickResetDefaultButton();
+});

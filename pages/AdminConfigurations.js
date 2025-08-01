@@ -10,6 +10,7 @@ class AdminConfigurationPage {
         this.TestEmailAddressField = this.page.locator('.oxd-input-group:has-text("Test Email Address") input.oxd-input');
         this.testMailSuccessToast = this.page.getByText('SuccessTest Email Sent', { exact: true });
         this.saveSuccessToast = this.page.getByText('SuccessSuccessfully Saved', { exact: true });
+        this.resetDefaultButton = this.page.getByText(' Reset ', { exact: true });
     }
 
     async verifySectionHeading(expectedText) {
@@ -51,6 +52,11 @@ class AdminConfigurationPage {
         await expect(this.saveSuccessToast).toBeVisible();
         await this.saveSuccessToast.waitFor({ state: "visible", timeout: 5000 });
         await expect(this.saveSuccessToast).toContainText("SuccessSuccessfully Saved");
+    }
+
+    async clickResetDefaultButton() {
+        await this.resetDefaultButton.click();
+        console.log("Reset Button is clicked");
     }
 }
 
