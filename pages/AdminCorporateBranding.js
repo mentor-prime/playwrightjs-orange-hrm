@@ -45,5 +45,10 @@ class AdminCorporateBrandingPage {
     await this.page.setInputFiles('input[type="file"]', filePath);
   }
 
+  async uploadLogoWithIncorrectDimensions() {
+    const path = require('path');
+    const filePath = path.resolve(__dirname, '../test-data/invaliDimension.png');
+    await this.page.setInputFiles('input[type="file"]', filePath);
+  }
 }
 module.exports = { AdminCorporateBrandingPage };
