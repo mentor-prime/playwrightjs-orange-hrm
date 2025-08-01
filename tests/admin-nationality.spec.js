@@ -117,3 +117,32 @@ test('TC_ADMIN_NAT_011: Add Nationality with Max Allowed Length', async () => {
     //this is to added to verify that nationality is added after succesfully saving
     await adminJob.verifyPageTitle("Nationalities");
 });
+
+test('TC_ADMIN_NAT_012: Add Nationality with Special Characters', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Nationalities');
+    await adminNationality.clickAddnationality();
+    //add special characters before excuting the test 
+    await adminNationality.AddNationalityName("@US$M^&!@");
+    await adminNationality.clickSave();
+});
+
+test('TC_ADMIN_NAT_013: Add Nationality with Leading/Trailing Spaces', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Nationalities');
+    await adminNationality.clickAddnationality();
+    await adminNationality.AddNationalityName('  German  ');
+    await adminNationality.clickSave();
+});
+
+test('TC_ADMIN_NAT_014: Attempt to Delete Without Selection', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Nationalities');
+    await adminNationality.clickAddnationality();
+    await adminNationality.AddNationalityName('  American  ');
+    await adminNationality.clickSave();
+    await adminOrganization.verifySuccessToast();
+    await adminNationality.clickDeleteIcon(0);
+
+
+});
