@@ -65,6 +65,10 @@ class AdminEducationPage {
     async addMemberShipName(memberName) {
         await this.addMemberShip.fill(memberName);
     }
+
+    async verifyDeleteConfirmationDialog() {
+        await expect(this.confirmDeleteBtn).toBeVisible();
+    }
 }
 
 module.exports = { AdminEducationPage };
