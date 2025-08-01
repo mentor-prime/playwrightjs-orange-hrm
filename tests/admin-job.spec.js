@@ -170,3 +170,10 @@ test('TC_ADMIN_JOB_021: Delete Single Work Shift', async() =>{
     await adminOrganization.selectDropDownItem('Work Shifts');
     await adminOrganization.deleteLocationByIndex(0);
 });
+
+test('TC_ADMIN_JOB_022: "Records Found" Count Accuracy', async() =>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Job');
+    await adminOrganization.selectDropDownItem('Work Shifts');
+    await adminUserManagement.verifyRecordsCount();
+});
