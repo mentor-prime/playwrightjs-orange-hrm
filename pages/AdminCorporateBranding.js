@@ -8,6 +8,7 @@ class AdminCorporateBrandingPage {
     this.inputFields = this.page.locator('.oxd-input.oxd-input--active');
     this.publishButton = this.page.getByText('Publish', { exact: true });
     this.wrongFileErrorMsg = this.page.locator('span.oxd-input-field-error-message');
+    this.resetDefaultButton = this.page.getByText('Reset to Default', { exact: true });
   }
 
   async clickCorporateBranding() {
@@ -50,5 +51,11 @@ class AdminCorporateBrandingPage {
     const filePath = path.resolve(__dirname, '../test-data/invaliDimension.png');
     await this.page.setInputFiles('input[type="file"]', filePath);
   }
+
+  async clickResetDefaultButton(){
+    await this.resetDefaultButton.click();
+     console.log(" Everything is Reset TO Defaults");
+  }
+
 }
 module.exports = { AdminCorporateBrandingPage };
