@@ -163,3 +163,10 @@ test('TC_ADMIN_JOB_020: Edit Existing Work Shif', async() =>{
     await adminJob.clickEditIcon(1);
     await adminJob.verifyPageTitle('Edit Work Shift');
 });
+
+test.only('TC_ADMIN_JOB_021: Delete Single Work Shift', async() =>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Job');
+    await adminOrganization.selectDropDownItem('Work Shifts');
+    await adminOrganization.deleteLocationByIndex(0);
+});
