@@ -52,3 +52,17 @@ test('TC_ADMIN_CB_005: Upload Invalid Client Logo - Exceeding File Size', async 
     await admincorporatebrandingpage.uploadInvalidLogo();
     await admincorporatebrandingpage.clickPublishButton();
 });
+
+test('TC_ADMIN_CB_006  :Upload Invalid Client Logo - Incorrect Dimensions', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Corporate Branding');
+    await admincorporatebrandingpage.uploadLogoWithIncorrectDimensions();
+    await admincorporatebrandingpage.clickPublishButton();
+});
+
+test('TC_ADMIN_CB_007  :Test "Reset to Default" Functionality', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Corporate Branding');
+    await admincorporatebrandingpage.uploadLogoWithIncorrectDimensions();
+    await admincorporatebrandingpage.clickResetDefaultButton();
+});
