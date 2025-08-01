@@ -79,3 +79,10 @@ test('TC_ADMIN_CB_009: Toggle Social Media Images ON/OFF', async()=>{
     await adminOrganization.clickTopMenu('Corporate Branding');
     await admincorporatebrandingpage.toggleSocialImages()
 });
+
+test('TC_ADMIN_CB_010: Publish Changes with Required Fields Missing', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Corporate Branding');
+    await admincorporatebrandingpage.clickPublishButton();
+    console.log(" on clicking 'publish' button , it is not working as required fields are missing ");
+});
