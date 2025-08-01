@@ -59,3 +59,30 @@ test('TC_ADMIN_CB_006  :Upload Invalid Client Logo - Incorrect Dimensions', asyn
     await admincorporatebrandingpage.uploadLogoWithIncorrectDimensions();
     await admincorporatebrandingpage.clickPublishButton();
 });
+
+test('TC_ADMIN_CB_007  :Test "Reset to Default" Functionality', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Corporate Branding');
+    await admincorporatebrandingpage.uploadLogoWithIncorrectDimensions();
+    await admincorporatebrandingpage.clickResetDefaultButton();
+});
+
+test('TC_ADMIN_CB_008  :Test "Preview" Functionality', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Corporate Branding');
+    await admincorporatebrandingpage.uploadLogoWithIncorrectDimensions();
+    await admincorporatebrandingpage.clickPreviewButton();
+});
+
+test('TC_ADMIN_CB_009: Toggle Social Media Images ON/OFF', async()=>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Corporate Branding');
+    await admincorporatebrandingpage.toggleSocialImages()
+});
+
+test('TC_ADMIN_CB_010: Publish Changes with Required Fields Missing', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Corporate Branding');
+    await admincorporatebrandingpage.clickPublishButton();
+    console.log(" on clicking 'publish' button , it is not working as required fields are missing ");
+});
