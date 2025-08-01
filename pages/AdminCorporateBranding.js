@@ -53,14 +53,13 @@ class AdminCorporateBrandingPage {
     await this.page.setInputFiles('input[type="file"]', filePath);
   }
 
-  async clickResetDefaultButton(){
+  async clickResetDefaultButton() {
     await this.resetDefaultButton.click();
-     console.log(" Everything is Reset TO Defaults");
+    console.log(" Everything is Reset TO Defaults");
   }
 
   async clickPreviewButton() {
     await this.previewDefaultButton.click();
-     console.log(" Everything is Reset TO Defaults");
   }
 
 }
