@@ -10,6 +10,7 @@ class AdminCorporateBrandingPage {
     this.wrongFileErrorMsg = this.page.locator('span.oxd-input-field-error-message');
     this.resetDefaultButton = this.page.getByText('Reset to Default', { exact: true });
     this.previewDefaultButton = this.page.getByText(' Preview ', { exact: true });
+    this.socialImagesToggle = this.page.locator('.oxd-switch-input.oxd-switch-input--active.--label-right')
   }
 
   async clickCorporateBranding() {
@@ -60,6 +61,10 @@ class AdminCorporateBrandingPage {
 
   async clickPreviewButton() {
     await this.previewDefaultButton.click();
+  }
+
+  async toggleSocialImages() {
+    await this.socialImagesToggle.click();
   }
 
 }

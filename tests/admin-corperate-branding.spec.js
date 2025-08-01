@@ -73,3 +73,9 @@ test('TC_ADMIN_CB_008  :Test "Preview" Functionality', async () => {
     await admincorporatebrandingpage.uploadLogoWithIncorrectDimensions();
     await admincorporatebrandingpage.clickPreviewButton();
 });
+
+test('TC_ADMIN_CB_009: Toggle Social Media Images ON/OFF', async()=>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Corporate Branding');
+    await admincorporatebrandingpage.toggleSocialImages()
+});
