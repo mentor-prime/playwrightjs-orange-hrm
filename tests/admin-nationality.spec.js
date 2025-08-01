@@ -146,3 +146,9 @@ test('TC_ADMIN_NAT_014: Attempt to Delete Without Selection', async () => {
 
 
 });
+
+test('TC_ADMIN_NAT_015: Verify "Select All" Checkbox Functionality', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Nationalities');
+    await adminNationality.clickOnAllNationalityCheckbox();
+});
