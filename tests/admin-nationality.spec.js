@@ -126,3 +126,11 @@ test('TC_ADMIN_NAT_012: Add Nationality with Special Characters', async () => {
     await adminNationality.AddNationalityName("@US$M^&!@");
     await adminNationality.clickSave();
 });
+
+test('TC_ADMIN_NAT_013: Add Nationality with Leading/Trailing Spaces', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Nationalities');
+    await adminNationality.clickAddnationality();
+    await adminNationality.AddNationalityName('  German  ');
+    await adminNationality.clickSave();
+});
