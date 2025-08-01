@@ -141,3 +141,32 @@ test('TC_ADMIN_JOB_017: Delete Single Job Category', async()=>{
     await adminOrganization.deleteLocationByIndex(0);
     await adminUserManagement.verifyRecordsCount();
 });
+
+test('TC_ADMIN_JOB_018: "Records Found" Count Accuracy', async()=>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Job');
+    await adminOrganization.selectDropDownItem('Job Categories');
+    await adminUserManagement.verifyRecordsCount();
+})
+
+test('TC_ADMIN_JOB_019: "Add" Button Functionality', async() =>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Job');
+    await adminOrganization.selectDropDownItem('Work Shifts');
+    await adminJob.verifyAddButtonFunctionality();
+});
+
+test('TC_ADMIN_JOB_020: Edit Existing Work Shif', async() =>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Job');
+    await adminOrganization.selectDropDownItem('Work Shifts');
+    await adminJob.clickEditIcon(1);
+    await adminJob.verifyPageTitle('Edit Work Shift');
+});
+
+test('TC_ADMIN_JOB_021: Delete Single Work Shift', async() =>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Job');
+    await adminOrganization.selectDropDownItem('Work Shifts');
+    await adminOrganization.deleteLocationByIndex(0);
+});
