@@ -86,3 +86,11 @@ test('TC_ADMIN_CB_010: Publish Changes with Required Fields Missing', async () =
     await admincorporatebrandingpage.clickPublishButton();
     console.log(" on clicking 'publish' button , it is not working as required fields are missing ");
 });
+
+test('TC_ADMIN_CB_016: Attempt to Save Without Changes', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Corporate Branding');
+    await admincorporatebrandingpage.clickPublishButton();
+});
+
+
