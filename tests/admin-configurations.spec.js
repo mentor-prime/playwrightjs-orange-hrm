@@ -92,3 +92,5 @@ test('TC_ADMIN_CONFI_008: Verify Navigation to Email Subscriptions', async () =>
     await adminOrganization.selectDropDownItem('Email Subscriptions');
     await adminConfiguration.verifySectionHeading('Email Subscriptions');
 });
+
+
