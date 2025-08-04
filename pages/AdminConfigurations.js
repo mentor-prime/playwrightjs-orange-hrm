@@ -12,6 +12,8 @@ class AdminConfigurationPage {
         this.saveSuccessToast = this.page.getByText('SuccessSuccessfully Saved', { exact: true });
         this.resetDefaultButton = this.page.getByText(' Reset ', { exact: true });
         this.pathToSendEmail = page.locator('.sendmail-path-value');
+        this.translateIcon = this.page.locator('.oxd-icon.bi-translate');
+        this.languageName = this.page.locator("(//input[@class='oxd-input oxd-input--active'])[2]");
     }
 
     async verifySectionHeading(expectedText) {
@@ -63,6 +65,21 @@ class AdminConfigurationPage {
     async verifyVisibilityOfPathToSendEmail() {
         await expect(this.pathToSendEmail).toBeVisible();
     }
+
+    async clickTranslateIconByIndex(index) {
+        const icon = this.translateIcon.nth(index);
+        await icon.click();
+        console.log(`Clicked translate icon at index: ${index}`);
+    }
+
+
+    async printLanguageValue() {
+        await this.languageName.waitFor({ state: 'visible' });
+        const value = await this.languageName.inputValue();
+        console.log(`Language Package: ${value}`);
+    }
+
+
 }
 
 module.exports = { AdminConfigurationPage }
