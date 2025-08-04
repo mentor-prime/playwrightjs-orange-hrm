@@ -24,3 +24,9 @@ test('Admin Organization - Select Organization Item', async () => {
     await adminOrganization.clickTopMenu('Add Employee');
     await pimAddEmplyee.verifyAddEmplyeePage();
 });
+
+test('TC_PIM_AE_004: Add Employee with Custom Employee ID', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await adminOrganization.clickTopMenu('Add Employee');
+    await pimAddEmplyee.addCustomEmployeeID('helen','De','Keller','25753');
+});

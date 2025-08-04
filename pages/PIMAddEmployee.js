@@ -5,8 +5,18 @@ class PIMAddEmplyeePage {
         this.page = page;
         this.assertAddEmplyee = this.page.locator(".oxd-text.oxd-text--h6.orangehrm-main-title");
     }
-    async verifyAddEmplyeePage(){
+    async verifyAddEmplyeePage() {
         await expect(this.assertAddEmplyee).toHaveText('Add Employee')
+    }
+
+    async addCustomEmployeeID(firstName, middleName, lastName, employeeId) {
+        await this.page.locator('input[placeholder="First Name"]').fill(firstName);
+        await this.page.locator('input[placeholder="Middle Name"]').fill(middleName);
+        await this.page.locator('input[placeholder="Last Name"]').fill(lastName);
+        const employeeIdField = this.page.locator('input.oxd-input').nth(3);
+        await employeeIdField.fill(''); 
+        await employeeIdField.fill(employeeId);
+        await this.page.getByText(' Save ', { exact: true });
     }
 
 }
