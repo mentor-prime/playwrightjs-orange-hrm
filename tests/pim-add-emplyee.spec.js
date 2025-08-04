@@ -19,7 +19,7 @@ test.beforeEach(async ({ page }) => {
     await login.verifySuccessfulllogin();
 });
 
-test('Admin Organization - Select Organization Item', async () => {
+test('TC_PIM_AE_001: Verify Navigation to "Add Employee" Tab', async () => {
     await pimEmployeeList.clickPIMTab();
     await adminOrganization.clickTopMenu('Add Employee');
     await pimAddEmplyee.verifyAddEmplyeePage();
