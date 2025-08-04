@@ -86,3 +86,10 @@ test('TC_ADMIN_CB_010: Publish Changes with Required Fields Missing', async () =
     await admincorporatebrandingpage.clickPublishButton();
     console.log(" on clicking 'publish' button , it is not working as required fields are missing ");
 });
+
+test('TC_ADMIN_CB_013: Upload Valid Client Banner', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Corporate Branding');
+    await admincorporatebrandingpage.verifyClientBrandLogoUpload();
+    await admincorporatebrandingpage.clickPublishButton();
+});

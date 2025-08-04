@@ -67,5 +67,12 @@ class AdminCorporateBrandingPage {
     await this.socialImagesToggle.click();
   }
 
+  async verifyClientBrandLogoUpload() {
+    const path = require('path');
+    const filePath = path.resolve(__dirname, '../test-data/brand.png');
+    const fileInputs = this.page.locator('input[type="file"]');
+    await fileInputs.nth(1).setInputFiles(filePath);
+  }
+
 }
 module.exports = { AdminCorporateBrandingPage };
