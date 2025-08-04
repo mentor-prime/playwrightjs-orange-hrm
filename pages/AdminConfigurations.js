@@ -64,9 +64,12 @@ class AdminConfigurationPage {
         await expect(this.pathToSendEmail).toBeVisible();
     }
 
-    async toggleSwitch() {
-        await this.page.locator('span.oxd-switch-input').click();
+    async toggleEmailSubscription(notificationType) {
+        const row = this.page.getByRole('row', { name: notificationType });
+        const toggle = row.locator('span.oxd-switch-input');
+        await toggle.click();
     }
+
 }
 
 module.exports = { AdminConfigurationPage }
