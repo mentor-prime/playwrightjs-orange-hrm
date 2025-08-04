@@ -63,6 +63,10 @@ class AdminConfigurationPage {
     async verifyVisibilityOfPathToSendEmail() {
         await expect(this.pathToSendEmail).toBeVisible();
     }
+
+    async toggleSwitch() {
+        await this.page.locator('span.oxd-switch-input').click();
+    }
 }
 
 module.exports = { AdminConfigurationPage }

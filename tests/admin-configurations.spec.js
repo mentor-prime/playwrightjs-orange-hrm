@@ -93,4 +93,10 @@ test('TC_ADMIN_CONFI_008: Verify Navigation to Email Subscriptions', async () =>
     await adminConfiguration.verifySectionHeading('Email Subscriptions');
 });
 
-
+test('TC_ADMIN_CONFI_009: Toggle Email Subscription ON/OFF', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Email Configuration');
+    await adminConfiguration.verifySectionHeading('Email Subscriptions');
+    await adminConfiguration.toggleSwitch();
+});
