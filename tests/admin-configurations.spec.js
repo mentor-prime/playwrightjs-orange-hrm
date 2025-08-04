@@ -93,4 +93,11 @@ test('TC_ADMIN_CONFI_008: Verify Navigation to Email Subscriptions', async () =>
     await adminConfiguration.verifySectionHeading('Email Subscriptions');
 });
 
+test('TC_ADMIN_CONFI_013: Verify Navigation to Email Subscriptions', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Localization');
+    await adminConfiguration.verifySectionHeading('Localization');
+});
+
 
