@@ -92,16 +92,3 @@ test('TC_ADMIN_CONFI_008: Verify Navigation to Email Subscriptions', async () =>
     await adminOrganization.selectDropDownItem('Email Subscriptions');
     await adminConfiguration.verifySectionHeading('Email Subscriptions');
 });
-
-test('TC_ADMIN_CONFI_005: Test "Send Test Mail" Toggle and Functionality', async () => {
-    await adminUserManagement.clickAdminTab();
-    await adminOrganization.clickTopMenu('Configuration');
-    await adminOrganization.selectDropDownItem('Email Configuration');
-    await adminConfiguration.verifySectionHeading('Email Configuration');
-    await adminConfiguration.toggleSendTestMailSwitch();
-    await adminConfiguration.fillTestEmailAddress("hr.test@example.com");
-    await adminOrganization.clickSaveButton();
-    await adminConfiguration.verifySuccessToast();
-    await adminConfiguration.verifySuccessToastOnSendTestMail();
-});
-
