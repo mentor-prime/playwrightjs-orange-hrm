@@ -14,7 +14,7 @@ test.beforeEach(async ({ page }) => {
     await login.verifySuccessfulllogin();
 });
 
-test('Admin Organization - Select Organization Item', async () => {
+test('TC_PIM_EL_001:  Verify Navigation to PIM Module - Employee List', async () => {
     await pimEmployeeList.clickPIMTab();
     await pimEmployeeList.verifyPIM();
 });
