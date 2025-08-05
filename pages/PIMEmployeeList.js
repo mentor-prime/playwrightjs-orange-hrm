@@ -11,6 +11,8 @@ class PIMEmployeeListPage {
         this.EmployeeStatus = this.page.locator('div.oxd-select-text-input', { hasText: '-- Select --' }).first();
         this.jobTitlle = this.page.locator('div.oxd-select-text-input', { hasText: '-- Select --' }).nth(1);
         this.subUnit = this.page.locator('div.oxd-select-text-input', { hasText: '-- Select --' }).nth(2);
+        this.employeeIDField = this.page.locator("(//input[@class='oxd-input oxd-input--active'])[2]");
+        this.Search = this.page.getByText('Search', { exact: true });
     }
 
     async clickPIMTab() {
@@ -61,6 +63,14 @@ class PIMEmployeeListPage {
         const option = this.page.getByText(dropdownOption);
         await expect(option).toBeVisible();
         await option.click();
+    }
+
+    async enterEmployeeId(value){
+        await this.employeeIDField.fill(value)
+    }
+
+    async clickSearchButton(){
+        await this.Search.click();
     }
 }
 

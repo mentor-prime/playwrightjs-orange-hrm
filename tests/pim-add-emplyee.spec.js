@@ -3,6 +3,7 @@ import { LoginPage } from '../pages/LoginPage.js';
 import { AdminOrganizationPage } from '../pages/AdminOrganization.js';
 import { PIMEmployeeListPage } from '../pages/PIMEmployeeList.js';
 import { PIMAddEmplyeePage } from '../pages/PIMAddEmployee.js';
+import { AdminNationalityPage } from '../pages/AdminNationality.js';
 import { AdminConfigurationPage } from '../pages/AdminConfigurations.js';
 
 let login;
@@ -10,6 +11,7 @@ let adminOrganization;
 let pimEmployeeList;
 let pimAddEmplyee;
 let adminConfiguration;
+let adminNationality;
 
 
 test.beforeEach(async ({ page }) => {
@@ -18,6 +20,7 @@ test.beforeEach(async ({ page }) => {
     adminConfiguration = new AdminConfigurationPage(page);
     pimEmployeeList = new PIMEmployeeListPage(page);
     pimAddEmplyee = new PIMAddEmplyeePage(page);
+    adminNationality = new AdminNationalityPage(page);
     await login.navigate();
     await login.verifySuccessfulllogin();
 });
@@ -27,6 +30,7 @@ test('TC_PIM_AE_001: Verify Navigation to "Add Employee" Tab', async () => {
     await adminOrganization.clickTopMenu('Add Employee');
     await pimAddEmplyee.verifyAddEmplyeePage();
 });
+
 test('TC_PIM_AE_002: Add Employee with Only Required Fields (First & Last Name)', async () => {
     await pimEmployeeList.clickPIMTab();
     await adminOrganization.clickTopMenu('Add Employee');
@@ -42,4 +46,12 @@ test('TC_PIM_AE_004: Add Employee with Custom Employee ID', async () => {
     await pimEmployeeList.clickPIMTab();
     await adminOrganization.clickTopMenu('Add Employee');
     await pimAddEmplyee.addCustomEmployeeID('helen','De','Keller','25753');
+});
+
+test('TC_PIM_AE_006 - Attempt to Save with Missing Required Fields (Last Name)', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await adminOrganization.clickTopMenu('Add Employee');
+    await pimAddEmplyee.verifyAddEmplyeePage();
+    await pimAddEmplyee.enterNameField('First Name', 'Usman');
+    await adminNationality.clickSave();
 });

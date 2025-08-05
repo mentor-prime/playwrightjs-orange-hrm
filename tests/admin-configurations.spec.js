@@ -135,3 +135,14 @@ test('TC_ADMIN_CONFI_013: Verify Navigation to Email Subscriptions', async () =>
     await adminConfiguration.verifySectionHeading('Localization');
 });
 
+test('TC_ADMIN_CONFI_014: Change Application Language', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Language Packages');
+    await adminConfiguration.clickTranslateIconByIndex(4);
+    await adminConfiguration.printLanguageValue();
+    await adminOrganization.clickSaveButton();
+});
+
+
+

@@ -87,6 +87,14 @@ test('TC_ADMIN_CB_010: Publish Changes with Required Fields Missing', async () =
     console.log(" on clicking 'publish' button , it is not working as required fields are missing ");
 });
 
+test('TC_ADMIN_CB_011: Update All Color Options and Publish', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Corporate Branding');
+    await admincorporatebrandingpage.enterColorByIndex(0, '#33a3ffff');
+    await admincorporatebrandingpage.enterColorByIndex(1, '#7c4e4eff');
+    await admincorporatebrandingpage.clickPublishButton();
+});
+
 test('TC_ADMIN_CB_012: Verify No File Selected State', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Corporate Branding');

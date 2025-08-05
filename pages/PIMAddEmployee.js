@@ -31,5 +31,9 @@ class PIMAddEmplyeePage {
     async enterMiddleName(middleName) {
         await this.middleNameInput.fill(middleName);
     }
+    async enterNameField(fieldPlaceholder, value) {
+        const input = this.page.locator(`input[placeholder='${fieldPlaceholder}']`);
+        await input.fill(value);
+    }
 }
 module.exports = { PIMAddEmplyeePage };
