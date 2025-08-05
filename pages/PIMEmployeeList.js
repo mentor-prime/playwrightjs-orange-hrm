@@ -14,6 +14,17 @@ class PIMEmployeeListPage {
     async verifyPIM(){
         await expect(this.assertPIM).toHaveText('PIM');
     }
+
+    async selectDropdown(indexDropdown){
+        const dropdown = this.page.locator('form i').nth(indexDropdown)
+        await dropdown.click();
+    }
+
+    async selectDropdownOption(dropdownOption){
+        const option = this.page.getByText(dropdownOption);
+        await expect(option).toBeVisible();
+        await option.click();
+    }
 }
 
 module.exports = { PIMEmployeeListPage };
