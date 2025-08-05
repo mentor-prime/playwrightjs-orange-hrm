@@ -94,3 +94,27 @@ test('TC_ADMIN_CB_011: Update All Color Options and Publish', async () => {
     await admincorporatebrandingpage.enterColorByIndex(1, '#7c4e4eff');
     await admincorporatebrandingpage.clickPublishButton();
 });
+
+test('TC_ADMIN_CB_013: Upload Valid Client Banner', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Corporate Branding');
+    await admincorporatebrandingpage.verifyClientBrandLogoUpload();
+    await admincorporatebrandingpage.clickPublishButton();
+});
+
+test('TC_ADMIN_CB_014: Upload Valid Login Banner', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Corporate Branding');
+    await admincorporatebrandingpage.verifyLoginBannerUpload();
+    await admincorporatebrandingpage.clickPublishButton();
+});
+test('TC_ADMIN_CB_015: Verify Page Load Time & Responsiveness', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Corporate Branding');
+    const startTime = performance.now();
+    await admincorporatebrandingpage.assertCorporateBranndinPage();
+    const endTime = performance.now();
+    const loadTime = endTime - startTime;
+    console.log(`Page Load Time: ${loadTime} ms`);
+    expect(loadTime).toBeLessThan(2000); // Example threshold of 2 seconds
+});
