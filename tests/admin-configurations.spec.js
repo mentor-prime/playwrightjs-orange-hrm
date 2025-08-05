@@ -109,6 +109,7 @@ test('TC_ADMIN_CONFI_010: Add Subscriber to a Notification Type', async () => {
     await adminConfiguration.addUserToNotificationType('Leave Approvals', 'Test User', generatedEmail);
     await adminConfiguration.verifySuccessToast();
 });
+
 test('TC_ADMIN_CONFI_011: Remove Subscriber from a Notification Type', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Configuration');
@@ -143,6 +144,3 @@ test('TC_ADMIN_CONFI_014: Change Application Language', async () => {
     await adminConfiguration.printLanguageValue();
     await adminOrganization.clickSaveButton();
 });
-
-
-

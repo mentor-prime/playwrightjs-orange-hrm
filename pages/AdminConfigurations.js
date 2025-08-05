@@ -21,6 +21,8 @@ class AdminConfigurationPage {
         this.nameFieldInSubscriber = page.locator('.oxd-input-group:has-text("Name") input.oxd-input');
         this.emailFieldSubscriber = page.locator('input.oxd-input.oxd-input--active').nth(1);
         this.saveButtonInSubscriber = page.getByRole('button', { name: 'Save' });
+        this.translateIcon = this.page.locator('.oxd-icon.bi-translate');
+        this.languageName = this.page.locator("(//input[@class='oxd-input oxd-input--active'])[2]");
         this.deleteIcon = this.page.locator('i.oxd-icon.bi-trash');
         this.translateIcon = this.page.locator('.oxd-icon.bi-translate');
         this.languageName = this.page.locator("(//input[@class='oxd-input oxd-input--active'])[2]");
@@ -110,6 +112,18 @@ class AdminConfigurationPage {
         return `user${Date.now()}@example.com`;
     }
    
+    async clickTranslateIconByIndex(index) {
+        const icon = this.translateIcon.nth(index);
+        await icon.click();
+        console.log(`Clicked translate icon at index: ${index}`);
+    }
+
+    async printLanguageValue() {
+        await this.languageName.waitFor({ state: 'visible' });
+        const value = await this.languageName.inputValue();
+        console.log(`Language Package: ${value}`);
+    }
+
     async clickAddIcon() {
         await this.addIcon.click();
     }

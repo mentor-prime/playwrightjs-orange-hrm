@@ -42,6 +42,14 @@ test('TC_PIM_AE_002: Add Employee with Only Required Fields (First & Last Name)'
     await adminConfiguration.verifySuccessToast();
 });
 
+test('TC_PIM_AE_005: Attempt to Save with Missing Required Fields (First Name)', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await adminOrganization.clickTopMenu('Add Employee');
+    await pimAddEmplyee.verifyAddEmplyeePage();
+    await pimAddEmplyee.enterLastName('Doe');
+    await pimAddEmplyee.enterMiddleName('A');
+    await adminOrganization.clickSaveButton();
+});
 
 test('TC_PIM_AE_003: Add Employee with All Fields', async () => {
     await pimEmployeeList.clickPIMTab();

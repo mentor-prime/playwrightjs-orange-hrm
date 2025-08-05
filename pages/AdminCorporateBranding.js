@@ -67,8 +67,17 @@ class AdminCorporateBrandingPage {
   async toggleSocialImages() {
     await this.socialImagesToggle.click();
   }
+  
+  async verifyNoFileSelectedVisibility() {
+    
+    const elementCount = await this.noFileSelectedText.count();
 
-  async verifyClientBrandLogoUpload() {
+    for (let i = 0; i < elementCount; i++) {
+      await expect(elements.nth(i)).toBeVisible();
+    }
+  }
+
+    async verifyClientBrandLogoUpload() {
     const path = require('path');
     const filePath = path.resolve(__dirname, '../test-data/brand.png');
     const fileInputs = this.page.locator('input[type="file"]');

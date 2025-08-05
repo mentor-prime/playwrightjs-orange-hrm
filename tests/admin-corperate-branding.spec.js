@@ -114,6 +114,7 @@ test('TC_ADMIN_CB_014: Upload Valid Login Banner', async () => {
     await admincorporatebrandingpage.verifyLoginBannerUpload();
     await admincorporatebrandingpage.clickPublishButton();
 });
+
 test('TC_ADMIN_CB_015: Verify Page Load Time & Responsiveness', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Corporate Branding');

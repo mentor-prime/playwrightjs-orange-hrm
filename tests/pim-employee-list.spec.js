@@ -3,13 +3,9 @@ import { LoginPage } from '../pages/LoginPage.js';
 import { PIMEmployeeListPage } from '../pages/PIMEmployeeList.js';
 import { AdminOrganizationPage } from '../pages/AdminOrganization.js';
 
-
 let login;
-
 let pimEmployeeList;
 let adminOrganization;
-
-
 
 test.beforeEach(async ({ page }) => {
     login = new LoginPage(page);
@@ -48,7 +44,6 @@ test('TC_PIM_EL_004:  Search for an Employee by Valid Employee ID', async () => 
     await pimEmployeeList.clickSearchButton();
 });
 
-
 test('TC_PIM_EL_005: Filter by Employment Status', async () => {
     await pimEmployeeList.clickPIMTab();
     await pimEmployeeList.verifyPIM();
@@ -64,5 +59,20 @@ test('TC_PIM_EL_006: Filter by Job Title', async()=>{
     //As Job is the 3rd dropdown index wise
     await pimEmployeeList.selectDropdown(2);
     await pimEmployeeList.selectDropdownOption('Software Engineer');
-     await adminOrganization.clickSearchButton();
-})
+    await adminOrganization.clickSearchButton();
+});
+
+test('TC_PIM_EL_007: Combine Multiple Search Filters', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await pimEmployeeList.verifyPIM();
+    await pimEmployeeList.enterEmployeeId("12345")
+    await pimEmployeeList.selectDropdown(0);
+    await pimEmployeeList.selectDropdownOption('Full-Time Permanent');
+    await pimEmployeeList.selectDropdown(2);
+    await pimEmployeeList.selectDropdownOption('Current Employees Only');
+    await pimEmployeeList.selectDropdown(2);
+    await pimEmployeeList.selectDropdownOption('Software Engineer');
+    await pimEmployeeList.selectDropdown(3);
+    await pimEmployeeList.selectDropdownOption('Engineering');
+    await adminOrganization.clickSearchButton();
+});
