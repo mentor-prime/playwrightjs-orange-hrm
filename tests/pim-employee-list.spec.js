@@ -3,10 +3,12 @@ import { LoginPage } from '../pages/LoginPage.js';
 import { PIMEmployeeListPage } from '../pages/PIMEmployeeList.js';
 import { AdminOrganizationPage } from '../pages/AdminOrganization.js';
 
+
 let login;
 
 let pimEmployeeList;
 let adminOrganization;
+
 
 
 test.beforeEach(async ({ page }) => {
@@ -22,6 +24,7 @@ test('TC_PIM_EL_001:  Verify Navigation to PIM Module - Employee List', async ()
     await pimEmployeeList.verifyPIM();
 });
 
+
 test('TC_PIM_EL_002: Verify Default State of Employee List Page', async () => {
     await pimEmployeeList.clickPIMTab();
     await pimEmployeeList.verifyPIM();
@@ -32,9 +35,34 @@ test('TC_PIM_EL_002: Verify Default State of Employee List Page', async () => {
     await pimEmployeeList.subUnitVisibility();
 });
 
+test('TC_PIM_EL_003: Search for an Employee by Valid Employee Name (Partial)', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await pimEmployeeList.verifyPIM();
+    await pimEmployeeList.searchEmployeeByPartialName('TES');
+});
+
 test('TC_PIM_EL_004:  Search for an Employee by Valid Employee ID', async () => {
     await pimEmployeeList.clickPIMTab();
     await adminOrganization.clickTopMenu('Employee List');
     await pimEmployeeList.enterEmployeeId("ATPValue");
     await pimEmployeeList.clickSearchButton();
 });
+
+
+test('TC_PIM_EL_005: Filter by Employment Status', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await pimEmployeeList.verifyPIM();
+    //As Employment Status is the 1st dropdown index wise
+    await pimEmployeeList.selectDropdown(0);
+    await pimEmployeeList.selectDropdownOption('Full-Time Permanent');
+    await adminOrganization.clickSearchButton();
+});
+
+test('TC_PIM_EL_006: Filter by Job Title', async()=>{
+    await pimEmployeeList.clickPIMTab();
+    await pimEmployeeList.verifyPIM();
+    //As Job is the 3rd dropdown index wise
+    await pimEmployeeList.selectDropdown(2);
+    await pimEmployeeList.selectDropdownOption('Software Engineer');
+     await adminOrganization.clickSearchButton();
+})

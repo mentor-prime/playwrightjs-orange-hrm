@@ -120,6 +120,21 @@ test('TC_ADMIN_CONFI_011: Remove Subscriber from a Notification Type', async () 
     await adminConfiguration.deleteButtonByIndex(0);
 });
 
+test('TC_ADMIN_CONFI_012: Verify "Records Found" Count', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Email Subscriptions');
+    await adminConfiguration.verifySectionHeading('Email Subscriptions');
+    await adminUserManagement.verifyRecordsFoundCount();
+});
+
+test('TC_ADMIN_CONFI_013: Verify Navigation to Email Subscriptions', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Localization');
+    await adminConfiguration.verifySectionHeading('Localization');
+});
+
 test('TC_ADMIN_CONFI_014: Change Application Language', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Configuration');
@@ -128,3 +143,6 @@ test('TC_ADMIN_CONFI_014: Change Application Language', async () => {
     await adminConfiguration.printLanguageValue();
     await adminOrganization.clickSaveButton();
 });
+
+
+
