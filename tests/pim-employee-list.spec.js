@@ -48,6 +48,7 @@ test('TC_PIM_EL_004:  Search for an Employee by Valid Employee ID', async () => 
     await pimEmployeeList.clickSearchButton();
 });
 
+
 test('TC_PIM_EL_005: Filter by Employment Status', async () => {
     await pimEmployeeList.clickPIMTab();
     await pimEmployeeList.verifyPIM();
@@ -60,8 +61,8 @@ test('TC_PIM_EL_005: Filter by Employment Status', async () => {
 test('TC_PIM_EL_006: Filter by Job Title', async()=>{
     await pimEmployeeList.clickPIMTab();
     await pimEmployeeList.verifyPIM();
-    //As Job is the 2nd dropdown index wise
+    //As Job is the 3rd dropdown index wise
     await pimEmployeeList.selectDropdown(2);
     await pimEmployeeList.selectDropdownOption('Software Engineer');
+     await adminOrganization.clickSearchButton();
 })
-

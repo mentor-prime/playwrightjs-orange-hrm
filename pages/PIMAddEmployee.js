@@ -7,6 +7,7 @@ class PIMAddEmplyeePage {
         this.firstNameInput = this.page.locator('input[name="firstName"]');
         this.lastNameInput = this.page.locator('input[name="lastName"]');
         this.middleNameInput = this.page.locator('input[name="middleName"]');
+        this.employeeIdInput = this.page.locator('.oxd-input.oxd-input--active').nth(3)
     }
     async verifyAddEmplyeePage() {
         await expect(this.assertAddEmplyee).toHaveText('Add Employee')
