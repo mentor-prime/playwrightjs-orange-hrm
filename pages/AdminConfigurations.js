@@ -12,10 +12,15 @@ class AdminConfigurationPage {
         this.saveSuccessToast = this.page.getByText('SuccessSuccessfully Saved', { exact: true });
         this.resetDefaultButton = this.page.getByText(' Reset ', { exact: true });
         this.pathToSendEmail = page.locator('.sendmail-path-value');
+<<<<<<< HEAD
         this.addButtonInSubscriber = this.page.locator('button.oxd-button--secondary');
         this.nameFieldInSubscriber = page.locator('.oxd-input-group:has-text("Name") input.oxd-input');
         this.emailFieldSubscriber = page.locator('input.oxd-input.oxd-input--active').nth(1);
         this.saveButtonInSubscriber = page.getByRole('button', { name: 'Save' });
+=======
+        this.translateIcon = this.page.locator('.oxd-icon.bi-translate');
+        this.languageName = this.page.locator("(//input[@class='oxd-input oxd-input--active'])[2]");
+>>>>>>> 500c72391a3d0c6caa4cdf37703010a9f697a044
     }
 
     async verifySectionHeading(expectedText) {
@@ -68,6 +73,7 @@ class AdminConfigurationPage {
         await expect(this.pathToSendEmail).toBeVisible();
     }
 
+<<<<<<< HEAD
     async toggleEmailSubscription(notificationType) {
         const row = this.page.getByRole('row', { name: notificationType });
         const toggle = row.locator('span.oxd-switch-input');
@@ -89,6 +95,22 @@ class AdminConfigurationPage {
         return `user${Date.now()}@example.com`;
     }
    
+=======
+    async clickTranslateIconByIndex(index) {
+        const icon = this.translateIcon.nth(index);
+        await icon.click();
+        console.log(`Clicked translate icon at index: ${index}`);
+    }
+
+
+    async printLanguageValue() {
+        await this.languageName.waitFor({ state: 'visible' });
+        const value = await this.languageName.inputValue();
+        console.log(`Language Package: ${value}`);
+    }
+
+
+>>>>>>> 500c72391a3d0c6caa4cdf37703010a9f697a044
 }
 
 module.exports = { AdminConfigurationPage }
