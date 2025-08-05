@@ -68,6 +68,20 @@ class AdminCorporateBrandingPage {
     await this.socialImagesToggle.click();
   }
 
+  async verifyClientBrandLogoUpload() {
+    const path = require('path');
+    const filePath = path.resolve(__dirname, '../test-data/brand.png');
+    const fileInputs = this.page.locator('input[type="file"]');
+    await fileInputs.nth(1).setInputFiles(filePath);
+  }
+
+  async verifyLoginBannerUpload() {
+    const path = require('path');
+    const filePath = path.resolve(__dirname, '../test-data/LoginBanner.png');
+    const fileInputs = this.page.locator('input[type="file"]');
+    await fileInputs.nth(2).setInputFiles(filePath);
+  }
+
   async verifyNoFileSelectedVisibility() {
     
     const elementCount = await this.noFileSelectedText.count();

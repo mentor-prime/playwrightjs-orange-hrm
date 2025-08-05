@@ -83,14 +83,41 @@ test('TC_ADMIN_CONFI_007: Path to Sendmail Field Validation', async () => {
     await adminOrganization.clickTopMenu('Configuration');
     await adminOrganization.selectDropDownItem('Email Configuration');
     await adminConfiguration.verifySectionHeading('Email Configuration');
-    await adminConfiguration.verifyVisibilityOfPathToSendEmail();  
-}); 
+    await adminConfiguration.verifyVisibilityOfPathToSendEmail();
+});
 
 test('TC_ADMIN_CONFI_008: Verify Navigation to Email Subscriptions', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Configuration');
     await adminOrganization.selectDropDownItem('Email Subscriptions');
     await adminConfiguration.verifySectionHeading('Email Subscriptions');
+});
+
+test('TC_ADMIN_CONFI_009: Toggle Email Subscription ON/OFF', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Email Subscriptions');
+    await adminConfiguration.toggleEmailSubscription('Leave Approvals');
+});
+
+test('TC_ADMIN_CONFI_010: Add Subscriber to a Notification Type', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Email Subscriptions');
+    await adminConfiguration.verifySectionHeading('Email Subscriptions');
+    const generatedEmail = await adminConfiguration.emailGeneratorUnique();
+    await adminConfiguration.addUserToNotificationType('Leave Approvals', 'Test User', generatedEmail);
+    await adminConfiguration.verifySuccessToast();
+});
+test('TC_ADMIN_CONFI_011: Remove Subscriber from a Notification Type', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Email Subscriptions');
+    await adminConfiguration.verifySectionHeading('Email Subscriptions');
+    const generatedEmail = await adminConfiguration.emailGeneratorUnique();
+    await adminConfiguration.addUserToNotificationType('Leave Approvals', 'Test User', generatedEmail);
+    await adminConfiguration.verifySuccessToast();
+    await adminConfiguration.deleteButtonByIndex(0);
 });
 
 test('TC_ADMIN_CONFI_012: Verify "Records Found" Count', async () => {
@@ -107,5 +134,4 @@ test('TC_ADMIN_CONFI_013: Verify Navigation to Email Subscriptions', async () =>
     await adminOrganization.selectDropDownItem('Localization');
     await adminConfiguration.verifySectionHeading('Localization');
 });
-
 

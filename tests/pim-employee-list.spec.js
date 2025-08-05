@@ -22,6 +22,16 @@ test('TC_PIM_EL_001:  Verify Navigation to PIM Module - Employee List', async ()
     await pimEmployeeList.verifyPIM();
 });
 
+test('TC_PIM_EL_002: Verify Default State of Employee List Page', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await pimEmployeeList.verifyPIM();
+    await pimEmployeeList.EmployeeNemVisibility();
+    await pimEmployeeList.EmployeeIdVisibility();
+    await pimEmployeeList.EmployeeStatusVisibility();
+    await pimEmployeeList.jobTitleVisibility();
+    await pimEmployeeList.subUnitVisibility();
+});
+
 test('TC_PIM_EL_005: Filter by Employment Status', async () => {
     await pimEmployeeList.clickPIMTab();
     await pimEmployeeList.verifyPIM();
@@ -38,3 +48,4 @@ test('TC_PIM_EL_006: Filter by Job Title', async()=>{
     await pimEmployeeList.selectDropdown(2);
     await pimEmployeeList.selectDropdownOption('Software Engineer');
 })
+
