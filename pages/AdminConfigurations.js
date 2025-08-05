@@ -22,6 +22,8 @@ class AdminConfigurationPage {
         this.emailFieldSubscriber = page.locator('input.oxd-input.oxd-input--active').nth(1);
         this.saveButtonInSubscriber = page.getByRole('button', { name: 'Save' });
         this.deleteIcon = this.page.locator('i.oxd-icon.bi-trash');
+        this.translateIcon = this.page.locator('.oxd-icon.bi-translate');
+        this.languageName = this.page.locator("(//input[@class='oxd-input oxd-input--active'])[2]");
     }   
 
     async verifySectionHeading(expectedText) {
@@ -87,8 +89,6 @@ class AdminConfigurationPage {
         console.log(`Language Package: ${value}`);
     }
 
-
-
     async toggleEmailSubscription(notificationType) {
         const row = this.page.getByRole('row', { name: notificationType });
         const toggle = row.locator('span.oxd-switch-input');
@@ -119,6 +119,19 @@ class AdminConfigurationPage {
         await deleteButton.click();
         const confirmDeleteButton = this.page.locator('button:has-text("Yes, Delete")');
         await confirmDeleteButton.click();
+    }
+
+    async clickTranslateIconByIndex(index) {
+        const icon = this.translateIcon.nth(index);
+        await icon.click();
+        console.log(`Clicked translate icon at index: ${index}`);
+    }
+
+
+    async printLanguageValue() {
+        await this.languageName.waitFor({ state: 'visible' });
+        const value = await this.languageName.inputValue();
+        console.log(`Language Package: ${value}`);
     }
 
 }

@@ -72,6 +72,7 @@ class PIMEmployeeListPage {
     async clickSearchButton(){
         await this.Search.click();
     }
+
 }
 
 module.exports = { PIMEmployeeListPage };
