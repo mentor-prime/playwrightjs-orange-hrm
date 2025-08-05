@@ -86,3 +86,27 @@ test('TC_ADMIN_CB_010: Publish Changes with Required Fields Missing', async () =
     await admincorporatebrandingpage.clickPublishButton();
     console.log(" on clicking 'publish' button , it is not working as required fields are missing ");
 });
+
+test('TC_ADMIN_CB_013: Upload Valid Client Banner', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Corporate Branding');
+    await admincorporatebrandingpage.verifyClientBrandLogoUpload();
+    await admincorporatebrandingpage.clickPublishButton();
+});
+
+test('TC_ADMIN_CB_014: Upload Valid Login Banner', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Corporate Branding');
+    await admincorporatebrandingpage.verifyLoginBannerUpload();
+    await admincorporatebrandingpage.clickPublishButton();
+});
+test('TC_ADMIN_CB_015: Verify Page Load Time & Responsiveness', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Corporate Branding');
+    const startTime = performance.now();
+    await admincorporatebrandingpage.assertCorporateBranndinPage();
+    const endTime = performance.now();
+    const loadTime = endTime - startTime;
+    console.log(`Page Load Time: ${loadTime} ms`);
+    expect(loadTime).toBeLessThan(2000); // Example threshold of 2 seconds
+});
