@@ -22,6 +22,12 @@ test('TC_PIM_EL_001:  Verify Navigation to PIM Module - Employee List', async ()
     await pimEmployeeList.verifyPIM();
 });
 
+test('TC_PIM_EL_003: Search for an Employee by Valid Employee Name (Partial)', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await pimEmployeeList.verifyPIM();
+    await pimEmployeeList.searchEmployeeByPartialName('TES');
+});
+
 test('TC_PIM_EL_004:  Search for an Employee by Valid Employee ID', async () => {
     await pimEmployeeList.clickPIMTab();
     await adminOrganization.clickTopMenu('Employee List');
