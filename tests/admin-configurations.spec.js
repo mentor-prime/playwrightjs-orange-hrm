@@ -117,4 +117,5 @@ test('TC_ADMIN_CONFI_011: Remove Subscriber from a Notification Type', async () 
     const generatedEmail = await adminConfiguration.emailGeneratorUnique();
     await adminConfiguration.addUserToNotificationType('Leave Approvals', 'Test User', generatedEmail);
     await adminConfiguration.verifySuccessToast();
-    
+    await adminConfiguration.deleteButtonByIndex(0);
+});

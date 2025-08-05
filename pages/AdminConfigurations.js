@@ -19,7 +19,8 @@ class AdminConfigurationPage {
         this.nameFieldInSubscriber = page.locator('.oxd-input-group:has-text("Name") input.oxd-input');
         this.emailFieldSubscriber = page.locator('input.oxd-input.oxd-input--active').nth(1);
         this.saveButtonInSubscriber = page.getByRole('button', { name: 'Save' });
-    }
+        this.deleteIcon = this.page.locator('i.oxd-icon.bi-trash');
+    }   
 
     async verifySectionHeading(expectedText) {
         const headingLocator = this.page.locator(`text="${expectedText}"`);
@@ -94,6 +95,13 @@ class AdminConfigurationPage {
    
     async clickAddIcon() {
         await this.addIcon.click();
+    }
+
+    async deleteButtonByIndex(index) {
+        const deleteButton = this.deleteIcon.nth(index);
+        await deleteButton.click();
+        const confirmDeleteButton = this.page.locator('button:has-text("Yes, Delete")');
+        await confirmDeleteButton.click();
     }
 
 }
