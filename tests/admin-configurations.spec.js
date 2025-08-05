@@ -93,6 +93,14 @@ test('TC_ADMIN_CONFI_008: Verify Navigation to Email Subscriptions', async () =>
     await adminConfiguration.verifySectionHeading('Email Subscriptions');
 });
 
+test('TC_ADMIN_CONFI_012: Verify "Records Found" Count', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Email Subscriptions');
+    await adminConfiguration.verifySectionHeading('Email Subscriptions');
+    await adminUserManagement.verifyRecordsFoundCount();
+});
+
 test('TC_ADMIN_CONFI_013: Verify Navigation to Email Subscriptions', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Configuration');
