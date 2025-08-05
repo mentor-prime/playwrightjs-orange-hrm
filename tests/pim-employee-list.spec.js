@@ -32,6 +32,13 @@ test('TC_PIM_EL_002: Verify Default State of Employee List Page', async () => {
     await pimEmployeeList.subUnitVisibility();
 });
 
+test('TC_PIM_EL_003: Search for an Employee by Valid Employee Name (Partial)', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await pimEmployeeList.verifyPIM();
+    await pimEmployeeList.searchEmployeeByPartialName('TES');
+});
+
+
 test('TC_PIM_EL_005: Filter by Employment Status', async () => {
     await pimEmployeeList.clickPIMTab();
     await pimEmployeeList.verifyPIM();
