@@ -12,13 +12,17 @@ class AdminConfigurationPage {
         this.saveSuccessToast = this.page.getByText('SuccessSuccessfully Saved', { exact: true });
         this.resetDefaultButton = this.page.getByText(' Reset ', { exact: true });
         this.pathToSendEmail = page.locator('.sendmail-path-value');
+        this.addIcon = this.page.locator('.oxd-icon.bi-person-plus-fill').first();
+        this.nameSubscriber = this.page.locator('input.oxd-input.oxd-input--active').first();
+        this.emailSubscriber = this.page.locator('input.oxd-input.oxd-input--active').nth(1);
         this.addButtonInSubscriber = this.page.locator('button.oxd-button--secondary');
         this.nameFieldInSubscriber = page.locator('.oxd-input-group:has-text("Name") input.oxd-input');
         this.emailFieldSubscriber = page.locator('input.oxd-input.oxd-input--active').nth(1);
         this.saveButtonInSubscriber = page.getByRole('button', { name: 'Save' });
         this.translateIcon = this.page.locator('.oxd-icon.bi-translate');
         this.languageName = this.page.locator("(//input[@class='oxd-input oxd-input--active'])[2]");
-    }
+        this.deleteIcon = this.page.locator('i.oxd-icon.bi-trash');
+        }   
 
     async verifySectionHeading(expectedText) {
         const headingLocator = this.page.locator(`text="${expectedText}"`);
@@ -97,11 +101,21 @@ class AdminConfigurationPage {
         console.log(`Clicked translate icon at index: ${index}`);
     }
 
-
     async printLanguageValue() {
         await this.languageName.waitFor({ state: 'visible' });
         const value = await this.languageName.inputValue();
         console.log(`Language Package: ${value}`);
+    }
+
+    async clickAddIcon() {
+        await this.addIcon.click();
+    }
+
+    async deleteButtonByIndex(index) {
+        const deleteButton = this.deleteIcon.nth(index);
+        await deleteButton.click();
+        const confirmDeleteButton = this.page.locator('button:has-text("Yes, Delete")');
+        await confirmDeleteButton.click();
     }
 
 }

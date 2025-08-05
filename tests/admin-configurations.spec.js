@@ -110,6 +110,17 @@ test('TC_ADMIN_CONFI_010: Add Subscriber to a Notification Type', async () => {
     await adminConfiguration.verifySuccessToast();
 });
 
+test('TC_ADMIN_CONFI_011: Remove Subscriber from a Notification Type', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Email Subscriptions');
+    await adminConfiguration.verifySectionHeading('Email Subscriptions');
+    const generatedEmail = await adminConfiguration.emailGeneratorUnique();
+    await adminConfiguration.addUserToNotificationType('Leave Approvals', 'Test User', generatedEmail);
+    await adminConfiguration.verifySuccessToast();
+    await adminConfiguration.deleteButtonByIndex(0);
+});
+
 test('TC_ADMIN_CONFI_012: Verify "Records Found" Count', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Configuration');
