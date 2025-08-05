@@ -37,3 +37,15 @@ test('TC_PIM_AE_002: Add Employee with Only Required Fields (First & Last Name)'
     await adminOrganization.clickSaveButton();
     await adminConfiguration.verifySuccessToast();
 });
+
+test('TC_PIM_AE_003: Add Employee with All Fields', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await adminOrganization.clickTopMenu('Add Employee');
+    await pimAddEmplyee.verifyAddEmplyeePage();
+    await pimAddEmplyee.enterFirstName('John');
+    await pimAddEmplyee.enterLastName('Doe');
+    await pimAddEmplyee.enterMiddleName('A');
+    await pimAddEmplyee.enterEmlpoyeeId('12323');
+    await adminOrganization.clickSaveButton();
+    await adminConfiguration.verifySuccessToast();
+});
