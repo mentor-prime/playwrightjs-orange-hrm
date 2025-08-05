@@ -66,6 +66,10 @@ class PIMEmployeeListPage {
         await this.employeeIDField.fill(value)
     }
 
+    async enterEmployeeName(name) {
+        await this.EmployeeName.fill(name);
+    }
+
     async clickSearchButton(){
         await this.Search.click();
     }

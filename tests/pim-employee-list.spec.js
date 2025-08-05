@@ -61,4 +61,19 @@ test('TC_PIM_EL_006: Filter by Job Title', async()=>{
     await pimEmployeeList.selectDropdown(2);
     await pimEmployeeList.selectDropdownOption('Software Engineer');
     await adminOrganization.clickSearchButton();
-})
+});
+
+test('TC_PIM_EL_007: Combine Multiple Search Filters', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await pimEmployeeList.verifyPIM();
+    await pimEmployeeList.enterEmployeeId("12345")
+    await pimEmployeeList.selectDropdown(0);
+    await pimEmployeeList.selectDropdownOption('Full-Time Permanent');
+    await pimEmployeeList.selectDropdown(2);
+    await pimEmployeeList.selectDropdownOption('Current Employees Only');
+    await pimEmployeeList.selectDropdown(2);
+    await pimEmployeeList.selectDropdownOption('Software Engineer');
+    await pimEmployeeList.selectDropdown(3);
+    await pimEmployeeList.selectDropdownOption('Engineering');
+    await adminOrganization.clickSearchButton();
+});
