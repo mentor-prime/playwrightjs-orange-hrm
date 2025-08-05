@@ -11,6 +11,7 @@ class AdminCorporateBrandingPage {
     this.resetDefaultButton = this.page.getByText('Reset to Default', { exact: true });
     this.previewDefaultButton = this.page.getByText(' Preview ', { exact: true });
     this.socialImagesToggle = this.page.locator('.oxd-switch-input.oxd-switch-input--active.--label-right')
+    this.noFileSelectedText = this.page.locator('.oxd-file-input-div')
   }
 
   async clickCorporateBranding() {
@@ -66,8 +67,17 @@ class AdminCorporateBrandingPage {
   async toggleSocialImages() {
     await this.socialImagesToggle.click();
   }
+  
+  async verifyNoFileSelectedVisibility() {
+    
+    const elementCount = await this.noFileSelectedText.count();
 
-  async verifyClientBrandLogoUpload() {
+    for (let i = 0; i < elementCount; i++) {
+      await expect(elements.nth(i)).toBeVisible();
+    }
+  }
+
+    async verifyClientBrandLogoUpload() {
     const path = require('path');
     const filePath = path.resolve(__dirname, '../test-data/brand.png');
     const fileInputs = this.page.locator('input[type="file"]');
