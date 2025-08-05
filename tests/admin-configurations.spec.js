@@ -99,3 +99,22 @@ test('TC_ADMIN_CONFI_009: Toggle Email Subscription ON/OFF', async () => {
     await adminOrganization.selectDropDownItem('Email Subscriptions');
     await adminConfiguration.toggleEmailSubscription('Leave Approvals');
 });
+
+test('TC_ADMIN_CONFI_010: Add Subscriber to a Notification Type', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Email Subscriptions');
+    await adminConfiguration.verifySectionHeading('Email Subscriptions');
+    const generatedEmail = await adminConfiguration.emailGeneratorUnique();
+    await adminConfiguration.addUserToNotificationType('Leave Approvals', 'Test User', generatedEmail);
+    await adminConfiguration.verifySuccessToast();
+});
+test('TC_ADMIN_CONFI_011: Remove Subscriber from a Notification Type', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Email Subscriptions');
+    await adminConfiguration.verifySectionHeading('Email Subscriptions');
+    const generatedEmail = await adminConfiguration.emailGeneratorUnique();
+    await adminConfiguration.addUserToNotificationType('Leave Approvals', 'Test User', generatedEmail);
+    await adminConfiguration.verifySuccessToast();
+    
