@@ -144,5 +144,3 @@ test('TC_ADMIN_CONFI_014: Change Application Language', async () => {
     await adminConfiguration.printLanguageValue();
     await adminOrganization.clickSaveButton();
 });
-
-

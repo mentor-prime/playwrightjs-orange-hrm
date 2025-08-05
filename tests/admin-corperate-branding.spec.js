@@ -131,5 +131,3 @@ test('TC_ADMIN_CB_016: Attempt to Save Without Changes', async () => {
     await adminOrganization.clickTopMenu('Corporate Branding');
     await admincorporatebrandingpage.clickPublishButton();
 });
-
-

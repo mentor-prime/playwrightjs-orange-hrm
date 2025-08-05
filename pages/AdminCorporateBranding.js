@@ -91,5 +91,14 @@ class AdminCorporateBrandingPage {
     await fileInputs.nth(2).setInputFiles(filePath);
   }
 
+  async verifyNoFileSelectedVisibility() {
+    
+    const elementCount = await this.noFileSelectedText.count();
+
+    for (let i = 0; i < elementCount; i++) {
+      await expect(elements.nth(i)).toBeVisible();
+    }
+  }
+
 }
 module.exports = { AdminCorporateBrandingPage };
