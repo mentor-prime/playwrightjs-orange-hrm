@@ -12,6 +12,10 @@ class AdminConfigurationPage {
         this.saveSuccessToast = this.page.getByText('SuccessSuccessfully Saved', { exact: true });
         this.resetDefaultButton = this.page.getByText(' Reset ', { exact: true });
         this.pathToSendEmail = page.locator('.sendmail-path-value');
+        this.addIcon = this.page.locator('.oxd-icon.bi-person-plus-fill').first();
+        this.nameSubscriber = this.page.locator('input.oxd-input.oxd-input--active').first();
+        this.emailSubscriber = this.page.locator('input.oxd-input.oxd-input--active').nth(1);
+
     }
 
     async verifySectionHeading(expectedText) {
@@ -63,6 +67,16 @@ class AdminConfigurationPage {
     async verifyVisibilityOfPathToSendEmail() {
         await expect(this.pathToSendEmail).toBeVisible();
     }
+
+    async toggleEmailSubscription(notificationType) {
+        const row = this.page.getByRole('row', { name: notificationType });
+        const toggle = row.locator('span.oxd-switch-input');
+        await toggle.click();
+    }
+    async clickAddIcon() {
+        await this.addIcon.click();
+    }
+
 }
 
 module.exports = { AdminConfigurationPage }
