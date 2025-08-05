@@ -12,6 +12,10 @@ class AdminConfigurationPage {
         this.saveSuccessToast = this.page.getByText('SuccessSuccessfully Saved', { exact: true });
         this.resetDefaultButton = this.page.getByText(' Reset ', { exact: true });
         this.pathToSendEmail = page.locator('.sendmail-path-value');
+        this.addButtonInSubscriber = this.page.locator('button.oxd-button--secondary');
+        this.nameFieldInSubscriber = page.locator('.oxd-input-group:has-text("Name") input.oxd-input');
+        this.emailFieldSubscriber = page.locator('input.oxd-input.oxd-input--active').nth(1);
+        this.saveButtonInSubscriber = page.getByRole('button', { name: 'Save' });
     }
 
     async verifySectionHeading(expectedText) {
@@ -69,7 +73,22 @@ class AdminConfigurationPage {
         const toggle = row.locator('span.oxd-switch-input');
         await toggle.click();
     }
+    
+    async addUserToNotificationType(notificationType, userName, userEmail) {
+        const row = this.page.getByRole('row', { name: notificationType });
+        const addButtonInEmailSubscription = row.locator('button:has(i.bi-person-plus-fill)');
+        await addButtonInEmailSubscription.click();
+        await this.addButtonInSubscriber.click();
+        await expect(this.nameFieldInSubscriber).toBeVisible();
+        await this.nameFieldInSubscriber.fill(userName);
+        await this.emailFieldSubscriber.fill(userEmail);
+        await this.saveButtonInSubscriber.click();
+    }
 
+    async emailGeneratorUnique() {
+        return `user${Date.now()}@example.com`;
+    }
+   
 }
 
 module.exports = { AdminConfigurationPage }
