@@ -26,6 +26,9 @@ class AdminConfigurationPage {
         this.deleteIcon = this.page.locator('i.oxd-icon.bi-trash');
         this.translateIcon = this.page.locator('.oxd-icon.bi-translate');
         this.languageName = this.page.locator("(//input[@class='oxd-input oxd-input--active'])[2]");
+        this.dropdownArrow = this.page.locator('div.oxd-select-text');
+        this.dropdownPanel = this.page.locator('.oxd-select-dropdown');
+        this.updateSuccessToast = this.page.getByText('SuccessSuccessfully Updated', { exact: true });
         this.languageUploadIcon = this.page.getByRole('row').getByRole('button').first();
         this.languageDownload = this.page.getByRole('row').getByRole('button').nth(2);
         this.translateField = this.page.locator("(//input[@class='oxd-input oxd-input--active'])[6]");
@@ -145,11 +148,38 @@ class AdminConfigurationPage {
         console.log(`Clicked translate icon at index: ${index}`);
     }
 
-
     async printLanguageValue() {
         await this.languageName.waitFor({ state: 'visible' });
         const value = await this.languageName.inputValue();
         console.log(`Language Package: ${value}`);
+    }
+
+    async changeDateFormatOption(formatText) {
+        await this.dropdownArrow.nth(1).click();
+        const option = this.dropdownPanel.locator('.oxd-select-option', { hasText: formatText });
+        await option.click();
+    }
+
+    async verifyDateUpdateSuccessToast() {
+        await expect(this.updateSuccessToast).toBeVisible();
+        await this.updateSuccessToast.waitFor({ state: "visible", timeout: 5000 });
+        await expect(this.updateSuccessToast).toContainText("SuccessSuccessfully Updated");
+    }
+
+    async verifyDropdownOptions(dropdownIndex, expectedOptions) {
+        await this.dropdownArrow.nth(dropdownIndex).click();
+        const dropdown = this.page.locator('.oxd-select-dropdown[role="listbox"]');
+        await dropdown.waitFor({ state: 'visible', timeout: 5000 }); 
+        const actualOptions = await dropdown.locator('.oxd-select-option').allInnerTexts();
+        for (const option of expectedOptions) {
+            expect(actualOptions).toContain(option);
+        }
+    }
+
+    async AddLanguagePackage(languageName) {
+        await this.dropdownArrow.click();
+        const option = this.dropdownPanel.locator('.oxd-select-option', { hasText: languageName });
+        await option.click();
     }
 
     async clickUploadLanguage() {
