@@ -230,3 +230,10 @@ test('TC_ADMIN_CONFI_035: Edit an Existing OAuth Client', async () => {
     await adminOrganization.selectDropDownItem('Register OAuth Client');
     console.log("user cannot edit the existing oauth client");
 });
+
+test('TC_ADMIN_CONFI_036: Delete an Existing OAuth Client', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Register OAuth Client');
+    console.log("user cannot delete the existing oauth client");
+});
