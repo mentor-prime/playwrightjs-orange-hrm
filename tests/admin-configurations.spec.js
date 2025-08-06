@@ -11,7 +11,6 @@ let adminUserManagement;
 let adminConfiguration;
 let adminJob;
 
-
 test.beforeEach(async ({ page }) => {
     login = new LoginPage(page);
     adminOrganization = new AdminOrganizationPage(page);
@@ -143,4 +142,14 @@ test('TC_ADMIN_CONFI_014: Change Application Language', async () => {
     await adminConfiguration.clickTranslateIconByIndex(4);
     await adminConfiguration.printLanguageValue();
     await adminOrganization.clickSaveButton();
+});
+
+test('TC_ADMIN_CONFI_015: Change Date Format', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Localization');
+    await adminConfiguration.verifySectionHeading('Localization');
+    await adminConfiguration.changeDateFormatOption('D, dd M yyyy ( Wed, 06 Aug 2025 )');
+    await adminOrganization.clickSaveButton();
+    await adminConfiguration.verifyDateUpdateSuccessToast();
 });
