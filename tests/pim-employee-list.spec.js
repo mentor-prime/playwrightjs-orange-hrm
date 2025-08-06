@@ -3,17 +3,20 @@ import { LoginPage } from '../pages/LoginPage.js';
 import { PIMEmployeeListPage } from '../pages/PIMEmployeeList.js';
 import { AdminOrganizationPage } from '../pages/AdminOrganization.js';
 import { PIMAddEmplyeePage } from '../pages/PIMAddEmployee.js';
+import { AdminConfigurationPage } from '../pages/AdminConfigurations.js';
 
 let login;
 let pimEmployeeList;
 let adminOrganization;
 let pimAddEmplyee;
+let adminConfiguration;
 
 test.beforeEach(async ({ page }) => {
     login = new LoginPage(page);
     pimEmployeeList = new PIMEmployeeListPage(page);
     adminOrganization = new AdminOrganizationPage(page);
     pimAddEmplyee = new PIMAddEmplyeePage(page);
+    adminConfiguration = new AdminConfigurationPage(page);
     await login.navigate();
     await login.verifySuccessfulllogin();
 });
@@ -96,4 +99,16 @@ test('TC_PIM_EL_010: Navigate to "Add Employee" Tab via "+ Add" Button', async()
     await pimEmployeeList.clickPIMTab();
     await adminOrganization.clickTopMenu('Add Employee');
     await pimAddEmplyee.verifyAddEmplyeePage();
+});
+
+test('TC_PIM_EL_011: Edit an Existing Employee\'s Details', async()=>{
+    await pimEmployeeList.clickPIMTab();
+    await adminOrganization.clickTopMenu('Employee List');
+    await pimEmployeeList.searchEmployeeByPartialName('John');
+    await adminOrganization.clickEditIconByIndex(0);
+    //await pimAddEmplyee.verifyAddEmplyeePage();
+    await pimAddEmplyee.enterFirstName('ABC');
+    await pimAddEmplyee.enterLastName('123');
+    await adminOrganization.clickSaveButton();
+    //await adminConfiguration.verifySuccessToast();
 });
