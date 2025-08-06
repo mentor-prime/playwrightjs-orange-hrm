@@ -119,6 +119,14 @@ class PIMEmployeeListPage {
     async clickLastNameDropDown(){
         await this.page.getByRole('columnheader', { name: 'Last Name ' }).locator('i').first().click();
     }
+
+    async clickIncludeDropDown(){
+        await this.page.locator('div').filter({ hasText: /^Current Employees Only$/ }).nth(2).click();
+    }
+
+    async clickOnOptionInInclude(option){
+        await this.page.getByText(option).click();
+    }
 }
 
 module.exports = { PIMEmployeeListPage };

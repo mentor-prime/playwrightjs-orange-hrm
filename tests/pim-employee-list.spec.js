@@ -96,3 +96,10 @@ test('TC_PIM_EL_014:  Sort Employee List by Last Name (Ascending/Descending)', a
     await pimEmployeeList.clickLastNameDropDown(); 
     await pimEmployeeList.sortEmployeeById('Ascending');
 });
+
+test('TC_PIM_EL_015: Verify "Include" Dropdown Options', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await pimEmployeeList.verifyPIM();
+    await pimEmployeeList.clickIncludeDropDown(); 
+    await pimEmployeeList.clickOnOptionInInclude('Current and Past Employees');
+});
