@@ -131,3 +131,11 @@ test('TC_ADMIN_CB_016: Attempt to Save Without Changes', async () => {
     await adminOrganization.clickTopMenu('Corporate Branding');
     await admincorporatebrandingpage.clickPublishButton();
 });
+
+test('TC_ADMIN_CB_017: Verify Color Picker Functionality (if applicable)', async()=>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Corporate Branding');
+    await admincorporatebrandingpage.enterColorByIndex(0, '#33a3ffff');
+    await admincorporatebrandingpage.enterColorByIndex(1, '#7c4e4eff');
+    await admincorporatebrandingpage.enterColorByIndex(2, '#b32c2c');
+});
