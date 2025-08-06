@@ -137,4 +137,17 @@ test('TC_ADMIN_CB_020: Verify Accessibility of Controls (Keyboard Navigation)', 
     await adminOrganization.clickTopMenu('Corporate Branding');
     await admincorporatebrandingpage.navigateBrandingPageWithTab();
     await expect(admincorporatebrandingpage.publishBtn).toBeVisible();
+
+test('TC_ADMIN_CB_017: Verify Color Picker Functionality (if applicable)', async()=>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Corporate Branding');
+    await admincorporatebrandingpage.enterColorByIndex(0, '#33a3ffff');
+    await admincorporatebrandingpage.enterColorByIndex(1, '#7c4e4eff');
+    await admincorporatebrandingpage.enterColorByIndex(2, '#b32c2c');
+});
+
+test('TC_ADMIN_CB_018: Verify Image Upload Field Clear/Remove Functionality (if exists)', async()=>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Corporate Branding');
+    //functionality doesn't exist
 });

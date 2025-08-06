@@ -26,7 +26,11 @@ class AdminConfigurationPage {
         this.deleteIcon = this.page.locator('i.oxd-icon.bi-trash');
         this.translateIcon = this.page.locator('.oxd-icon.bi-translate');
         this.languageName = this.page.locator("(//input[@class='oxd-input oxd-input--active'])[2]");
-    }   
+        this.languageUploadIcon = this.page.getByRole('row').getByRole('button').first();
+        this.languageDownload = this.page.getByRole('row').getByRole('button').nth(2);
+        this.translateField = this.page.locator("(//input[@class='oxd-input oxd-input--active'])[6]");
+
+    }
 
     async verifySectionHeading(expectedText) {
         const headingLocator = this.page.locator(`text="${expectedText}"`);
@@ -96,7 +100,7 @@ class AdminConfigurationPage {
         const toggle = row.locator('span.oxd-switch-input');
         await toggle.click();
     }
-    
+
     async addUserToNotificationType(notificationType, userName, userEmail) {
         const row = this.page.getByRole('row', { name: notificationType });
         const addButtonInEmailSubscription = row.locator('button:has(i.bi-person-plus-fill)');
@@ -111,7 +115,7 @@ class AdminConfigurationPage {
     async emailGeneratorUnique() {
         return `user${Date.now()}@example.com`;
     }
-   
+
     async clickTranslateIconByIndex(index) {
         const icon = this.translateIcon.nth(index);
         await icon.click();
@@ -146,6 +150,33 @@ class AdminConfigurationPage {
         await this.languageName.waitFor({ state: 'visible' });
         const value = await this.languageName.inputValue();
         console.log(`Language Package: ${value}`);
+    }
+
+    async clickUploadLanguage() {
+        await this.languageUploadIcon.click()
+    }
+
+    async clickBrowseLanguageButton() {
+        await this.page.getByText('Browse').click();
+    }
+
+    async uploadFileError() {
+         const isVisible =  await this.page.getByText('File type not allowed').isVisible();
+        return isVisible;
+    }
+
+    async fileUpload() {
+        const path = require('path');
+        const filePath = path.resolve(__dirname, '../test-data/logo.png');
+        await this.page.setInputFiles('input[type="file"]', filePath);
+    }
+
+    async downloadLanguage() {
+        await this.languageDownload.click();
+    }
+
+    async enterTranslateText(name){
+        await this.translateField.fill(name)
     }
 
 }
