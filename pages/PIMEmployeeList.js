@@ -15,6 +15,8 @@ class PIMEmployeeListPage {
         this.subUnit = this.page.locator('div.oxd-select-text-input', { hasText: '-- Select --' }).nth(2);
         this.employeeIDField = this.page.locator("(//input[@class='oxd-input oxd-input--active'])[2]");
         this.Search = this.page.getByText('Search', { exact: true });
+        this.paginationButton = page.locator('.oxd-pagination-page-item.oxd-pagination-page-item--page');
+        this.nextButton = this.page.locator('button.oxd-pagination-page-item--previous-next');
     }
 
     async clickPIMTab() {
@@ -105,6 +107,18 @@ class PIMEmployeeListPage {
     async selectCheckbox(index){
         const checkbox = this.page.locator('.oxd-icon.bi-check.oxd-checkbox-input-icon').nth(index);
         await checkbox.click();
+    }
+
+    async paginationToAllPages(){
+        await expect(this.paginationButton.nth(0)).toBeVisible();
+        const paginationCount = await this.paginationButton.count();
+        console.log(`Total pagination count: ${paginationCount}`);
+        for (let i = 0; i<= paginationCount; i++){
+            if ( i> 0 ){
+                await this.nextButton.nth(1).click();
+            }
+            await this.nextButton.click();  
+        }
     }
 }
 

@@ -90,3 +90,9 @@ test('TC_PIM_EL_017: Verify Table Checkbox Functionality', async()=>{
     await pimEmployeeList.verifyPIM();
     await pimEmployeeList.selectCheckbox(0);
 });
+
+test('TC_PIM_EL_018: Verify Pagination (if more than one page of results)', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await pimEmployeeList.verifyPIM();
+    await pimEmployeeList.paginationToAllPages();
+});
