@@ -116,6 +116,9 @@ class PIMEmployeeListPage {
     async sortEmployeeById(order) {
         await this.page.getByRole('menu').getByText(order).click();
     }
+    async clickLastNameDropDown(){
+        await this.page.getByRole('columnheader', { name: 'Last Name ' }).locator('i').first().click();
+    }
 }
 
 module.exports = { PIMEmployeeListPage };

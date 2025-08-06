@@ -89,3 +89,10 @@ test('TC_PIM_EL_013:  Sort Employee List by ID (Ascending/Descending)', async ()
     await pimEmployeeList.clickIDdropdown(); 
     await pimEmployeeList.sortEmployeeById('Ascending');
 });
+
+test('TC_PIM_EL_014:  Sort Employee List by Last Name (Ascending/Descending)', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await pimEmployeeList.verifyPIM();
+    await pimEmployeeList.clickLastNameDropDown(); 
+    await pimEmployeeList.sortEmployeeById('Ascending');
+});
