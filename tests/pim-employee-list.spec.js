@@ -112,3 +112,23 @@ test('TC_PIM_EL_011: Edit an Existing Employee\'s Details', async()=>{
     await adminOrganization.clickSaveButton();
     //await adminConfiguration.verifySuccessToast();
 });
+
+test('TC_PIM_EL_016: Filter by "Include" - Past Employees (if option exists)', async()=>{
+    await pimEmployeeList.clickPIMTab();
+    await pimEmployeeList.verifyPIM();
+    await pimEmployeeList.selectDropdown(1);
+    await pimEmployeeList.selectDropdownOption('Past Employees Only');
+    await adminOrganization.clickSearchButton();
+});
+
+test('TC_PIM_EL_017: Verify Table Checkbox Functionality', async()=>{
+    await pimEmployeeList.clickPIMTab();
+    await pimEmployeeList.verifyPIM();
+    await pimEmployeeList.selectCheckbox(0);
+});
+
+test('TC_PIM_EL_018: Verify Pagination (if more than one page of results)', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await pimEmployeeList.verifyPIM();
+    await pimEmployeeList.paginationToAllPages();
+});
