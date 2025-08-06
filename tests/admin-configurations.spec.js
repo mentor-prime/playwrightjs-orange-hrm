@@ -245,3 +245,9 @@ test('TC_ADMIN_CONFI_037: Verify Client Status Toggle', async () => {
     await adminConfiguration.addClientByEmptyField();
     await adminConfiguration.clickClientToggle();
 });
+
+test('TC_ADMIN_CONFI_038: Verify Navigation to LDAP Configuration', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('LDAP Configuration');
+});
