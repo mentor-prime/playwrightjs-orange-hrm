@@ -139,3 +139,9 @@ test('TC_ADMIN_CB_017: Verify Color Picker Functionality (if applicable)', async
     await admincorporatebrandingpage.enterColorByIndex(1, '#7c4e4eff');
     await admincorporatebrandingpage.enterColorByIndex(2, '#b32c2c');
 });
+
+test('TC_ADMIN_CB_018: Verify Image Upload Field Clear/Remove Functionality (if exists)', async()=>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Corporate Branding');
+    //functionality doesn't exist
+});
