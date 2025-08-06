@@ -182,3 +182,36 @@ test('TC_ADMIN_CONFI_018: Add a New Language Package', async () => {
     await adminConfiguration.verifySuccessToast();
 });
 
+=======
+test('TC_ADMIN_CONFI_019: Attempt to Add Invalid Language Package File', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Language Packages');
+    await adminConfiguration.clickUploadLanguage();
+    await adminConfiguration.clickBrowseLanguageButton();
+    await adminConfiguration.fileUpload();
+    await adminConfiguration.uploadFileError();
+});
+
+test('TC_ADMIN_CONFI_020: Delete a Language Package', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Language Packages');
+    await adminConfiguration.deleteButtonByIndex(3)
+});
+
+test('TC_ADMIN_CONFI_021: Download a Language Package', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Language Packages');
+    await adminConfiguration.downloadLanguage();
+});
+
+test('TC_ADMIN_CONFI_022: Verify "Translate" Functionality', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Language Packages');
+    await adminConfiguration.clickTranslateIconByIndex(1);
+    await adminConfiguration.enterTranslateText("deleteddddddd");
+    await adminOrganization.clickSaveButton();
+});
