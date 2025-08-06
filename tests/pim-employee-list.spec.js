@@ -76,3 +76,11 @@ test('TC_PIM_EL_007: Combine Multiple Search Filters', async () => {
     await pimEmployeeList.selectDropdownOption('Engineering');
     await adminOrganization.clickSearchButton();
 });
+
+test('TC_PIM_EL_016: Filter by "Include" - Past Employees (if option exists)', async()=>{
+    await pimEmployeeList.clickPIMTab();
+    await pimEmployeeList.verifyPIM();
+    await pimEmployeeList.selectDropdown(1);
+    await pimEmployeeList.selectDropdownOption('Past Employees Only');
+    await adminOrganization.clickSearchButton();
+})
