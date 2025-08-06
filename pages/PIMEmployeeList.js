@@ -15,6 +15,9 @@ class PIMEmployeeListPage {
         this.subUnit = this.page.locator('div.oxd-select-text-input', { hasText: '-- Select --' }).nth(2);
         this.employeeIDField = this.page.locator("(//input[@class='oxd-input oxd-input--active'])[2]");
         this.Search = this.page.getByText('Search', { exact: true });
+        this.deleteIcon = page.locator('i.oxd-icon.bi-trash');
+        this.confirmDeleteButton = page.locator('button:has-text("Yes, Delete")');
+
     }
 
     async clickPIMTab() {
@@ -49,7 +52,7 @@ class PIMEmployeeListPage {
     async jobTitleVisibility() {
         await expect(this.jobTitlle).toBeVisible();
     }
-    
+
     async subUnitVisibility() {
         await expect(this.subUnit).toBeVisible();
     }
@@ -64,12 +67,12 @@ class PIMEmployeeListPage {
         await searchbtn.click();
     }
 
-    async selectDropdown(indexDropdown){
+    async selectDropdown(indexDropdown) {
         const dropdown = this.page.locator('form i').nth(indexDropdown)
         await dropdown.click();
     }
 
-    async selectDropdownOption(dropdownOption){
+    async selectDropdownOption(dropdownOption) {
         const option = this.page.getByText(dropdownOption);
         await expect(option).toBeVisible();
         await option.click();
@@ -83,23 +86,28 @@ class PIMEmployeeListPage {
         await this.EmployeeName.fill(name);
     }
 
-    async selectDropdown(indexDropdown){
+    async selectDropdown(indexDropdown) {
         const dropdown = this.page.locator('form i').nth(indexDropdown)
         await dropdown.click();
     }
 
-    async selectDropdownOption(dropdownOption){
+    async selectDropdownOption(dropdownOption) {
         const option = this.page.getByText(dropdownOption);
         await expect(option).toBeVisible();
         await option.click();
     }
 
-    async enterEmployeeId(value){
+    async enterEmployeeId(value) {
         await this.employeeIDField.fill(value)
     }
 
-    async clickSearchButton(){
+    async clickSearchButton() {
         await this.Search.click();
+    }
+
+    async clickDeleteIcon(index) {
+        await this.deleteIcon.nth(index).click();
+        await this.confirmDeleteButton.click();
     }
 }
 

@@ -76,3 +76,9 @@ test('TC_PIM_EL_007: Combine Multiple Search Filters', async () => {
     await pimEmployeeList.selectDropdownOption('Engineering');
     await adminOrganization.clickSearchButton();
 });
+
+test('TC_PIM_EL_012:  Delete a Single Employee', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await pimEmployeeList.verifyPIM();
+    await pimEmployeeList.clickDeleteIcon(0);
+});
