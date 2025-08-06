@@ -237,3 +237,11 @@ test('TC_ADMIN_CONFI_036: Delete an Existing OAuth Client', async () => {
     await adminOrganization.selectDropDownItem('Register OAuth Client');
     console.log("user cannot delete the existing oauth client");
 });
+
+test('TC_ADMIN_CONFI_037: Verify Client Status Toggle', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Register OAuth Client');
+    await adminConfiguration.addClientByEmptyField();
+    await adminConfiguration.clickClientToggle();
+});
