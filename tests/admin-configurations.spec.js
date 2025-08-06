@@ -162,3 +162,10 @@ test('TC_ADMIN_CONFI_016: Verify Dropdown Options', async () => {
     await adminConfiguration.verifyDropdownOptions(1, ['D, dd M yyyy ( Wed, 06 Aug 2025 )', 'yyyy-mm-dd ( 2025-08-06 )']);
     await adminConfiguration.verifyDropdownOptions(0,  ["Chinese (Simplified, China) - 中文（简体，中国）", "Chinese (Traditional, Taiwan) - 中文（繁體，台灣）", "Dutch - Nederlands", "English (United States)", "French - Français", "German - Deutsch", "Spanish (Costa Rica) - Español (Costa Rica)", "Spanish - Español", "Tamil (India) - தமிழ் (இந்தியா)"]);
 });
+
+test('TC_ADMIN_CONFI_017: Verify Navigation to Language Packages', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Language Packages');
+    await adminConfiguration.verifySectionHeading('Language Packages');
+});
