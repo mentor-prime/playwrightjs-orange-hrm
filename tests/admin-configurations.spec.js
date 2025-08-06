@@ -144,3 +144,13 @@ test('TC_ADMIN_CONFI_014: Change Application Language', async () => {
     await adminConfiguration.printLanguageValue();
     await adminOrganization.clickSaveButton();
 });
+
+test('TC_ADMIN_CONFI_019: Attempt to Add Invalid Language Package File', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Language Packages');
+    await adminConfiguration.clickUploadLanguage();
+    await adminConfiguration.clickBrowseLanguageButton();
+    await adminConfiguration.fileUpload();
+    await adminConfiguration.uploadFileError();
+});
