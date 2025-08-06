@@ -17,6 +17,11 @@ class PIMEmployeeListPage {
         this.Search = this.page.getByText('Search', { exact: true });
         this.paginationButton = page.locator('.oxd-pagination-page-item.oxd-pagination-page-item--page');
         this.nextButton = this.page.locator('button.oxd-pagination-page-item--previous-next');
+        this.resetBtn = this.page.getByRole('button', { name: 'Reset' })
+    }
+
+    async clickResetButton() {
+        await this.resetBtn.click();
     }
 
     async clickPIMTab() {
