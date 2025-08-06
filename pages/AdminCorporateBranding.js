@@ -11,7 +11,15 @@ class AdminCorporateBrandingPage {
     this.resetDefaultButton = this.page.getByText('Reset to Default', { exact: true });
     this.previewDefaultButton = this.page.getByText(' Preview ', { exact: true });
     this.socialImagesToggle = this.page.locator('.oxd-switch-input.oxd-switch-input--active.--label-right')
-    this.noFileSelectedText = this.page.locator('.oxd-file-input-div')
+    this.noFileSelectedText = this.page.locator('.oxd-file-input-div');
+    this.primaryColorInput = page.locator('.oxd-color-input').nth(0);
+    this.secondaryColorInput = page.locator('.oxd-color-input').nth(1);
+    this.clientLogoButton = page.getByText('Client Logo').getByRole('button');
+    this.clientBannerButton = page.getByText('Client Banner').getByRole('button');
+    this.loginBannerButton = page.getByText('Login Banner').getByRole('button');
+    this.resetBtn = page.getByRole('button', { name: 'Reset to Default' });
+    this.previewBtn = page.getByRole('button', { name: 'Preview' });
+    this.publishBtn = page.getByRole('button', { name: 'Publish' });
   }
 
   async clickCorporateBranding() {
@@ -99,6 +107,29 @@ class AdminCorporateBrandingPage {
       await expect(elements.nth(i)).toBeVisible();
     }
   }
+   async navigateBrandingPageWithTab() {
+    const steps = [
+      this.primaryColorInput,
+      this.secondaryColorInput,
+      this.clientLogoButton,
+      this.clientBannerButton,
+      this.loginBannerButton,
+      this.resetBtn,
+      this.previewBtn,
+      this.publishBtn,
+      this.footerLink,
+    ];
+
+    for (const locator of steps) {
+      await this.page.keyboard.press('Tab');
+    }
+  }
+
+  async assertBrandingPageLoaded() {
+    await this.page.waitForURL(/.*addTheme/);
+    await this.page.waitForSelector('.oxd-color-input');
+  }
+
 
 }
 module.exports = { AdminCorporateBrandingPage };
