@@ -182,6 +182,7 @@ test('TC_ADMIN_CONFI_018: Add a New Language Package', async () => {
     await adminConfiguration.verifySuccessToast();
 });
 
+
 test('TC_ADMIN_CONFI_019: Attempt to Add Invalid Language Package File', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Configuration');
@@ -212,5 +213,13 @@ test('TC_ADMIN_CONFI_022: Verify "Translate" Functionality', async () => {
     await adminOrganization.selectDropDownItem('Language Packages');
     await adminConfiguration.clickTranslateIconByIndex(1);
     await adminConfiguration.enterTranslateText("deleteddddddd");
+    await adminOrganization.clickSaveButton();
+});
+
+test('TC_ADMIN_CONFI_034: Attempt to Add Client with Empty Required Fields', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Register OAuth Client');
+    await adminConfiguration.addClientByEmptyField();
     await adminOrganization.clickSaveButton();
 });

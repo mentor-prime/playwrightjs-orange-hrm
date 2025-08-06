@@ -209,6 +209,10 @@ class AdminConfigurationPage {
         await this.translateField.fill(name)
     }
 
+    async addClientByEmptyField(){
+        await this.page.getByRole('button', { name: ' Add' }).click();
+    }
+
 }
 
 module.exports = { AdminConfigurationPage }
