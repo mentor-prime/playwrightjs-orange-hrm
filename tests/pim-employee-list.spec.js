@@ -76,3 +76,9 @@ test('TC_PIM_EL_007: Combine Multiple Search Filters', async () => {
     await pimEmployeeList.selectDropdownOption('Engineering');
     await adminOrganization.clickSearchButton();
 });
+
+test('TC_PIM_EL_008: Search for a Non-Existent Employee', async()=>{
+    await pimEmployeeList.clickPIMTab();
+    await pimEmployeeList.enterEmployeeId("99999");
+    await adminOrganization.clickSearchButton();
+});
