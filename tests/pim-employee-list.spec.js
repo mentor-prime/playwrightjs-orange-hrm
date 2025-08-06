@@ -53,7 +53,7 @@ test('TC_PIM_EL_005: Filter by Employment Status', async () => {
     await adminOrganization.clickSearchButton();
 });
 
-test('TC_PIM_EL_006: Filter by Job Title', async()=>{
+test('TC_PIM_EL_006: Filter by Job Title', async () => {
     await pimEmployeeList.clickPIMTab();
     await pimEmployeeList.verifyPIM();
     //As Job is the 3rd dropdown index wise
@@ -81,4 +81,11 @@ test('TC_PIM_EL_012:  Delete a Single Employee', async () => {
     await pimEmployeeList.clickPIMTab();
     await pimEmployeeList.verifyPIM();
     await pimEmployeeList.clickDeleteIcon(0);
+});
+
+test('TC_PIM_EL_013:  Sort Employee List by ID (Ascending/Descending)', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await pimEmployeeList.verifyPIM();
+    await pimEmployeeList.clickIDdropdown(); 
+    await pimEmployeeList.sortEmployeeById('Ascending');
 });

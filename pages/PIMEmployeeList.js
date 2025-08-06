@@ -109,6 +109,13 @@ class PIMEmployeeListPage {
         await this.deleteIcon.nth(index).click();
         await this.confirmDeleteButton.click();
     }
+
+    async clickIDdropdown(){
+        await this.page.getByRole('columnheader', { name: 'Id ' }).locator('i').first().click();
+    }
+    async sortEmployeeById(order) {
+        await this.page.getByRole('menu').getByText(order).click();
+    }
 }
 
 module.exports = { PIMEmployeeListPage };
