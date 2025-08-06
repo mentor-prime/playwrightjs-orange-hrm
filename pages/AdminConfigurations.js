@@ -27,7 +27,8 @@ class AdminConfigurationPage {
         this.translateIcon = this.page.locator('.oxd-icon.bi-translate');
         this.languageName = this.page.locator("(//input[@class='oxd-input oxd-input--active'])[2]");
         this.languageUploadIcon = this.page.getByRole('row').getByRole('button').first();
-        
+        this.languageDownload = this.page.getByRole('row').getByRole('button').nth(2);
+
     }
 
     async verifySectionHeading(expectedText) {
@@ -167,6 +168,10 @@ class AdminConfigurationPage {
         const path = require('path');
         const filePath = path.resolve(__dirname, '../test-data/logo.png');
         await this.page.setInputFiles('input[type="file"]', filePath);
+    }
+
+    async downloadLanguage() {
+        await this.languageDownload.click();
     }
 
 }

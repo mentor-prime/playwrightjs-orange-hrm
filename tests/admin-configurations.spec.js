@@ -161,3 +161,10 @@ test('TC_ADMIN_CONFI_020: Delete a Language Package', async () => {
     await adminOrganization.selectDropDownItem('Language Packages');
     await adminConfiguration.deleteButtonByIndex(3)
 });
+
+test('TC_ADMIN_CONFI_021: Download a Language Package', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Language Packages');
+    await adminConfiguration.downloadLanguage();
+});
