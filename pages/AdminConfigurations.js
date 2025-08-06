@@ -26,7 +26,7 @@ class AdminConfigurationPage {
         this.deleteIcon = this.page.locator('i.oxd-icon.bi-trash');
         this.translateIcon = this.page.locator('.oxd-icon.bi-translate');
         this.languageName = this.page.locator("(//input[@class='oxd-input oxd-input--active'])[2]");
-        this.dropdownArrow = this.page.locator('i.oxd-icon.bi-caret-down-fill.oxd-select-text--arrow').nth(1);
+        this.dropdownArrow = this.page.locator('div.oxd-select-text');
         this.dropdownPanel = this.page.locator('.oxd-select-dropdown');
         this.updateSuccessToast = this.page.getByText('SuccessSuccessfully Updated', { exact: true });
     }   
@@ -152,7 +152,7 @@ class AdminConfigurationPage {
     }
 
     async changeDateFormatOption(formatText) {
-        await this.dropdownArrow.click();
+        await this.dropdownArrow.nth(1).click();
         const option = this.dropdownPanel.locator('.oxd-select-option', { hasText: formatText });
         await option.click();
     }
@@ -161,6 +161,16 @@ class AdminConfigurationPage {
         await expect(this.updateSuccessToast).toBeVisible();
         await this.updateSuccessToast.waitFor({ state: "visible", timeout: 5000 });
         await expect(this.updateSuccessToast).toContainText("SuccessSuccessfully Updated");
+    }
+
+    async verifyDropdownOptions(dropdownIndex, expectedOptions) {
+        await this.dropdownArrow.nth(dropdownIndex).click();
+        const dropdown = this.page.locator('.oxd-select-dropdown[role="listbox"]');
+        await dropdown.waitFor({ state: 'visible', timeout: 5000 }); 
+        const actualOptions = await dropdown.locator('.oxd-select-option').allInnerTexts();
+        for (const option of expectedOptions) {
+            expect(actualOptions).toContain(option);
+        }
     }
 
 }
