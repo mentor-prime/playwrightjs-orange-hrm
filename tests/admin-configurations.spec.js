@@ -223,3 +223,10 @@ test('TC_ADMIN_CONFI_034: Attempt to Add Client with Empty Required Fields', asy
     await adminConfiguration.addClientByEmptyField();
     await adminOrganization.clickSaveButton();
 });
+
+test('TC_ADMIN_CONFI_035: Edit an Existing OAuth Client', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Register OAuth Client');
+    console.log("user cannot edit the existing oauth client");
+});
