@@ -17,6 +17,8 @@ class PIMEmployeeListPage {
         this.Search = this.page.getByText('Search', { exact: true });
         this.deleteIcon = page.locator('i.oxd-icon.bi-trash');
         this.confirmDeleteButton = page.locator('button:has-text("Yes, Delete")');
+        this.paginationButton = page.locator('.oxd-pagination-page-item.oxd-pagination-page-item--page');
+        this.nextButton = this.page.locator('button.oxd-pagination-page-item--previous-next');
         this.resetBtn = this.page.getByRole('button', { name: 'Reset' })
     }
 
@@ -130,6 +132,23 @@ class PIMEmployeeListPage {
 
     async clickResetButton() {
         await this.resetBtn.click();
+    }
+      
+    async selectCheckbox(index){
+        const checkbox = this.page.locator('.oxd-icon.bi-check.oxd-checkbox-input-icon').nth(index);
+        await checkbox.click();
+    }
+
+    async paginationToAllPages(){
+        await expect(this.paginationButton.nth(0)).toBeVisible();
+        const paginationCount = await this.paginationButton.count();
+        console.log(`Total pagination count: ${paginationCount}`);
+        for (let i = 0; i<= paginationCount; i++){
+            if ( i> 0 ){
+                await this.nextButton.nth(1).click();
+            }
+            await this.nextButton.click();  
+        }
     }
 }
 
