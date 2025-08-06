@@ -135,6 +135,5 @@ test('TC_ADMIN_CB_016: Attempt to Save Without Changes', async () => {
 test('TC_ADMIN_CB_019: Verify Consistency of Branding After Publish', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Corporate Branding');
-    const startTime = performance.now();
     await admincorporatebrandingpage.assertCorporateBranndinPage();
 });
