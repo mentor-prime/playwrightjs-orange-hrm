@@ -101,6 +101,11 @@ class PIMEmployeeListPage {
     async clickSearchButton(){
         await this.Search.click();
     }
+
+    async selectCheckbox(index){
+        const checkbox = this.page.locator('.oxd-icon.bi-check.oxd-checkbox-input-icon').nth(index);
+        await checkbox.click();
+    }
 }
 
 module.exports = { PIMEmployeeListPage };

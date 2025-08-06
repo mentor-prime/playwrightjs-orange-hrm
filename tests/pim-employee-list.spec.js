@@ -83,4 +83,10 @@ test('TC_PIM_EL_016: Filter by "Include" - Past Employees (if option exists)', a
     await pimEmployeeList.selectDropdown(1);
     await pimEmployeeList.selectDropdownOption('Past Employees Only');
     await adminOrganization.clickSearchButton();
-})
+});
+
+test('TC_PIM_EL_017: Verify Table Checkbox Functionality', async()=>{
+    await pimEmployeeList.clickPIMTab();
+    await pimEmployeeList.verifyPIM();
+    await pimEmployeeList.selectCheckbox(0);
+});
