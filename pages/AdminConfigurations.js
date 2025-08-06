@@ -28,6 +28,7 @@ class AdminConfigurationPage {
         this.languageName = this.page.locator("(//input[@class='oxd-input oxd-input--active'])[2]");
         this.languageUploadIcon = this.page.getByRole('row').getByRole('button').first();
         this.languageDownload = this.page.getByRole('row').getByRole('button').nth(2);
+        this.translateField = this.page.locator("(//input[@class='oxd-input oxd-input--active'])[6]");
 
     }
 
@@ -172,6 +173,10 @@ class AdminConfigurationPage {
 
     async downloadLanguage() {
         await this.languageDownload.click();
+    }
+
+    async enterTranslateText(name){
+        await this.translateField.fill(name)
     }
 
 }

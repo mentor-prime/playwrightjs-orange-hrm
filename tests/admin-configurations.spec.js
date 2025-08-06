@@ -168,3 +168,12 @@ test('TC_ADMIN_CONFI_021: Download a Language Package', async () => {
     await adminOrganization.selectDropDownItem('Language Packages');
     await adminConfiguration.downloadLanguage();
 });
+
+test('TC_ADMIN_CONFI_022: Verify "Translate" Functionality', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Language Packages');
+    await adminConfiguration.clickTranslateIconByIndex(1);
+    await adminConfiguration.enterTranslateText("deleteddddddd");
+    await adminOrganization.clickSaveButton();
+});
