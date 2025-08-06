@@ -168,4 +168,17 @@ test('TC_ADMIN_CONFI_017: Verify Navigation to Language Packages', async () => {
     await adminOrganization.clickTopMenu('Configuration');
     await adminOrganization.selectDropDownItem('Language Packages');
     await adminConfiguration.verifySectionHeading('Language Packages');
+    await adminJob.verifyRecordsCount();
 });
+
+test('TC_ADMIN_CONFI_018: Add a New Language Package', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Language Packages');
+    await adminConfiguration.verifySectionHeading('Language Packages');
+    await adminJob.verifyAddButtonFunctionality();
+    await adminConfiguration.AddLanguagePackage('English (Canada)');
+    await adminOrganization.clickSaveButton();
+    await adminConfiguration.verifySuccessToast();
+});
+

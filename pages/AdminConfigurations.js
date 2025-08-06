@@ -173,6 +173,13 @@ class AdminConfigurationPage {
         }
     }
 
+    async AddLanguagePackage(languageName) {
+        await this.dropdownArrow.click();
+        const option = this.dropdownPanel.locator('.oxd-select-option', { hasText: languageName });
+        await option.click();
+    }
+
+
 }
 
 module.exports = { AdminConfigurationPage }
