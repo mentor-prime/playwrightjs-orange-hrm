@@ -59,7 +59,7 @@ test('TC_PIM_EL_005: Filter by Employment Status', async () => {
     await adminOrganization.clickSearchButton();
 });
 
-test('TC_PIM_EL_006: Filter by Job Title', async()=>{
+test('TC_PIM_EL_006: Filter by Job Title', async () => {
     await pimEmployeeList.clickPIMTab();
     await pimEmployeeList.verifyPIM();
     //As Job is the 3rd dropdown index wise
@@ -111,6 +111,33 @@ test('TC_PIM_EL_011: Edit an Existing Employee\'s Details', async()=>{
     await pimAddEmplyee.enterLastName('123');
     await adminOrganization.clickSaveButton();
     //await adminConfiguration.verifySuccessToast();
+});
+
+test('TC_PIM_EL_012:  Delete a Single Employee', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await pimEmployeeList.verifyPIM();
+    await pimEmployeeList.clickDeleteIcon(0);
+});
+
+test('TC_PIM_EL_013:  Sort Employee List by ID (Ascending/Descending)', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await pimEmployeeList.verifyPIM();
+    await pimEmployeeList.clickIDdropdown(); 
+    await pimEmployeeList.sortEmployeeById('Ascending');
+});
+
+test('TC_PIM_EL_014:  Sort Employee List by Last Name (Ascending/Descending)', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await pimEmployeeList.verifyPIM();
+    await pimEmployeeList.clickLastNameDropDown(); 
+    await pimEmployeeList.sortEmployeeById('Ascending');
+});
+
+test('TC_PIM_EL_015: Verify "Include" Dropdown Options', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await pimEmployeeList.verifyPIM();
+    await pimEmployeeList.clickIncludeDropDown(); 
+    await pimEmployeeList.clickOnOptionInInclude('Current and Past Employees');
 });
 
 test('TC_PIM_EL_016: Filter by "Include" - Past Employees (if option exists)', async()=>{
