@@ -15,6 +15,11 @@ class PIMEmployeeListPage {
         this.subUnit = this.page.locator('div.oxd-select-text-input', { hasText: '-- Select --' }).nth(2);
         this.employeeIDField = this.page.locator("(//input[@class='oxd-input oxd-input--active'])[2]");
         this.Search = this.page.getByText('Search', { exact: true });
+        this.resetBtn = this.page.getByRole('button', { name: 'Reset' })
+    }
+
+    async clickResetButton() {
+        await this.resetBtn.click();
     }
 
     async clickPIMTab() {

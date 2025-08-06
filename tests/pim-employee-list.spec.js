@@ -82,3 +82,9 @@ test('TC_PIM_EL_008: Search for a Non-Existent Employee', async()=>{
     await pimEmployeeList.enterEmployeeId("99999");
     await adminOrganization.clickSearchButton();
 });
+
+test('TC_PIM_EL_009: Use "Reset" Button to Clear Filters', async()=>{
+    await pimEmployeeList.clickPIMTab();
+    await pimEmployeeList.enterEmployeeId("99999");
+   await pimEmployeeList.clickResetButton();
+});
