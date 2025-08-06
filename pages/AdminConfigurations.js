@@ -27,6 +27,7 @@ class AdminConfigurationPage {
         this.translateIcon = this.page.locator('.oxd-icon.bi-translate');
         this.languageName = this.page.locator("(//input[@class='oxd-input oxd-input--active'])[2]");
         this.languageUploadIcon = this.page.getByRole('row').getByRole('button').first();
+        
     }
 
     async verifySectionHeading(expectedText) {

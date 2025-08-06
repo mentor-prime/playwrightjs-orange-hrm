@@ -154,3 +154,10 @@ test('TC_ADMIN_CONFI_019: Attempt to Add Invalid Language Package File', async (
     await adminConfiguration.fileUpload();
     await adminConfiguration.uploadFileError();
 });
+
+test('TC_ADMIN_CONFI_020: Delete a Language Package', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Language Packages');
+    await adminConfiguration.deleteButtonByIndex(3)
+});
