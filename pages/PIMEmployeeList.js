@@ -17,7 +17,7 @@ class PIMEmployeeListPage {
         this.Search = this.page.getByText('Search', { exact: true });
         this.deleteIcon = page.locator('i.oxd-icon.bi-trash');
         this.confirmDeleteButton = page.locator('button:has-text("Yes, Delete")');
-
+        this.resetBtn = this.page.getByRole('button', { name: 'Reset' })
     }
 
     async clickPIMTab() {
@@ -126,6 +126,10 @@ class PIMEmployeeListPage {
 
     async clickOnOptionInInclude(option){
         await this.page.getByText(option).click();
+    }
+
+    async clickResetButton() {
+        await this.resetBtn.click();
     }
 }
 
