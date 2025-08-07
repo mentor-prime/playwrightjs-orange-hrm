@@ -38,7 +38,7 @@ class AdminConfigurationPage {
         this.distinguishName = page.locator('.oxd-input.oxd-input--active').nth(0);
         this.bindPassword = page.locator('.oxd-input.oxd-input--active').nth(1);
         this.bindUserName = page.locator('.oxd-input.oxd-input--active').nth(2);
-
+        this.enableToggle = this.page.getByRole('checkbox', { name: 'Enable' })
 
     }
 
@@ -231,6 +231,11 @@ class AdminConfigurationPage {
     async enterDistinguishName(name) {
         await this.distinguishName.fill(name);
         console.log("Distinguish Name entered");
+    }
+
+    async enableToggleButton() {
+        await this.enableToggle.click();
+        console.log("Enable toggle button clicked");
     }
 }
 

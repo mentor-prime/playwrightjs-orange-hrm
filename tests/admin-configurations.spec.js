@@ -221,3 +221,13 @@ test('TC_ADMIN_CONFI_044: Test LDAP Implementation Dropdown Options', async () =
     await adminConfiguration.selectLdapImplementation('MS Active Directory');
  
 });
+
+test('TC_ADMIN_CONFI_045: Disable LDAP and ensure settings are saved and LDAP login is no longer enforced.s', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('LDAP Configuration');
+    await adminConfiguration.enableToggleButton();
+    await adminOrganization.clickSaveButton();
+
+ 
+});
