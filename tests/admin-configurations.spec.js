@@ -266,3 +266,11 @@ test('TC_ADMIN_CONFI_038: Verify Navigation to LDAP Configuration', async () => 
     await adminOrganization.clickTopMenu('Configuration');
     await adminOrganization.selectDropDownItem('LDAP Configuration');
 });
+
+test('TC_ADMIN_CONFI_039: Enable LDAP and Save Valid Basic Settings', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('LDAP Configuration');
+    await adminConfiguration.enableToggleButton();
+    await adminOrganization.clickSaveButton();
+});
