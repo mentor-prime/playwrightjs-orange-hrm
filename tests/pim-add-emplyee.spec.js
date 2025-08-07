@@ -97,3 +97,13 @@ test('TC_PIM_AE_008: Attempt to Upload Invalid Profile Picture - Wrong File Type
     await pimAddEmplyee.uploadInvalidImage();
     await adminNationality.clickSave();
 });
+
+test('TC_PIM_AE_009: Attempt to Upload Invalid Profile Picture - Exceeding File Size', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await adminOrganization.clickTopMenu('Add Employee');
+    await pimAddEmplyee.verifyAddEmplyeePage();
+    await pimAddEmplyee.enterNameField('First Name', 'salma');
+    await pimAddEmplyee.enterLastNameField('Last Name', 'Ghula');
+    await pimAddEmplyee.uploadInvalidImage();
+    await adminNationality.clickSave();
+});
