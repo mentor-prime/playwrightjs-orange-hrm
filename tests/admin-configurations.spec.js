@@ -296,3 +296,13 @@ test('TC_ADMIN_CONFI_041: Test "Bind Anonymously" Toggle Impact', async () => {
     await adminConfiguration.verifyDistinguishedNameVisible();// verify the fields are visible
     await adminConfiguration.verifyPasswordVisible();
 });
+
+test('TC_ADMIN_CONFI_042: Configure and Save LDAP with Bind Credentials', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('LDAP Configuration');
+    await adminConfiguration.enterDistinguishName("secure");
+    await adminConfiguration.enterPasswordField("123456");
+    await adminConfiguration.enterBaseDistinguishedName("connect");
+    await adminOrganization.clickSaveButton();
+});

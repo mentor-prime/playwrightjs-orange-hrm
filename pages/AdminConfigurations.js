@@ -43,6 +43,9 @@ class AdminConfigurationPage {
         this.postField = this.page.locator('div').filter({ hasText: /^PortIf SSL use port 636 by default$/ }).getByRole('textbox');
         this.distinguishedNameContainer = this.page.locator('div').filter({ hasText: /^Distinguished Name$/ }).first();
         this.passwordNameContainer = this.page.locator('div').filter({ hasText: /^Password$/ }).first();
+        this.distinguishNameField = this.page.locator('div:nth-child(6) > .oxd-grid-3 > div > .oxd-input-group > div:nth-child(2) > .oxd-input').first();
+        this.passwordField = this.page.getByRole('textbox', { name: '********' });
+        this.baseDistinguishedName = this.page.locator('div:nth-child(9) > .oxd-grid-3 > div > .oxd-input-group > div:nth-child(2) > .oxd-input').first();
 
     }
 
@@ -272,6 +275,18 @@ class AdminConfigurationPage {
 
     async verifyPasswordVisible() {
         await expect(this.passwordNameContainer).toBeVisible();
+    }
+
+    async enterDistinguishName(name){
+        await this.distinguishNameField.fill(name);
+    }
+
+    async enterPasswordField(pass){
+        await this.passwordField.fill(pass);
+    }
+
+    async enterBaseDistinguishedName(name){
+        await this.baseDistinguishedName.fill(name);
     }
 }
 
