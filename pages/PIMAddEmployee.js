@@ -50,5 +50,10 @@ class PIMAddEmplyeePage {
         const input = this.page.locator(`input[placeholder='${fieldPlaceholder}']`);
         await input.fill(value);
     }
+    async uploadInvalidImage() {
+        const path = require('path');
+        const filePath = path.resolve(__dirname, '../test-data/Invalid Image logo-exceeding 5 MB.jpg');
+        await this.page.setInputFiles('input[type="file"]', filePath);
+    }
 }
 module.exports = { PIMAddEmplyeePage };
