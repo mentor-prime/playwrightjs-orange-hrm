@@ -46,6 +46,7 @@ class AdminConfigurationPage {
         this.distinguishNameField = this.page.locator('div:nth-child(6) > .oxd-grid-3 > div > .oxd-input-group > div:nth-child(2) > .oxd-input').first();
         this.passwordField = this.page.getByRole('textbox', { name: '********' });
         this.baseDistinguishedName = this.page.locator('div:nth-child(9) > .oxd-grid-3 > div > .oxd-input-group > div:nth-child(2) > .oxd-input').first();
+        this.encryptionDropDown = this.page.locator('.oxd-icon.bi-caret-down-fill.oxd-select-text--arrow').first();
 
     }
 
@@ -277,17 +278,30 @@ class AdminConfigurationPage {
         await expect(this.passwordNameContainer).toBeVisible();
     }
 
-    async enterDistinguishName(name){
+    async enterDistinguishName(name) {
         await this.distinguishNameField.fill(name);
     }
 
-    async enterPasswordField(pass){
+    async enterPasswordField(pass) {
         await this.passwordField.fill(pass);
     }
 
-    async enterBaseDistinguishedName(name){
+    async enterBaseDistinguishedName(name) {
         await this.baseDistinguishedName.fill(name);
     }
+
+    async clickEncryptionDropDown() {
+        await this.encryptionDropDown.click();
+    }
+
+    async clickTLSOption() {
+        await this.page.getByRole('option', { name: 'TLS' }).click();
+    }
+
+    async clickSSLOption() {
+        await this.page.getByRole('option', { name: 'SSl' }).click();
+    }
+
 }
 
 module.exports = { AdminConfigurationPage }

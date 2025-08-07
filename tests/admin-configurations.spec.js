@@ -306,3 +306,14 @@ test('TC_ADMIN_CONFI_042: Configure and Save LDAP with Bind Credentials', async 
     await adminConfiguration.enterBaseDistinguishedName("connect");
     await adminOrganization.clickSaveButton();
 });
+
+test('TC_ADMIN_CONFI_043: Test Encryption Dropdown Options', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('LDAP Configuration');
+    await adminConfiguration.clickEncryptionDropDown();
+    await adminConfiguration.clickTLSOption();
+    await adminConfiguration.clickEncryptionDropDown();
+    await adminConfiguration.clickSSLOption();
+    await adminOrganization.clickSaveButton();
+});
