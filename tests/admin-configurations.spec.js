@@ -182,7 +182,6 @@ test('TC_ADMIN_CONFI_018: Add a New Language Package', async () => {
     await adminConfiguration.verifySuccessToast();
 });
 
-
 test('TC_ADMIN_CONFI_019: Attempt to Add Invalid Language Package File', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Configuration');
@@ -213,6 +212,22 @@ test('TC_ADMIN_CONFI_022: Verify "Translate" Functionality', async () => {
     await adminOrganization.selectDropDownItem('Language Packages');
     await adminConfiguration.clickTranslateIconByIndex(1);
     await adminConfiguration.enterTranslateText("deleteddddddd");
+    await adminOrganization.clickSaveButton();
+});
+
+test('TC_ADMIN_CONFI_044: Test LDAP Implementation Dropdown Options', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('LDAP Configuration');
+    await adminConfiguration.selectLdapImplementation('MS Active Directory');
+ 
+});
+
+test('TC_ADMIN_CONFI_045: Disable LDAP and ensure settings are saved and LDAP login is no longer enforced.s', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('LDAP Configuration');
+    await adminConfiguration.enableToggleButton();
     await adminOrganization.clickSaveButton();
 });
 

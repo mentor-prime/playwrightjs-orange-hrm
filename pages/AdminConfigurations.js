@@ -32,6 +32,13 @@ class AdminConfigurationPage {
         this.languageUploadIcon = this.page.getByRole('row').getByRole('button').first();
         this.languageDownload = this.page.getByRole('row').getByRole('button').nth(2);
         this.translateField = this.page.locator("(//input[@class='oxd-input oxd-input--active'])[6]");
+        this.LDAPimplementation = page.getByText('Open LDAP v3', { exact: true });
+        this.LdapImplementation = page.locator('.oxd-select-wrapper');
+        this.microsoftActive = page.locator('.oxd-select-text-input');
+        this.distinguishName = page.locator('.oxd-input.oxd-input--active').nth(0);
+        this.bindPassword = page.locator('.oxd-input.oxd-input--active').nth(1);
+        this.bindUserName = page.locator('.oxd-input.oxd-input--active').nth(2);
+        this.enableToggle = this.page.getByRole('checkbox', { name: 'Enable' })
 
     }
 
@@ -208,7 +215,29 @@ class AdminConfigurationPage {
     async enterTranslateText(name) {
         await this.translateField.fill(name)
     }
+    async selectLdapImplementation() {
+        await this.LDAPimplementation.click();
+        console.log("LDAP implementation selected");
+    }
+    async selectLdapImplementationOption() {
+        await this.LdapImplementation.click();
+        console.log("LDAP implementation option selected");
+    }
+    async selectMicrosoftActive() {
+        await this.microsoftActive.click();
+        console.log("Microsoft Active Directory selected");
+    }
 
+    async enterDistinguishName(name) {
+        await this.distinguishName.fill(name);
+        console.log("Distinguish Name entered");
+    }
+
+    async enableToggleButton() {
+        await this.enableToggle.click();
+        console.log("Enable toggle button clicked");
+    }
+      
     async addClientByEmptyField() {
         await this.page.getByRole('button', { name: ' Add' }).click();
     }
