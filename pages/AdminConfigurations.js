@@ -169,7 +169,7 @@ class AdminConfigurationPage {
     async verifyDropdownOptions(dropdownIndex, expectedOptions) {
         await this.dropdownArrow.nth(dropdownIndex).click();
         const dropdown = this.page.locator('.oxd-select-dropdown[role="listbox"]');
-        await dropdown.waitFor({ state: 'visible', timeout: 5000 }); 
+        await dropdown.waitFor({ state: 'visible', timeout: 5000 });
         const actualOptions = await dropdown.locator('.oxd-select-option').allInnerTexts();
         for (const option of expectedOptions) {
             expect(actualOptions).toContain(option);
@@ -191,7 +191,7 @@ class AdminConfigurationPage {
     }
 
     async uploadFileError() {
-         const isVisible =  await this.page.getByText('File type not allowed').isVisible();
+        const isVisible = await this.page.getByText('File type not allowed').isVisible();
         return isVisible;
     }
 
@@ -205,10 +205,17 @@ class AdminConfigurationPage {
         await this.languageDownload.click();
     }
 
-    async enterTranslateText(name){
+    async enterTranslateText(name) {
         await this.translateField.fill(name)
     }
 
+    async addClientByEmptyField() {
+        await this.page.getByRole('button', { name: ' Add' }).click();
+    }
+
+    async clickClientToggle() {
+        await this.page.locator('form span').first().click();
+    }
 }
 
 module.exports = { AdminConfigurationPage }
