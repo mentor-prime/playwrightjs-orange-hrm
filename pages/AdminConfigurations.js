@@ -39,6 +39,8 @@ class AdminConfigurationPage {
         this.bindPassword = page.locator('.oxd-input.oxd-input--active').nth(1);
         this.bindUserName = page.locator('.oxd-input.oxd-input--active').nth(2);
         this.enableToggle = this.page.getByRole('checkbox', { name: 'Enable' })
+        this.hostField = this.page.locator('div:nth-child(2) > .oxd-input').first();
+        this.postField = this.page.locator('div').filter({ hasText: /^PortIf SSL use port 636 by default$/ }).getByRole('textbox');
 
     }
 
@@ -244,6 +246,18 @@ class AdminConfigurationPage {
 
     async clickClientToggle() {
         await this.page.locator('form span').first().click();
+    }
+
+    async enterInHostField(value){
+        await this.hostField.fill(value);
+    }
+
+    async enterInPortField(value){
+        await this.postField.fill(value);
+    }
+
+    async emptyFieldErrorMessage(){
+        await this.page.getByText('Required').isVisible();
     }
 }
 

@@ -274,3 +274,13 @@ test('TC_ADMIN_CONFI_039: Enable LDAP and Save Valid Basic Settings', async () =
     await adminConfiguration.enableToggleButton();
     await adminOrganization.clickSaveButton();
 });
+
+test('TC_ADMIN_CONFI_040: Attempt to Save with Empty Required Fields (Host/Port)', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('LDAP Configuration');
+    await adminConfiguration.enableToggleButton();
+    await adminConfiguration.enterInHostField(" ");
+    await adminConfiguration.emptyFieldErrorMessage();
+    await adminOrganization.clickSaveButton();
+});
