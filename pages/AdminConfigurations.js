@@ -41,6 +41,8 @@ class AdminConfigurationPage {
         this.enableToggle = this.page.getByRole('checkbox', { name: 'Enable' })
         this.hostField = this.page.locator('div:nth-child(2) > .oxd-input').first();
         this.postField = this.page.locator('div').filter({ hasText: /^PortIf SSL use port 636 by default$/ }).getByRole('textbox');
+        this.distinguishedNameContainer = this.page.locator('div').filter({ hasText: /^Distinguished Name$/ }).first();
+        this.passwordNameContainer = this.page.locator('div').filter({ hasText: /^Password$/ }).first();
 
     }
 
@@ -239,7 +241,7 @@ class AdminConfigurationPage {
         await this.enableToggle.click();
         console.log("Enable toggle button clicked");
     }
-      
+
     async addClientByEmptyField() {
         await this.page.getByRole('button', { name: ' Add' }).click();
     }
@@ -248,16 +250,28 @@ class AdminConfigurationPage {
         await this.page.locator('form span').first().click();
     }
 
-    async enterInHostField(value){
+    async enterInHostField(value) {
         await this.hostField.fill(value);
     }
 
-    async enterInPortField(value){
+    async enterInPortField(value) {
         await this.postField.fill(value);
     }
 
-    async emptyFieldErrorMessage(){
+    async emptyFieldErrorMessage() {
         await this.page.getByText('Required').isVisible();
+    }
+
+    async clickBindAnonymouslyToggle() {
+        await this.page.locator('form span').nth(1);
+    }
+
+    async verifyDistinguishedNameVisible() {
+        await expect(this.distinguishedNameContainer).toBeVisible();
+    }
+
+    async verifyPasswordVisible() {
+        await expect(this.passwordNameContainer).toBeVisible();
     }
 }
 

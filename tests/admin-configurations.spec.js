@@ -284,3 +284,15 @@ test('TC_ADMIN_CONFI_040: Attempt to Save with Empty Required Fields (Host/Port)
     await adminConfiguration.emptyFieldErrorMessage();
     await adminOrganization.clickSaveButton();
 });
+
+test('TC_ADMIN_CONFI_041: Test "Bind Anonymously" Toggle Impact', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('LDAP Configuration');
+    // make the toggle ON
+    await adminConfiguration.clickBindAnonymouslyToggle();
+    // make the toggle off to make the fields visible
+    await adminConfiguration.clickBindAnonymouslyToggle();
+    await adminConfiguration.verifyDistinguishedNameVisible();// verify the fields are visible
+    await adminConfiguration.verifyPasswordVisible();
+});
