@@ -237,6 +237,14 @@ class AdminConfigurationPage {
         await this.enableToggle.click();
         console.log("Enable toggle button clicked");
     }
+      
+    async addClientByEmptyField() {
+        await this.page.getByRole('button', { name: ' Add' }).click();
+    }
+
+    async clickClientToggle() {
+        await this.page.locator('form span').first().click();
+    }
 }
 
 module.exports = { AdminConfigurationPage }
