@@ -64,9 +64,10 @@ class PIMAddEmplyeePage {
         await expect(this.passwordFiled).toBeVisible();
         await expect(this.confirmPassword).toBeVisible();
     }
-    
+
     async clickOnLoginToggleOff() {
         await this.loginToggleOff.click();
     }
+
 }
 module.exports = { PIMAddEmplyeePage };
