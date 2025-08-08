@@ -70,3 +70,13 @@ test('TC_TIME_018: Verify Navigation to Time Reports - Employee Report', async (
     await time.selectDropDownItem("Employee Report");
     await time.assertEmployeeReportPage();
 });
+
+test('TC_TIME_019: Generate Employee Report with Employee Name and Date Range', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await time.clickTopMenu("Reports");
+    await time.selectDropDownItem("Employee Report");
+    await time.assertEmployeeReportPage();
+    await time.addEmployeeName('John Doe');
+    await time.clickViewReportButton();
+});

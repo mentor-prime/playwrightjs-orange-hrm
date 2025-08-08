@@ -16,7 +16,9 @@ class TimePage {
         this.inButton = page.getByRole('button', { name: 'In' });
         this.outButton = page.getByRole('button', { name: 'Out' });
         this.successMsg = page.getByText('SuccessSuccessfully Saved');
-        this.errormsg = this.page.locator('span.oxd-input-field-error-message.oxd-input-group__message')
+        this.errormsg = this.page.locator('span.oxd-input-field-error-message.oxd-input-group__message');
+        this.employeeName = this.page.getByRole('textbox', { name: 'Type for hints...' });
+        this.viewReportButton = this.page.getByRole('listitem').filter({ hasText: 'Reports' });
 
     }
 
@@ -106,6 +108,12 @@ class TimePage {
     async assertEmployeeReportPage(){
       await expect (this.page).toHaveURL(/.*employeeReport/);
     }
+
+    async addEmployeeName(name) {
+        await this.employeeName.fill(name);
+        await this.page.getByText(name).click();
+    }
+    
 }
 function getRandomTime(startHour = 8, endHour = 18) {
     let hour = Math.floor(Math.random() * (endHour - startHour + 1)) + startHour;
