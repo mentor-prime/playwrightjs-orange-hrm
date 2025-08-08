@@ -32,11 +32,50 @@ test('TC_TIME_003: View Timesheets Pending Action', async () => {
     await time.verifyTimePage();
     await time.clickTopMenu("Timesheets");
     await time.selectDropDownItem("My Timesheets");
-    await time.clickEditButton(); 
+    await time.clickEditButton();
     await time.projectInputField("I");// type the first letter and then go to fucntion to select the option
     await time.clickActivityDropDown();
     await time.selectOption("HR Audit");
     await adminOrganization.clickSaveButton();
+});
+
+test('TC_TIME_016: Perform Punch Out - Valid Time and Note', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await time.clickTopMenu("Attendance");
+    await time.selectDropDownItem("Punch In/Out");
+    await time.selectDate();
+    await time.punchIn('Check in'); 
+    await time.punchOut('Check out');
+});
+
+test('TC_TIME_017: Perform Punch Out - Invalid Time (Before Punch In)', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await time.clickTopMenu("Attendance");
+    await time.selectDropDownItem("Punch In/Out");
+    await time.selectDate();
+    await time.punchIn('Check in'); 
+    await time.punchOut('Check out');
+    await time.verifyErrorMessage('Overlapping Records Found');
+});
+
+test('TC_TIME_018: Verify Navigation to Time Reports - Employee Report', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await time.clickTopMenu("Reports");
+    await time.selectDropDownItem("Employee Report");
+    await time.assertEmployeeReportPage();
+});
+
+test('TC_TIME_019: Generate Employee Report with Employee Name and Date Range', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await time.clickTopMenu("Reports");
+    await time.selectDropDownItem("Employee Report");
+    await time.assertEmployeeReportPage();
+    await time.addEmployeeName('John Doe');
+    await time.clickViewReportButton();
 });
 
 test('TC_TIME_007: Verify Timesheet Status and Actions History', async () => {

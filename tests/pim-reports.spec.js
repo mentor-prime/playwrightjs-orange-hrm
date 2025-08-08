@@ -24,7 +24,6 @@ test.beforeEach(async ({ page }) => {
     await login.verifySuccessfulllogin();
 });
 
-
 test('TC_PIM_REP_001: Verify Navigation to "Reports" Tab', async () => {
     await pimEmployeeList.clickPIMTab();
     await adminOrganization.clickTopMenu('Reports');
