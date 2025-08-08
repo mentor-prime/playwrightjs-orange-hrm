@@ -55,6 +55,49 @@ test('TC_PIM_REP_004: Search for an Existing Report by Partial Name', async () =
     await pimEmployeeList.clickSearchButton();
 });
 
+test('TC_PIM_REP_005: Search for a Non-Existent Report', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await adminOrganization.clickTopMenu('Reports');
+    await adminConfiguration.verifySectionHeading('Employee Reports');
+    await pimReports.search('Non existant');
+    await pimEmployeeList.clickSearchButton();
+    await pimReports.verifyErrorMessage();
+});
+
+test('TC_PIM_REP_006: Use "Reset" Button to Clear Search', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await adminOrganization.clickTopMenu('Reports');
+    await adminConfiguration.verifySectionHeading('Employee Reports');
+    await pimReports.search('Non existant');
+    await adminOrganization.clickResetBtn()
+});
+
+test('TC_PIM_REP_007: Add a New Report (High-Level)', async()=>{
+    await pimEmployeeList.clickPIMTab();
+    await pimReports.clickOnReports();
+    await pimReports.clickOnAddBtn();
+    await pimReports.enterReportName('Test Report')
+    await pimEmployeeList.selectDropdown(3);
+    await pimEmployeeList.selectDropdownOption('Job');
+    await adminOrganization.clickSaveButton()
+});
+
+test('TC_PIM_REP_008: Edit an Existing Report', async()=>{
+    await pimEmployeeList.clickPIMTab();
+    await pimReports.clickOnReports();
+    await adminOrganization.clickEditIconByIndex(1)
+    await pimReports.enterReportName('Test Report Edit ')
+    await pimEmployeeList.selectDropdown(3);
+    await pimEmployeeList.selectDropdownOption('Job');
+    await adminOrganization.clickSaveButton()
+});
+
+test('TC_PIM_REP_009: Delete an Existing Report', async()=>{
+    await pimEmployeeList.clickPIMTab();
+    await pimReports.clickOnReports();
+    await adminConfiguration.deleteButtonByIndex(1)
+});
+
 test('TC_PIM_EL_010:  Sort Employee List by Last Name (Ascending/Descending)', async () => {
     await pimEmployeeList.clickPIMTab();
     await pimReports.clickOnReports();
