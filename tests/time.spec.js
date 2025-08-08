@@ -16,3 +16,12 @@ test('TC_TIME_001: Verify Navigation to Timesheets Module', async () => {
     await time.clickTimeTab();
     await time.verifyTimePage();
 });
+
+test('TC_TIME_005: Navigate Timesheet Periods in "My Timesheets', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await time.clickTopMenu("Timesheets");
+    await time.selectDropDownItem("My Timesheets");
+    await time.clickBackwardDateButton();
+    await time.clickForwardDateButton();
+});
