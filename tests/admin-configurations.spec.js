@@ -274,4 +274,10 @@ test('TC_ADMIN_CONFI_023: Verify Upload (Update) Functionality for Existing Pack
     await adminConfiguration.clickUploadLanguage();
     await adminConfiguration.clickBrowseLanguageButton();
     await adminConfiguration.fileUpload();
-})
+});
+
+test('TC_ADMIN_CONFI_024: Verify Navigation to Module Configuration', async()=>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Modules');
+});
