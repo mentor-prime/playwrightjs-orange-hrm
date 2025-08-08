@@ -21,6 +21,10 @@ class TimePage{
     async clickViewButton(){
         await this.page.locator('form').getByRole('button', { name: 'View' }).click();
     }
+
+    async clickOnViewReports(){
+        await this.page.getByRole('row', { name: 'manda akhil user 2023-16-01' }).getByRole('button').click();
+    }
 }
 
 module.exports = { TimePage }

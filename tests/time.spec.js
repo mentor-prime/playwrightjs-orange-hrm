@@ -23,3 +23,9 @@ test('TC_TIME_002: Search for Employee Timesheets (Admin/Supervisor View)', asyn
     await time.searchEmployee('manda');
     await time.clickViewButton();
 });
+
+test('TC_TIME_003: View Timesheets Pending Action', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await time.clickOnViewReports();
+});
