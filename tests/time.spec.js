@@ -111,3 +111,11 @@ test('TC_TIME_004: Navigate to "My Timesheets"', async () => {
     await time.verifyTimePage();
     await time.myTimesheetNavigation();
 });
+
+   test('TC_TIME_010: Navigate to "My Attendance Records"', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await time.clickTopMenu("Attendance");
+    await time.selectDropDownItem("My Records");
+    await time.verifyPageTitle("My Attendance Records");
+});
