@@ -87,3 +87,11 @@ test('TC_PIM_AE_010 - Attempt to Upload Invalid Profile Picture - Incorrect Dime
     await adminNationality.clickSave();
     await pimAddEmplyee.errorOnProfilePicture();
 });
+
+test('TC_PIM_AE_011 - Test "Cancel" Button Functionality', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await adminOrganization.clickTopMenu('Add Employee');
+    await pimAddEmplyee.verifyAddEmplyeePage();
+    await adminNationality.clickCancelButton();
+    await pimEmployeeList.verifyPIM();
+});
