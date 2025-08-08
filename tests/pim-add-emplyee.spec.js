@@ -116,3 +116,17 @@ test('TC_PIM_AE_013 - Create Login Details Toggle - OFF', async () => {
     await pimAddEmplyee.verifyAddEmplyeePage();
 });
 
+test('TC_PIM_AE_014 - Add Employee and Create Valid Login Details', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await adminOrganization.clickTopMenu('Add Employee');
+    await pimAddEmplyee.verifyAddEmplyeePage();
+    await pimAddEmplyee.enterFirstName('John');
+    await pimAddEmplyee.enterLastName('Doe');
+    await pimAddEmplyee.clickOnLoginToggle();
+    await pimAddEmplyee.verifyLoginToggleisOn();
+    await pimAddEmplyee.fillLoginDetails('John Doe', 'abc12345', 'abc12345');
+    await adminNationality.clickSave();
+    await adminConfiguration.verifySuccessToast();
+});
+    
+

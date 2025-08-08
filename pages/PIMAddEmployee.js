@@ -9,10 +9,10 @@ class PIMAddEmplyeePage {
         this.middleNameInput = this.page.locator('input[name="middleName"]');
         this.employeeIdInput = this.page.locator('.oxd-input.oxd-input--active').nth(3);
         this.errorMessage = this.page.locator('.oxd-text.oxd-text--span.oxd-input-field-error-message');
-        this. userNameField = this.page.getByText('Username');
+        this.userNameField = this. page.locator('div:nth-child(4) > .oxd-grid-2 > div > .oxd-input-group > div:nth-child(2) > .oxd-input')
         this.StatusField =this.page.getByText('StatusEnabledDisabled');
-        this.passwordFiled = this.page.locator('div').filter({ hasText: /^Password$/ }).first();
-        this.confirmPassword = this.page.locator('div').filter({ hasText: /^Confirm Password$/ }).nth(1);
+        this.passwordFiled = this.page.locator('input[type="password"]').first()
+        this.confirmPassword = this.page.locator('input[type="password"]').nth(1)
         this.loginToggle = this.page.locator('form span');
         this.loginToggleOff = this.page.locator('div').filter({ hasText: /^Create Login Details$/ }).locator('span');
     }
@@ -67,6 +67,16 @@ class PIMAddEmplyeePage {
 
     async clickOnLoginToggleOff() {
         await this.loginToggleOff.click();
+    }
+
+    async fillLoginDetails(username, password, confirmPassword) {
+        await this.userNameField.fill(username);
+        await this.passwordFiled.fill(password);
+        await this.confirmPassword.fill(confirmPassword);
+    }
+
+    async verifyUserLoggedIn(fullname){
+        await expect(this.page.getByRole('heading', { name: fullname })).toBeVisible();
     }
 
 }
