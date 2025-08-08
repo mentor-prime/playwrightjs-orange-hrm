@@ -92,6 +92,12 @@ test('TC_PIM_REP_008: Edit an Existing Report', async()=>{
     await adminOrganization.clickSaveButton()
 });
 
+test('TC_PIM_REP_009: Delete an Existing Report', async()=>{
+    await pimEmployeeList.clickPIMTab();
+    await pimReports.clickOnReports();
+    await adminConfiguration.deleteButtonByIndex(1)
+});
+
 test('TC_PIM_EL_010:  Sort Employee List by Last Name (Ascending/Descending)', async () => {
     await pimEmployeeList.clickPIMTab();
     await pimReports.clickOnReports();
