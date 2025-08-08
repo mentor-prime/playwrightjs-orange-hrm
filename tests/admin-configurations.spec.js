@@ -320,6 +320,57 @@ test('TC_ADMIN_CONFI_038: Verify Navigation to LDAP Configuration', async () => 
     await adminOrganization.selectDropDownItem('LDAP Configuration');
 });
 
+test('TC_ADMIN_CONFI_039: Enable LDAP and Save Valid Basic Settings', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('LDAP Configuration');
+    await adminConfiguration.enableToggleButton();
+    await adminOrganization.clickSaveButton();
+});
+
+test('TC_ADMIN_CONFI_040: Attempt to Save with Empty Required Fields (Host/Port)', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('LDAP Configuration');
+    await adminConfiguration.enableToggleButton();
+    await adminConfiguration.enterInHostField(" ");
+    await adminConfiguration.emptyFieldErrorMessage();
+    await adminOrganization.clickSaveButton();
+});
+
+test('TC_ADMIN_CONFI_041: Test "Bind Anonymously" Toggle Impact', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('LDAP Configuration');
+    // make the toggle ON
+    await adminConfiguration.clickBindAnonymouslyToggle();
+    // make the toggle off to make the fields visible
+    await adminConfiguration.clickBindAnonymouslyToggle();
+    await adminConfiguration.verifyDistinguishedNameVisible();// verify the fields are visible
+    await adminConfiguration.verifyPasswordVisible();
+});
+
+test('TC_ADMIN_CONFI_042: Configure and Save LDAP with Bind Credentials', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('LDAP Configuration');
+    await adminConfiguration.enterDistinguishName("secure");
+    await adminConfiguration.enterPasswordField("123456");
+    await adminConfiguration.enterBaseDistinguishedName("connect");
+    await adminOrganization.clickSaveButton();
+});
+
+test('TC_ADMIN_CONFI_043: Test Encryption Dropdown Options', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('LDAP Configuration');
+    await adminConfiguration.clickEncryptionDropDown();
+    await adminConfiguration.clickTLSOption();
+    await adminConfiguration.clickEncryptionDropDown();
+    await adminConfiguration.clickSSLOption();
+    await adminOrganization.clickSaveButton();
+});
+
 test('TC_ADMIN_CONFI_044: Test LDAP Implementation Dropdown Options', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Configuration');
@@ -333,4 +384,3 @@ test('TC_ADMIN_CONFI_045: Disable LDAP and ensure settings are saved and LDAP lo
     await adminOrganization.clickTopMenu('Configuration');
     await adminOrganization.selectDropDownItem('Modules');
 });
-
