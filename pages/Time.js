@@ -8,6 +8,7 @@ class TimePage {
         this.editButton = this.page.getByRole('button', { name: 'Edit' });
         this.projectField = this.page.getByRole('textbox', { name: 'Type for hints...' });
         this.activityDropDown = this.page.getByRole('cell', { name: '-- Select -- ' }).locator('i');
+        this.assertAddPage = page.locator(".oxd-text.oxd-text--h5.oxd-table-filter-title");
     }
 
     async clickTimeTab() {
@@ -57,6 +58,9 @@ class TimePage {
         console.log('Current Status:', status);
     }
 
+    async verifyPageTitle(value) {
+        await expect(this.assertAddPage).toHaveText(value);
+    }
 
 }
 
