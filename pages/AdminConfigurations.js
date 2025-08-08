@@ -244,6 +244,11 @@ class AdminConfigurationPage {
     async clickClientToggle() {
         await this.page.locator('form span').first().click();
     }
+
+    async toggleEnable(index){
+        const toggle = this.page.locator('.oxd-switch-input.oxd-switch-input--active.--label-right').nth(index);
+        await toggle.click();
+    }
 }
 
 module.exports = { AdminConfigurationPage }

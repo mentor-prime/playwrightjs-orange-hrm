@@ -281,3 +281,10 @@ test('TC_ADMIN_CONFI_024: Verify Navigation to Module Configuration', async()=>{
     await adminOrganization.clickTopMenu('Configuration');
     await adminOrganization.selectDropDownItem('Modules');
 });
+
+test('TC_ADMIN_CONFI_025: Enable/Disable a Single Module', async()=>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Modules');
+    await adminConfiguration.toggleEnable(4)
+});
