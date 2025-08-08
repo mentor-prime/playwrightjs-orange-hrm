@@ -16,6 +16,8 @@ class TimePage {
         this.inButton = page.getByRole('button', { name: 'In' });
         this.outButton = page.getByRole('button', { name: 'Out' });
         this.successMsg = page.getByText('SuccessSuccessfully Saved');
+        this.errormsg = this.page.locator('span.oxd-input-field-error-message.oxd-input-group__message')
+
     }
 
     async clickTimeTab() {
@@ -95,6 +97,10 @@ class TimePage {
         await this.setTime(randomTime);
         await this.outButton.click();
         await expect(this.successMsg).toBeVisible();
+    }
+
+    async verifyErrorMessage(expectedMessage) {
+        await expect(this.errormsg).toHaveText(expectedMessage);
     }
 
 }

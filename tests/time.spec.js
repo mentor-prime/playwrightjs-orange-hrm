@@ -52,3 +52,13 @@ test('TC_TIME_016: Perform Punch Out - Valid Time and Note', async () => {
 });
 
 
+test('TC_TIME_017: Perform Punch Out - Invalid Time (Before Punch In)', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await time.clickTopMenu("Attendance");
+    await time.selectDropDownItem("Punch In/Out");
+    await time.selectDate();
+    await time.punchIn('Check in'); 
+    await time.punchOut('Check out');
+    await time.verifyErrorMessage('Overlapping Records Found');
+});
