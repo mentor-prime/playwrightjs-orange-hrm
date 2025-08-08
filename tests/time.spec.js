@@ -30,6 +30,40 @@ test('TC_TIME_002: Search for Employee Timesheets (Admin/Supervisor View)', asyn
 test('TC_TIME_003: View Timesheets Pending Action', async () => {
     await time.clickTimeTab();
     await time.verifyTimePage();
+    await time.clickTopMenu("Timesheets");
+    await time.selectDropDownItem("My Timesheets");
+    await time.clickEditButton(); 
+    await time.projectInputField("I");// type the first letter and then go to fucntion to select the option
+    await time.clickActivityDropDown();
+    await time.selectOption("HR Audit");
+    await adminOrganization.clickSaveButton();
+});
+
+test('TC_TIME_007: Verify Timesheet Status and Actions History', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await time.clickTopMenu("Timesheets");
+    await time.selectDropDownItem("My Timesheets");
+    await time.verifyStatus(); 
+});
+
+test('TC_TIME_008: Verify Navigation to Attendance Module', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await time.clickTopMenu("Attendance");
+    await time.selectDropDownItem("Employee Records");
+    await time. verifyPageTitle("Employee Attendance Records"); 
+});
+
+test('TC_TIME_009: Search Employee Attendance Records (Admin/Supervisor View)', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await time.clickTopMenu("Attendance");
+    await time.selectDropDownItem("Employee Records");
+    await time.verifyPageTitle("Employee Attendance Records"); 
+    await time.enterEmployeeName("Rahul Das");
+    await time.clickViewButton();
+    await time.verifyRecordsCount();
     await time.clickOnViewReports();
 });
 
