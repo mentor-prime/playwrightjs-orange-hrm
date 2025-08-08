@@ -77,35 +77,56 @@ test('TC_PIM_AE_006 - Attempt to Save with Missing Required Fields (Last Name)',
     await adminNationality.clickSave();
 });
 
-test('TC_PIM_AE_007: Upload Valid Profile Picture', async () => {
+test('TC_PIM_AE_010 - Attempt to Upload Invalid Profile Picture - Incorrect Dimensions', async () => {
     await pimEmployeeList.clickPIMTab();
     await adminOrganization.clickTopMenu('Add Employee');
     await pimAddEmplyee.verifyAddEmplyeePage();
-    await pimAddEmplyee.enterNameField('First Name', 'salma');
-    await pimAddEmplyee.enterLastNameField('Last Name', 'Ghula');
-    await pimAddEmplyee.verifyProfilePictureUpload();
+    await pimAddEmplyee.enterFirstName('John');
+    await pimAddEmplyee.enterLastName('Doe');
+    await pimAddEmplyee.uploadProfilePicture();
+    await adminNationality.clickSave();
+    await pimAddEmplyee.errorOnProfilePicture();
+});
+
+test('TC_PIM_AE_011 - Test "Cancel" Button Functionality', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await adminOrganization.clickTopMenu('Add Employee');
+    await pimAddEmplyee.verifyAddEmplyeePage();
+    await adminNationality.clickCancelButton();
+    await pimEmployeeList.verifyPIM();
+});
+
+test('TC_PIM_AE_012 - Create Login Details Toggle - ON', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await adminOrganization.clickTopMenu('Add Employee');
+    await pimAddEmplyee.verifyAddEmplyeePage();
+    await pimAddEmplyee.enterFirstName('John');
+    await pimAddEmplyee.enterLastName('Doe');
+    await pimAddEmplyee.clickOnLoginToggle();
+    await pimAddEmplyee.verifyLoginToggleisOn();
+});
+
+test('TC_PIM_AE_013 - Create Login Details Toggle - OFF', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await adminOrganization.clickTopMenu('Add Employee');
+    await pimAddEmplyee.verifyAddEmplyeePage();
+    await pimAddEmplyee.clickOnLoginToggle();
+    await pimAddEmplyee.verifyLoginToggleisOn();
+    await pimAddEmplyee.clickOnLoginToggleOff();
+    await pimAddEmplyee.verifyAddEmplyeePage();
+});
+
+test('TC_PIM_AE_014 - Add Employee and Create Valid Login Details', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await adminOrganization.clickTopMenu('Add Employee');
+    await pimAddEmplyee.verifyAddEmplyeePage();
+    await pimAddEmplyee.enterFirstName('John');
+    await pimAddEmplyee.enterLastName('Doe');
+    await pimAddEmplyee.clickOnLoginToggle();
+    await pimAddEmplyee.verifyLoginToggleisOn();
+    await pimAddEmplyee.fillLoginDetails('John Doe', 'abc12345', 'abc12345');
     await adminNationality.clickSave();
     await adminConfiguration.verifySuccessToast();
-});
-
-test('TC_PIM_AE_008: Attempt to Upload Invalid Profile Picture - Wrong File Type', async () => {
-    await pimEmployeeList.clickPIMTab();
-    await adminOrganization.clickTopMenu('Add Employee');
-    await pimAddEmplyee.verifyAddEmplyeePage();
-    await pimAddEmplyee.enterNameField('First Name', 'salma');
-    await pimAddEmplyee.enterLastNameField('Last Name', 'Ghula');
-    await pimAddEmplyee.uploadInvalidImage();
-    await adminNationality.clickSave();
-});
-
-test('TC_PIM_AE_009: Attempt to Upload Invalid Profile Picture - Exceeding File Size', async () => {
-    await pimEmployeeList.clickPIMTab();
-    await adminOrganization.clickTopMenu('Add Employee');
-    await pimAddEmplyee.verifyAddEmplyeePage();
-    await pimAddEmplyee.enterNameField('First Name', 'salma');
-    await pimAddEmplyee.enterLastNameField('Last Name', 'Ghula');
-    await pimAddEmplyee.uploadInvalidImage();
-    await adminNationality.clickSave();
 });
 
 test('TC_PIM_AE_015: Attempt to Create Login Details with Invalid Password Mismatch', async () => {
