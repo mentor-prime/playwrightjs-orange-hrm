@@ -288,3 +288,11 @@ test('TC_ADMIN_CONFI_025: Enable/Disable a Single Module', async()=>{
     await adminOrganization.selectDropDownItem('Modules');
     await adminConfiguration.toggleEnable(4)
 });
+
+test('TC_ADMIN_CONFI_028 - Test Critical Module Disabling (Negative)', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Modules');
+    await adminConfiguration.enableToggleIfNeeded(0);
+    await adminOrganization.clickSaveButton();
+});

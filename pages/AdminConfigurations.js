@@ -249,6 +249,12 @@ class AdminConfigurationPage {
         const toggle = this.page.locator('.oxd-switch-input.oxd-switch-input--active.--label-right').nth(index);
         await toggle.click();
     }
+
+    async enableToggleIfNeeded(index){
+        const toggle = this.page.locator('.oxd-switch-input.oxd-switch-input--active.--label-right').nth(index);
+        const state =await toggle.waitFor({ state: 'visible' });
+        console.log(`Toggle state: ${state}`);
+    }
 }
 
 module.exports = { AdminConfigurationPage }
