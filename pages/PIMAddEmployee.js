@@ -7,7 +7,8 @@ class PIMAddEmplyeePage {
         this.firstNameInput = this.page.locator('input[name="firstName"]');
         this.lastNameInput = this.page.locator('input[name="lastName"]');
         this.middleNameInput = this.page.locator('input[name="middleName"]');
-        this.employeeIdInput = this.page.locator('.oxd-input.oxd-input--active').nth(3)
+        this.employeeIdInput = this.page.locator('.oxd-input.oxd-input--active').nth(3);
+        this.errorMessage = this.page.locator('.oxd-text.oxd-text--span.oxd-input-field-error-message');
     }
     async verifyAddEmplyeePage() {
         await expect(this.assertAddEmplyee).toHaveText('Add Employee')
@@ -36,5 +37,16 @@ class PIMAddEmplyeePage {
         const input = this.page.locator(`input[placeholder='${fieldPlaceholder}']`);
         await input.fill(value);
     }
+
+    async uploadProfilePicture() {
+        const path = require('path');
+        const filePath = path.resolve(__dirname, '../test-data/profileInvalidDimension.png');
+        await this.page.setInputFiles('input[type="file"]', filePath);
+    }
+
+    async errorOnProfilePicture() {
+        await expect(this.errorMessage).toHaveText('Attachment Size Exceeded');
+    }
+
 }
 module.exports = { PIMAddEmplyeePage };

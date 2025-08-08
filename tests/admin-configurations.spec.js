@@ -182,7 +182,6 @@ test('TC_ADMIN_CONFI_018: Add a New Language Package', async () => {
     await adminConfiguration.verifySuccessToast();
 });
 
-=======
 test('TC_ADMIN_CONFI_019: Attempt to Add Invalid Language Package File', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Configuration');

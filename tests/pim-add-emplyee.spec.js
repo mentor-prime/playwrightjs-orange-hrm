@@ -76,3 +76,14 @@ test('TC_PIM_AE_006 - Attempt to Save with Missing Required Fields (Last Name)',
     await pimAddEmplyee.enterNameField('First Name', 'Usman');
     await adminNationality.clickSave();
 });
+
+test('TC_PIM_AE_010 - Attempt to Upload Invalid Profile Picture - Incorrect Dimensions', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await adminOrganization.clickTopMenu('Add Employee');
+    await pimAddEmplyee.verifyAddEmplyeePage();
+    await pimAddEmplyee.enterFirstName('John');
+    await pimAddEmplyee.enterLastName('Doe');
+    await pimAddEmplyee.uploadProfilePicture();
+    await adminNationality.clickSave();
+    await pimAddEmplyee.errorOnProfilePicture();
+});
