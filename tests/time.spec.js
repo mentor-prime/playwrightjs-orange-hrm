@@ -1,13 +1,16 @@
 import { test, expect } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage.js';
 import { TimePage } from '../pages/Time.js';
+import { AdminOrganizationPage } from '../pages/AdminOrganization.js';
 
 let login;
 let time;
+let adminOrganization;
 
 test.beforeEach(async ({ page }) => {
     login = new LoginPage(page);
     time = new TimePage(page);
+    adminOrganization = new AdminOrganizationPage(page);
     await login.navigate();
     await login.verifySuccessfulllogin();
 });
@@ -24,4 +27,16 @@ test('TC_TIME_005: Navigate Timesheet Periods in "My Timesheets', async () => {
     await time.selectDropDownItem("My Timesheets");
     await time.clickBackwardDateButton();
     await time.clickForwardDateButton();
+});
+
+test('TC_TIME_006: Edit and Submit My Timesheet', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await time.clickTopMenu("Timesheets");
+    await time.selectDropDownItem("My Timesheets");
+    await time.clickEditButton(); 
+    await time.projectInputField("I");// type the first letter and then go to fucntion to select the option
+    await time.clickActivityDropDown();
+    await time.selectOption("HR Audit");
+    await adminOrganization.clickSaveButton();
 });

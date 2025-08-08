@@ -5,6 +5,9 @@ class TimePage {
         this.page = page;
         this.timeTab = this.page.locator("[href*='viewTimeModule']");
         this.assertTimePage = this.page.locator(".oxd-text.oxd-text--h6.oxd-topbar-header-breadcrumb-level")
+        this.editButton = this.page.getByRole('button', { name: 'Edit' });
+        this.projectField = this.page.getByRole('textbox', { name: 'Type for hints...' });
+        this.activityDropDown = this.page.getByRole('cell', { name: '-- Select -- ' }).locator('i');
     }
 
     async clickTimeTab() {
@@ -24,12 +27,29 @@ class TimePage {
             .click();
     }
 
-    async clickBackwardDateButton(){
+    async clickBackwardDateButton() {
         await this.page.locator('form').getByRole('button', { name: '' }).click();
     }
 
-    async clickForwardDateButton(){
+    async clickForwardDateButton() {
         await this.page.getByRole('button', { name: '' }).click();
+    }
+
+    async clickEditButton() {
+        await this.editButton.click();
+    }
+
+    async projectInputField(name) {
+        await this.projectField.fill(name)
+        await this.page.getByText('Internal - General HR Tasks').click();
+    }
+
+    async clickActivityDropDown() {
+        await this.activityDropDown.click();
+    }
+
+    async selectOption(optionName) {
+        await this.page.getByRole('option', { name: optionName }).click();
     }
 
 }
