@@ -95,3 +95,14 @@ test('TC_PIM_AE_011 - Test "Cancel" Button Functionality', async () => {
     await adminNationality.clickCancelButton();
     await pimEmployeeList.verifyPIM();
 });
+
+test('TC_PIM_AE_012 - Create Login Details Toggle - ON', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await adminOrganization.clickTopMenu('Add Employee');
+    await pimAddEmplyee.verifyAddEmplyeePage();
+    await pimAddEmplyee.enterFirstName('John');
+    await pimAddEmplyee.enterLastName('Doe');
+    await pimAddEmplyee.clickOnLoginToggle();
+    await pimAddEmplyee.verifyLoginToggleisOn();
+});
+

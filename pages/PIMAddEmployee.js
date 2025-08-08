@@ -9,6 +9,11 @@ class PIMAddEmplyeePage {
         this.middleNameInput = this.page.locator('input[name="middleName"]');
         this.employeeIdInput = this.page.locator('.oxd-input.oxd-input--active').nth(3);
         this.errorMessage = this.page.locator('.oxd-text.oxd-text--span.oxd-input-field-error-message');
+        this. userNameField = this.page.getByText('Username');
+        this.StatusField =this.page.getByText('StatusEnabledDisabled');
+        this.passwordFiled = this.page.locator('div').filter({ hasText: /^Password$/ }).first();
+        this.confirmPassword = this.page.locator('div').filter({ hasText: /^Confirm Password$/ }).nth(1);
+        this.loginToggle = this.page.locator('form span');
     }
     async verifyAddEmplyeePage() {
         await expect(this.assertAddEmplyee).toHaveText('Add Employee')
@@ -46,6 +51,17 @@ class PIMAddEmplyeePage {
 
     async errorOnProfilePicture() {
         await expect(this.errorMessage).toHaveText('Attachment Size Exceeded');
+    }
+
+    async clickOnLoginToggle() {
+        await this.loginToggle.click();
+    }
+
+    async verifyLoginToggleisOn() {
+        await expect(this.userNameField).toBeVisible();
+        await expect(this.StatusField).toBeVisible();
+        await expect(this.passwordFiled).toBeVisible();
+        await expect(this.confirmPassword).toBeVisible();
     }
 
 }
