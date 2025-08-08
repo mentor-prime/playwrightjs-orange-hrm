@@ -13,6 +13,14 @@ class TimePage{
     async verifyTimePage(){
         await expect(this.assertTimePage).toHaveText('Timesheets');
     }
+
+    async searchEmployee(name){
+        await this.page.getByRole('textbox', { name: 'Type for hints...' }).fill(name)
+    }
+
+    async clickViewButton(){
+        await this.page.locator('form').getByRole('button', { name: 'View' }).click();
+    }
 }
 
 module.exports = { TimePage }

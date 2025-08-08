@@ -16,3 +16,10 @@ test('TC_TIME_001: Verify Navigation to Timesheets Module', async () => {
     await time.clickTimeTab();
     await time.verifyTimePage();
 });
+
+test('TC_TIME_002: Search for Employee Timesheets (Admin/Supervisor View)', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await time.searchEmployee('manda');
+    await time.clickViewButton();
+});
