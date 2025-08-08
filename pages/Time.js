@@ -25,6 +25,11 @@ class TimePage{
     async clickOnViewReports(){
         await this.page.getByRole('row', { name: 'manda akhil user 2023-16-01' }).getByRole('button').click();
     }
+
+    async myTimesheetNavigation(){
+        await this.page.getByRole('listitem').filter({ hasText: 'Timesheets' }).click();
+        await this.page.getByRole('listitem').filter({ hasText: /^My Timesheets$/ }).click();
+    }
 }
 
 module.exports = { TimePage }

@@ -29,3 +29,9 @@ test('TC_TIME_003: View Timesheets Pending Action', async () => {
     await time.verifyTimePage();
     await time.clickOnViewReports();
 });
+
+test('TC_TIME_004: Navigate to "My Timesheets"', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await time.myTimesheetNavigation();
+});
