@@ -255,6 +255,13 @@ class AdminConfigurationPage {
         const state =await toggle.waitFor({ state: 'visible' });
         console.log(`Toggle state: ${state}`);
     }
+    async addClientByValidField(){
+        await this.page.getByRole('button', { name: ' Add' }).click();
+        await this.page.getByRole('textbox').nth(1).fill('ABC123');
+        await this.page.locator('.oxd-input.oxd-input--active').nth(1).fill(' Description 123 abc test');
+        await this.page.getByRole('button', { name: 'Save' }).click();
+        console.log("Client added with valid fields");
+    }
 }
 
 module.exports = { AdminConfigurationPage }
