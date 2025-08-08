@@ -14,6 +14,7 @@ class PIMAddEmplyeePage {
         this.passwordFiled = this.page.locator('div').filter({ hasText: /^Password$/ }).first();
         this.confirmPassword = this.page.locator('div').filter({ hasText: /^Confirm Password$/ }).nth(1);
         this.loginToggle = this.page.locator('form span');
+        this.loginToggleOff = this.page.locator('div').filter({ hasText: /^Create Login Details$/ }).locator('span');
     }
     async verifyAddEmplyeePage() {
         await expect(this.assertAddEmplyee).toHaveText('Add Employee')
@@ -63,6 +64,9 @@ class PIMAddEmplyeePage {
         await expect(this.passwordFiled).toBeVisible();
         await expect(this.confirmPassword).toBeVisible();
     }
-
+    
+    async clickOnLoginToggleOff() {
+        await this.loginToggleOff.click();
+    }
 }
 module.exports = { PIMAddEmplyeePage };
