@@ -66,7 +66,7 @@ test('TC_PIM_AE_003: Add Employee with All Fields', async () => {
 test('TC_PIM_AE_004: Add Employee with Custom Employee ID', async () => {
     await pimEmployeeList.clickPIMTab();
     await adminOrganization.clickTopMenu('Add Employee');
-    await pimAddEmplyee.addCustomEmployeeID('helen','De','Keller','25753');
+    await pimAddEmplyee.addCustomEmployeeID('helen', 'De', 'Keller', '25753');
 });
 
 test('TC_PIM_AE_006 - Attempt to Save with Missing Required Fields (Last Name)', async () => {
@@ -129,4 +129,3 @@ test('TC_PIM_AE_014 - Add Employee and Create Valid Login Details', async () => 
     await adminConfiguration.verifySuccessToast();
 });
     
-

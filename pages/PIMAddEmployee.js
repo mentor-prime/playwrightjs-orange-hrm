@@ -25,7 +25,7 @@ class PIMAddEmplyeePage {
         await this.page.locator('input[placeholder="Middle Name"]').fill(middleName);
         await this.page.locator('input[placeholder="Last Name"]').fill(lastName);
         const employeeIdField = this.page.locator('input.oxd-input').nth(3);
-        await employeeIdField.fill(''); 
+        await employeeIdField.fill('');
         await employeeIdField.fill(employeeId);
         await this.page.getByText(' Save ', { exact: true });
     }

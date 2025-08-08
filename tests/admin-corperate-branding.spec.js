@@ -152,3 +152,4 @@ test('TC_ADMIN_CB_018: Verify Image Upload Field Clear/Remove Functionality (if 
     await adminOrganization.clickTopMenu('Corporate Branding');
     //functionality doesn't exist
 });
+
