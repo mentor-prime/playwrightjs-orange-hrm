@@ -1,13 +1,16 @@
 import { test, expect } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage.js';
 import { TimePage } from '../pages/Time.js';
+import { AdminOrganizationPage } from '../pages/AdminOrganization.js';
 
 let login;
 let time;
+let adminOrganization;
 
 test.beforeEach(async ({ page }) => {
     login = new LoginPage(page);
     time = new TimePage(page);
+    adminOrganization = new AdminOrganizationPage(page);
     await login.navigate();
     await login.verifySuccessfulllogin();
 });
