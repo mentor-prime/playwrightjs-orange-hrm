@@ -102,7 +102,10 @@ class TimePage {
     async verifyErrorMessage(expectedMessage) {
         await expect(this.errormsg).toHaveText(expectedMessage);
     }
-
+    
+    async assertEmployeeReportPage(){
+      await expect (this.page).toHaveURL(/.*employeeReport/);
+    }
 }
 function getRandomTime(startHour = 8, endHour = 18) {
     let hour = Math.floor(Math.random() * (endHour - startHour + 1)) + startHour;
