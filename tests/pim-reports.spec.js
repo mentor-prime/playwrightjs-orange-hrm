@@ -64,6 +64,14 @@ test('TC_PIM_REP_005: Search for a Non-Existent Report', async () => {
     await pimReports.verifyErrorMessage();
 });
 
+test('TC_PIM_REP_006: Use "Reset" Button to Clear Search', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await adminOrganization.clickTopMenu('Reports');
+    await adminConfiguration.verifySectionHeading('Employee Reports');
+    await pimReports.search('Non existant');
+    await adminOrganization.clickResetBtn()
+});
+
 test('TC_PIM_EL_010:  Sort Employee List by Last Name (Ascending/Descending)', async () => {
     await pimEmployeeList.clickPIMTab();
     await pimReports.clickOnReports();
