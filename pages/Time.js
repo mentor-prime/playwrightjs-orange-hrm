@@ -9,6 +9,7 @@ class TimePage {
         this.projectField = this.page.getByRole('textbox', { name: 'Type for hints...' });
         this.activityDropDown = this.page.getByRole('cell', { name: '-- Select -- ' }).locator('i');
         this.assertAddPage = page.locator(".oxd-text.oxd-text--h5.oxd-table-filter-title");
+        this.viewButton = page.locator('form').getByRole('button', { name: 'View' });
     }
 
     async clickTimeTab() {
@@ -60,6 +61,21 @@ class TimePage {
 
     async verifyPageTitle(value) {
         await expect(this.assertAddPage).toHaveText(value);
+    }
+
+    async enterEmployeeName(name) {
+        await this.projectField.fill(name)
+        await this.page.getByText('Rahul Das').first().click();
+    }
+
+    async clickViewButton(){
+        await this.viewButton.click();
+    }
+
+    async verifyRecordsCount() {
+        const recordsText = await this.page.getByText(/\(\d+\) Records Found/).textContent();
+        const recordCount = recordsText.match(/\d+/)[0]; // Extract just the number
+        console.log('Records Found:', recordCount);
     }
 
 }

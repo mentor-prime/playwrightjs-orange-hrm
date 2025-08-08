@@ -56,3 +56,14 @@ test('TC_TIME_008: Verify Navigation to Attendance Module', async () => {
     await time.selectDropDownItem("Employee Records");
     await time. verifyPageTitle("Employee Attendance Records"); 
 });
+
+test('TC_TIME_009: Search Employee Attendance Records (Admin/Supervisor View)', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await time.clickTopMenu("Attendance");
+    await time.selectDropDownItem("Employee Records");
+    await time.verifyPageTitle("Employee Attendance Records"); 
+    await time.enterEmployeeName("Rahul Das");
+    await time.clickViewButton();
+    await time.verifyRecordsCount();
+});
