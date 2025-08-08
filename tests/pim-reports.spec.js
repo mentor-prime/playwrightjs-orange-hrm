@@ -55,6 +55,15 @@ test('TC_PIM_REP_004: Search for an Existing Report by Partial Name', async () =
     await pimEmployeeList.clickSearchButton();
 });
 
+test('TC_PIM_REP_005: Search for a Non-Existent Report', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await adminOrganization.clickTopMenu('Reports');
+    await adminConfiguration.verifySectionHeading('Employee Reports');
+    await pimReports.search('Non existant');
+    await pimEmployeeList.clickSearchButton();
+    await pimReports.verifyErrorMessage();
+});
+
 test('TC_PIM_EL_010:  Sort Employee List by Last Name (Ascending/Descending)', async () => {
     await pimEmployeeList.clickPIMTab();
     await pimReports.clickOnReports();
