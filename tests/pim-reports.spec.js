@@ -24,6 +24,37 @@ test.beforeEach(async ({ page }) => {
     await login.verifySuccessfulllogin();
 });
 
+
+test('TC_PIM_REP_001: Verify Navigation to "Reports" Tab', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await adminOrganization.clickTopMenu('Reports');
+    await adminConfiguration.verifySectionHeading('Employee Reports');
+});
+
+test('TC_PIM_REP_002: Verify Default State of Reports Page', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await adminOrganization.clickTopMenu('Reports');
+    await adminConfiguration.verifySectionHeading('Employee Reports');
+});
+
+test('TC_PIM_REP_003: Search for an Existing Report by Full Name', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await adminOrganization.clickTopMenu('Reports');
+    await adminConfiguration.verifySectionHeading('Employee Reports');
+    await pimReports.search('PIM Sample Report');
+    await pimReports.clickOnopt();
+    await pimEmployeeList.clickSearchButton();
+});
+
+test('TC_PIM_REP_004: Search for an Existing Report by Partial Name', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await adminOrganization.clickTopMenu('Reports');
+    await adminConfiguration.verifySectionHeading('Employee Reports');
+    await pimReports.search('Sample');
+    await pimReports.clickOnopt();
+    await pimEmployeeList.clickSearchButton();
+});
+
 test('TC_PIM_EL_010:  Sort Employee List by Last Name (Ascending/Descending)', async () => {
     await pimEmployeeList.clickPIMTab();
     await pimReports.clickOnReports();
