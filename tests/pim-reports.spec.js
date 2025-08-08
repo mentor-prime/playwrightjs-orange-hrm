@@ -72,6 +72,16 @@ test('TC_PIM_REP_006: Use "Reset" Button to Clear Search', async () => {
     await adminOrganization.clickResetBtn()
 });
 
+test('TC_PIM_REP_007: Add a New Report (High-Level)', async()=>{
+    await pimEmployeeList.clickPIMTab();
+    await pimReports.clickOnReports();
+    await pimReports.clickOnAddBtn();
+    await pimReports.enterReportName('Test Report')
+    await pimEmployeeList.selectDropdown(3);
+    await pimEmployeeList.selectDropdownOption('Job');
+    await adminOrganization.clickSaveButton()
+});
+
 test('TC_PIM_EL_010:  Sort Employee List by Last Name (Ascending/Descending)', async () => {
     await pimEmployeeList.clickPIMTab();
     await pimReports.clickOnReports();
