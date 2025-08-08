@@ -34,7 +34,7 @@ test('TC_TIME_006: Edit and Submit My Timesheet', async () => {
     await time.verifyTimePage();
     await time.clickTopMenu("Timesheets");
     await time.selectDropDownItem("My Timesheets");
-    await time.clickEditButton(); 
+    await time.clickEditButton();
     await time.projectInputField("I");// type the first letter and then go to fucntion to select the option
     await time.clickActivityDropDown();
     await time.selectOption("HR Audit");
@@ -42,8 +42,13 @@ test('TC_TIME_006: Edit and Submit My Timesheet', async () => {
 });
 
 test('TC_TIME_016: Perform Punch Out - Valid Time and Note', async () => {
-     await time.clickTimeTab();
+    await time.clickTimeTab();
     await time.verifyTimePage();
     await time.clickTopMenu("Attendance");
     await time.selectDropDownItem("Punch In/Out");
+    await time.selectDate();
+    await time.punchIn('Check in'); 
+    await time.punchOut('Check out');
 });
+
+
