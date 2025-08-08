@@ -82,6 +82,16 @@ test('TC_PIM_REP_007: Add a New Report (High-Level)', async()=>{
     await adminOrganization.clickSaveButton()
 });
 
+test('TC_PIM_REP_008: Edit an Existing Report', async()=>{
+    await pimEmployeeList.clickPIMTab();
+    await pimReports.clickOnReports();
+    await adminOrganization.clickEditIconByIndex(1)
+    await pimReports.enterReportName('Test Report Edit ')
+    await pimEmployeeList.selectDropdown(3);
+    await pimEmployeeList.selectDropdownOption('Job');
+    await adminOrganization.clickSaveButton()
+});
+
 test('TC_PIM_EL_010:  Sort Employee List by Last Name (Ascending/Descending)', async () => {
     await pimEmployeeList.clickPIMTab();
     await pimReports.clickOnReports();
