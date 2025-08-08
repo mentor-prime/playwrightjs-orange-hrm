@@ -40,3 +40,11 @@ test('TC_TIME_006: Edit and Submit My Timesheet', async () => {
     await time.selectOption("HR Audit");
     await adminOrganization.clickSaveButton();
 });
+
+test('TC_TIME_007: Verify Timesheet Status and Actions History', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await time.clickTopMenu("Timesheets");
+    await time.selectDropDownItem("My Timesheets");
+    await time.verifyStatus(); 
+});

@@ -52,6 +52,12 @@ class TimePage {
         await this.page.getByRole('option', { name: optionName }).click();
     }
 
+    async verifyStatus() {
+        const status = await this.page.getByText('Status: Not Submitted').textContent();
+        console.log('Current Status:', status);
+    }
+
+
 }
 
 module.exports = { TimePage }
