@@ -214,21 +214,74 @@ test('TC_ADMIN_CONFI_022: Verify "Translate" Functionality', async () => {
     await adminConfiguration.enterTranslateText("deleteddddddd");
     await adminOrganization.clickSaveButton();
 });
-
-test('TC_ADMIN_CONFI_044: Test LDAP Implementation Dropdown Options', async () => {
+test('TC_ADMIN_CONFI_023: Verify Upload (Update) Functionality for Existing Package', async()=>{
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Configuration');
-    await adminOrganization.selectDropDownItem('LDAP Configuration');
-    await adminConfiguration.selectLdapImplementation('MS Active Directory');
- 
+    await adminOrganization.selectDropDownItem('Language Packages');
+    await adminConfiguration.clickUploadLanguage();
+    await adminConfiguration.clickBrowseLanguageButton();
+    await adminConfiguration.fileUpload();
 });
 
-test('TC_ADMIN_CONFI_045: Disable LDAP and ensure settings are saved and LDAP login is no longer enforced.s', async () => {
+test('TC_ADMIN_CONFI_024: Verify Navigation to Module Configuration', async()=>{
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Configuration');
-    await adminOrganization.selectDropDownItem('LDAP Configuration');
-    await adminConfiguration.enableToggleButton();
+    await adminOrganization.selectDropDownItem('Modules');
+});
+
+test('TC_ADMIN_CONFI_025: Enable/Disable a Single Module', async()=>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Modules');
+    await adminConfiguration.toggleEnable(4)
+});
+test('TC_ADMIN_CONFI_026: Enable/Disable Multiple Modules', async()=>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Modules');
+    await adminConfiguration.toggleEnable(4)
+    await adminConfiguration.toggleEnable(5)
     await adminOrganization.clickSaveButton();
+    await adminConfiguration.verifySuccessToast();
+});
+
+test('TC_ADMIN_CONFI_027: Verify "Save" Button Without Changes', async()=>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Modules');
+    await adminOrganization.clickSaveButton();
+    await adminConfiguration.verifySuccessToast();
+});
+
+test('TC_ADMIN_CONFI_028 - Test Critical Module Disabling (Negative)', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Modules');
+    await adminConfiguration.enableToggleIfNeeded(0);
+    await adminOrganization.clickSaveButton();
+});
+
+test('TC_ADMIN_CONFI_029: Verify Navigation to Social Media Authentication', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Social Media Authentication');
+    await adminConfiguration.verifySectionHeading('Social Media Authentication');
+});
+
+test('TC_ADMIN_CONFI_032: Verify Navigation to OAuth Client List', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Register OAuth Client');
+    await adminConfiguration.verifySectionHeading('Register OAuth Client');
+});
+
+test('TC_ADMIN_CONFI_033: Add a Valid OAuth Client', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Register OAuth Client');
+    await adminConfiguration.addClientByValidField();
+    await adminOrganization.clickSaveButton();
+    await adminConfiguration.verifySuccessToast();
 });
 
 test('TC_ADMIN_CONFI_034: Attempt to Add Client with Empty Required Fields', async () => {
@@ -267,54 +320,17 @@ test('TC_ADMIN_CONFI_038: Verify Navigation to LDAP Configuration', async () => 
     await adminOrganization.selectDropDownItem('LDAP Configuration');
 });
 
-test('TC_ADMIN_CONFI_023: Verify Upload (Update) Functionality for Existing Package', async()=>{
+test('TC_ADMIN_CONFI_044: Test LDAP Implementation Dropdown Options', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Configuration');
-    await adminOrganization.selectDropDownItem('Language Packages');
-    await adminConfiguration.clickUploadLanguage();
-    await adminConfiguration.clickBrowseLanguageButton();
-    await adminConfiguration.fileUpload();
+    await adminOrganization.selectDropDownItem('LDAP Configuration');
+    await adminConfiguration.selectLdapImplementation('MS Active Directory');
+ 
 });
 
-test('TC_ADMIN_CONFI_024: Verify Navigation to Module Configuration', async()=>{
+test('TC_ADMIN_CONFI_045: Disable LDAP and ensure settings are saved and LDAP login is no longer enforced.s', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Configuration');
     await adminOrganization.selectDropDownItem('Modules');
 });
 
-test('TC_ADMIN_CONFI_025: Enable/Disable a Single Module', async()=>{
-    await adminUserManagement.clickAdminTab();
-    await adminOrganization.clickTopMenu('Configuration');
-    await adminOrganization.selectDropDownItem('Modules');
-    await adminConfiguration.toggleEnable(4)
-});
-
-test('TC_ADMIN_CONFI_028 - Test Critical Module Disabling (Negative)', async () => {
-    await adminUserManagement.clickAdminTab();
-    await adminOrganization.clickTopMenu('Configuration');
-    await adminOrganization.selectDropDownItem('Modules');
-    await adminConfiguration.enableToggleIfNeeded(0);
-    await adminOrganization.clickSaveButton();
-});
-
-test('TC_ADMIN_CONFI_029: Verify Navigation to Social Media Authentication', async () => {
-    await adminUserManagement.clickAdminTab();
-    await adminOrganization.clickTopMenu('Configuration');
-    await adminOrganization.selectDropDownItem('Social Media Authentication');
-    await adminConfiguration.verifySectionHeading('Social Media Authentication');
-});
-
-test('TC_ADMIN_CONFI_032: Verify Navigation to OAuth Client List', async () => {
-    await adminUserManagement.clickAdminTab();
-    await adminOrganization.clickTopMenu('Configuration');
-    await adminOrganization.selectDropDownItem('Register OAuth Client');
-    await adminConfiguration.verifySectionHeading('Register OAuth Client');
-});
-
-test('TC_ADMIN_CONFI_033: Add a Valid OAuth Client', async () => {
-    await adminUserManagement.clickAdminTab();
-    await adminOrganization.clickTopMenu('Configuration');
-    await adminOrganization.selectDropDownItem('Register OAuth Client');
-    await adminConfiguration.addClientByValidField();
-    await adminConfiguration.verifySuccessToast();
-});
