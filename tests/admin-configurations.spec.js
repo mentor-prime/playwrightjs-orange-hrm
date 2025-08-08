@@ -300,3 +300,11 @@ test('TC_ADMIN_CONFI_026: Enable/Disable Multiple Modules', async()=>{
     await adminOrganization.clickSaveButton();
     await adminConfiguration.verifySuccessToast();
 });
+
+test('TC_ADMIN_CONFI_027: Verify "Save" Button Without Changes', async()=>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Modules');
+    await adminOrganization.clickSaveButton();
+    await adminConfiguration.verifySuccessToast();
+});
