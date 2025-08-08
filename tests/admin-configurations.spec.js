@@ -266,3 +266,12 @@ test('TC_ADMIN_CONFI_038: Verify Navigation to LDAP Configuration', async () => 
     await adminOrganization.clickTopMenu('Configuration');
     await adminOrganization.selectDropDownItem('LDAP Configuration');
 });
+
+test('TC_ADMIN_CONFI_023: Verify Upload (Update) Functionality for Existing Package', async()=>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Language Packages');
+    await adminConfiguration.clickUploadLanguage();
+    await adminConfiguration.clickBrowseLanguageButton();
+    await adminConfiguration.fileUpload();
+})

@@ -39,7 +39,6 @@ class AdminConfigurationPage {
         this.bindPassword = page.locator('.oxd-input.oxd-input--active').nth(1);
         this.bindUserName = page.locator('.oxd-input.oxd-input--active').nth(2);
         this.enableToggle = this.page.getByRole('checkbox', { name: 'Enable' })
-
     }
 
     async verifySectionHeading(expectedText) {
