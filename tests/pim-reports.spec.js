@@ -1,0 +1,32 @@
+import { test, expect } from '@playwright/test';
+import { LoginPage } from '../pages/LoginPage.js';
+import { PIMEmployeeListPage } from '../pages/PIMEmployeeList.js';
+import { AdminOrganizationPage } from '../pages/AdminOrganization.js';
+import { PIMAddEmplyeePage } from '../pages/PIMAddEmployee.js';
+import { AdminConfigurationPage } from '../pages/AdminConfigurations.js';
+import { PIMReportsPage } from '../pages/PIMReports.js';
+
+let login;
+let pimEmployeeList;
+let adminOrganization;
+let pimAddEmplyee;
+let adminConfiguration;
+let pimReports;
+
+test.beforeEach(async ({ page }) => {
+    login = new LoginPage(page);
+    adminOrganization = new AdminOrganizationPage(page);
+    adminConfiguration = new AdminConfigurationPage(page);
+    pimEmployeeList = new PIMEmployeeListPage(page);
+    pimAddEmplyee = new PIMAddEmplyeePage(page);
+    pimReports = new PIMReportsPage(page);
+    await login.navigate();
+    await login.verifySuccessfulllogin();
+});
+
+test('TC_PIM_EL_010:  Sort Employee List by Last Name (Ascending/Descending)', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await pimReports.clickOnReports();
+    await pimReports.clickNameDropDown(); 
+    await pimReports.sortReportsByName('Ascending');
+});
