@@ -29,7 +29,12 @@ test('TC_PIM_REP_001: Verify Navigation to "Reports" Tab', async () => {
     await pimEmployeeList.clickPIMTab();
     await adminOrganization.clickTopMenu('Reports');
     await adminConfiguration.verifySectionHeading('Employee Reports');
+});
 
+test('TC_PIM_REP_002: Verify Default State of Reports Page', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await adminOrganization.clickTopMenu('Reports');
+    await adminConfiguration.verifySectionHeading('Employee Reports');
 });
 
 test('TC_PIM_EL_010:  Sort Employee List by Last Name (Ascending/Descending)', async () => {
