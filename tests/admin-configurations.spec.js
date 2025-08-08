@@ -296,3 +296,10 @@ test('TC_ADMIN_CONFI_028 - Test Critical Module Disabling (Negative)', async () 
     await adminConfiguration.enableToggleIfNeeded(0);
     await adminOrganization.clickSaveButton();
 });
+
+test('TC_ADMIN_CONFI_029: Verify Navigation to Social Media Authentication', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Social Media Authentication');
+    await adminConfiguration.verifySectionHeading('Social Media Authentication');
+});
