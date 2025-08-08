@@ -47,7 +47,6 @@ class AdminConfigurationPage {
         this.passwordField = this.page.getByRole('textbox', { name: '********' });
         this.baseDistinguishedName = this.page.locator('div:nth-child(9) > .oxd-grid-3 > div > .oxd-input-group > div:nth-child(2) > .oxd-input').first();
         this.encryptionDropDown = this.page.locator('.oxd-icon.bi-caret-down-fill.oxd-select-text--arrow').first();
-
     }
 
     async verifySectionHeading(expectedText) {
@@ -254,6 +253,25 @@ class AdminConfigurationPage {
         await this.page.locator('form span').first().click();
     }
 
+    async toggleEnable(index){
+        const toggle = this.page.locator('.oxd-switch-input.oxd-switch-input--active.--label-right').nth(index);
+        await toggle.click();
+    }
+
+    async enableToggleIfNeeded(index){
+        const toggle = this.page.locator('.oxd-switch-input.oxd-switch-input--active.--label-right').nth(index);
+        const state =await toggle.waitFor({ state: 'visible' });
+        console.log(`Toggle state: ${state}`);
+    }
+  
+    async addClientByValidField(){
+        await this.page.getByRole('button', { name: ' Add' }).click();
+        await this.page.getByRole('textbox').nth(1).fill('ABC123');
+        await this.page.locator('.oxd-input.oxd-input--active').nth(1).fill(' Description 123 abc test');
+        await this.page.getByRole('button', { name: 'Save' }).click();
+        console.log("Client added with valid fields");
+    }
+
     async enterInHostField(value) {
         await this.hostField.fill(value);
     }
@@ -301,7 +319,6 @@ class AdminConfigurationPage {
     async clickSSLOption() {
         await this.page.getByRole('option', { name: 'SSl' }).click();
     }
-
 }
 
 module.exports = { AdminConfigurationPage }

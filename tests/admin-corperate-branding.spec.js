@@ -138,6 +138,7 @@ test('TC_ADMIN_CB_020: Verify Accessibility of Controls (Keyboard Navigation)', 
     await admincorporatebrandingpage.navigateBrandingPageWithTab();
     await expect(admincorporatebrandingpage.publishBtn).toBeVisible();
 });
+
 test('TC_ADMIN_CB_017: Verify Color Picker Functionality (if applicable)', async()=>{
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Corporate Branding');

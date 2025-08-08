@@ -20,16 +20,14 @@ test('TC_TIME_001: Verify Navigation to Timesheets Module', async () => {
     await time.verifyTimePage();
 });
 
-test('TC_TIME_005: Navigate Timesheet Periods in "My Timesheets', async () => {
+test('TC_TIME_002: Search for Employee Timesheets (Admin/Supervisor View)', async () => {
     await time.clickTimeTab();
     await time.verifyTimePage();
-    await time.clickTopMenu("Timesheets");
-    await time.selectDropDownItem("My Timesheets");
-    await time.clickBackwardDateButton();
-    await time.clickForwardDateButton();
+    await time.searchEmployee('manda');
+    await time.clickViewButton();
 });
 
-test('TC_TIME_006: Edit and Submit My Timesheet', async () => {
+test('TC_TIME_003: View Timesheets Pending Action', async () => {
     await time.clickTimeTab();
     await time.verifyTimePage();
     await time.clickTopMenu("Timesheets");
@@ -50,7 +48,6 @@ test('TC_TIME_016: Perform Punch Out - Valid Time and Note', async () => {
     await time.punchIn('Check in'); 
     await time.punchOut('Check out');
 });
-
 
 test('TC_TIME_017: Perform Punch Out - Invalid Time (Before Punch In)', async () => {
     await time.clickTimeTab();
@@ -79,4 +76,38 @@ test('TC_TIME_019: Generate Employee Report with Employee Name and Date Range', 
     await time.assertEmployeeReportPage();
     await time.addEmployeeName('John Doe');
     await time.clickViewReportButton();
+});
+
+test('TC_TIME_007: Verify Timesheet Status and Actions History', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await time.clickTopMenu("Timesheets");
+    await time.selectDropDownItem("My Timesheets");
+    await time.verifyStatus(); 
+});
+
+test('TC_TIME_008: Verify Navigation to Attendance Module', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await time.clickTopMenu("Attendance");
+    await time.selectDropDownItem("Employee Records");
+    await time. verifyPageTitle("Employee Attendance Records"); 
+});
+
+test('TC_TIME_009: Search Employee Attendance Records (Admin/Supervisor View)', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await time.clickTopMenu("Attendance");
+    await time.selectDropDownItem("Employee Records");
+    await time.verifyPageTitle("Employee Attendance Records"); 
+    await time.enterEmployeeName("Rahul Das");
+    await time.clickViewButton();
+    await time.verifyRecordsCount();
+    await time.clickOnViewReports();
+});
+
+test('TC_TIME_004: Navigate to "My Timesheets"', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await time.myTimesheetNavigation();
 });
