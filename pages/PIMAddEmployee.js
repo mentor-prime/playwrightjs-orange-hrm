@@ -7,7 +7,17 @@ class PIMAddEmplyeePage {
         this.firstNameInput = this.page.locator('input[name="firstName"]');
         this.lastNameInput = this.page.locator('input[name="lastName"]');
         this.middleNameInput = this.page.locator('input[name="middleName"]');
-        this.employeeIdInput = this.page.locator('.oxd-input.oxd-input--active').nth(3)
+        this.employeeIdInput = this.page.locator('.oxd-input.oxd-input--active').nth(3);
+        this.userName = this.page.locator('.oxd-input.oxd-input--focus');
+        this.passwordInput =this.page.locator('input[type="password"]').first();
+        this.confirmPasswordInput = this.page.locator('input[type="password"]').nth(1);
+        this.passMismatchError = this.page.getByText('Passwords do not match');
+        
+    }
+
+    async verifyErrorToast(message) {
+        const errorToast = this.passMismatchError;
+        await expect(errorToast).toHaveText(message);
     }
     async verifyAddEmplyeePage() {
         await expect(this.assertAddEmplyee).toHaveText('Add Employee')
@@ -54,6 +64,11 @@ class PIMAddEmplyeePage {
         const path = require('path');
         const filePath = path.resolve(__dirname, '../test-data/Invalid Image logo-exceeding 5 MB.jpg');
         await this.page.setInputFiles('input[type="file"]', filePath);
+    }
+    async enterLoginDetails(username, password, confirmPassword) {
+        await this.userName.fill(username);
+        await this.passwordInput.fill(password);
+        await this.confirmPasswordInput.fill(confirmPassword);
     }
 }
 module.exports = { PIMAddEmplyeePage };

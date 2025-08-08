@@ -19,22 +19,21 @@ class TimePage {
         await expect(this.assertTimePage).toHaveText('Timesheets');
     }
 
-    async selectDropDownItem(itemText) {
-        await this.page.click(`ul.oxd-dropdown-menu >> text="${itemText}"`);
+    async searchEmployee(name){
+        await this.page.getByRole('textbox', { name: 'Type for hints...' }).fill(name)
     }
 
-    async clickTopMenu(menuItemText) {
-        await this.page
-            .locator(`nav[role='navigation'] li:has-text("${menuItemText}")`)
-            .click();
+    async clickViewButton(){
+        await this.page.locator('form').getByRole('button', { name: 'View' }).click();
     }
 
-    async clickBackwardDateButton() {
-        await this.page.locator('form').getByRole('button', { name: '' }).click();
+    async clickOnViewReports(){
+        await this.page.getByRole('row', { name: 'manda akhil user 2023-16-01' }).getByRole('button').click();
     }
 
-    async clickForwardDateButton() {
-        await this.page.getByRole('button', { name: '' }).click();
+    async myTimesheetNavigation(){
+        await this.page.getByRole('listitem').filter({ hasText: 'Timesheets' }).click();
+        await this.page.getByRole('listitem').filter({ hasText: /^My Timesheets$/ }).click();
     }
 
     async clickEditButton() {
@@ -83,8 +82,6 @@ class TimePage {
             console.log('Records Found:', recordCount);
         }
     }
-
-
 }
 
 module.exports = { TimePage }

@@ -20,16 +20,14 @@ test('TC_TIME_001: Verify Navigation to Timesheets Module', async () => {
     await time.verifyTimePage();
 });
 
-test('TC_TIME_005: Navigate Timesheet Periods in "My Timesheets', async () => {
+test('TC_TIME_002: Search for Employee Timesheets (Admin/Supervisor View)', async () => {
     await time.clickTimeTab();
     await time.verifyTimePage();
-    await time.clickTopMenu("Timesheets");
-    await time.selectDropDownItem("My Timesheets");
-    await time.clickBackwardDateButton();
-    await time.clickForwardDateButton();
+    await time.searchEmployee('manda');
+    await time.clickViewButton();
 });
 
-test('TC_TIME_006: Edit and Submit My Timesheet', async () => {
+test('TC_TIME_003: View Timesheets Pending Action', async () => {
     await time.clickTimeTab();
     await time.verifyTimePage();
     await time.clickTopMenu("Timesheets");
@@ -66,4 +64,11 @@ test('TC_TIME_009: Search Employee Attendance Records (Admin/Supervisor View)', 
     await time.enterEmployeeName("Rahul Das");
     await time.clickViewButton();
     await time.verifyRecordsCount();
+    await time.clickOnViewReports();
+});
+
+test('TC_TIME_004: Navigate to "My Timesheets"', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await time.myTimesheetNavigation();
 });
