@@ -66,7 +66,7 @@ test('TC_PIM_AE_003: Add Employee with All Fields', async () => {
 test('TC_PIM_AE_004: Add Employee with Custom Employee ID', async () => {
     await pimEmployeeList.clickPIMTab();
     await adminOrganization.clickTopMenu('Add Employee');
-    await pimAddEmplyee.addCustomEmployeeID('helen','De','Keller','25753');
+    await pimAddEmplyee.addCustomEmployeeID('helen', 'De', 'Keller', '25753');
 });
 
 test('TC_PIM_AE_006 - Attempt to Save with Missing Required Fields (Last Name)', async () => {
@@ -74,5 +74,36 @@ test('TC_PIM_AE_006 - Attempt to Save with Missing Required Fields (Last Name)',
     await adminOrganization.clickTopMenu('Add Employee');
     await pimAddEmplyee.verifyAddEmplyeePage();
     await pimAddEmplyee.enterNameField('First Name', 'Usman');
+    await adminNationality.clickSave();
+});
+
+test('TC_PIM_AE_007: Upload Valid Profile Picture', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await adminOrganization.clickTopMenu('Add Employee');
+    await pimAddEmplyee.verifyAddEmplyeePage();
+    await pimAddEmplyee.enterNameField('First Name', 'salma');
+    await pimAddEmplyee.enterLastNameField('Last Name', 'Ghula');
+    await pimAddEmplyee.verifyProfilePictureUpload();
+    await adminNationality.clickSave();
+    await adminConfiguration.verifySuccessToast();
+});
+
+test('TC_PIM_AE_008: Attempt to Upload Invalid Profile Picture - Wrong File Type', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await adminOrganization.clickTopMenu('Add Employee');
+    await pimAddEmplyee.verifyAddEmplyeePage();
+    await pimAddEmplyee.enterNameField('First Name', 'salma');
+    await pimAddEmplyee.enterLastNameField('Last Name', 'Ghula');
+    await pimAddEmplyee.uploadInvalidImage();
+    await adminNationality.clickSave();
+});
+
+test('TC_PIM_AE_009: Attempt to Upload Invalid Profile Picture - Exceeding File Size', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await adminOrganization.clickTopMenu('Add Employee');
+    await pimAddEmplyee.verifyAddEmplyeePage();
+    await pimAddEmplyee.enterNameField('First Name', 'salma');
+    await pimAddEmplyee.enterLastNameField('Last Name', 'Ghula');
+    await pimAddEmplyee.uploadInvalidImage();
     await adminNationality.clickSave();
 });

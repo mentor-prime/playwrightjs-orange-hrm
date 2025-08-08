@@ -214,3 +214,55 @@ test('TC_ADMIN_CONFI_022: Verify "Translate" Functionality', async () => {
     await adminConfiguration.enterTranslateText("deleteddddddd");
     await adminOrganization.clickSaveButton();
 });
+
+test('TC_ADMIN_CONFI_044: Test LDAP Implementation Dropdown Options', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('LDAP Configuration');
+    await adminConfiguration.selectLdapImplementation('MS Active Directory');
+ 
+});
+
+test('TC_ADMIN_CONFI_045: Disable LDAP and ensure settings are saved and LDAP login is no longer enforced.s', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('LDAP Configuration');
+    await adminConfiguration.enableToggleButton();
+    await adminOrganization.clickSaveButton();
+});
+
+test('TC_ADMIN_CONFI_034: Attempt to Add Client with Empty Required Fields', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Register OAuth Client');
+    await adminConfiguration.addClientByEmptyField();
+    await adminOrganization.clickSaveButton();
+});
+
+test('TC_ADMIN_CONFI_035: Edit an Existing OAuth Client', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Register OAuth Client');
+    console.log("user cannot edit the existing oauth client");
+});
+
+test('TC_ADMIN_CONFI_036: Delete an Existing OAuth Client', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Register OAuth Client');
+    console.log("user cannot delete the existing oauth client");
+});
+
+test('TC_ADMIN_CONFI_037: Verify Client Status Toggle', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Register OAuth Client');
+    await adminConfiguration.addClientByEmptyField();
+    await adminConfiguration.clickClientToggle();
+});
+
+test('TC_ADMIN_CONFI_038: Verify Navigation to LDAP Configuration', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('LDAP Configuration');
+});

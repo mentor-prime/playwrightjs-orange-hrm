@@ -128,8 +128,6 @@ class AdminCorporateBrandingPage {
   async assertBrandingPageLoaded() {
     await this.page.waitForURL(/.*addTheme/);
     await this.page.waitForSelector('.oxd-color-input');
-  }
-
-
+  }  
 }
 module.exports = { AdminCorporateBrandingPage };
