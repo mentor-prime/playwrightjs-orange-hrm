@@ -112,10 +112,20 @@ test('TC_TIME_004: Navigate to "My Timesheets"', async () => {
     await time.myTimesheetNavigation();
 });
 
-   test('TC_TIME_010: Navigate to "My Attendance Records"', async () => {
+test('TC_TIME_010: Navigate to "My Attendance Records"', async () => {
     await time.clickTimeTab();
     await time.verifyTimePage();
     await time.clickTopMenu("Attendance");
     await time.selectDropDownItem("My Records");
     await time.verifyPageTitle("My Attendance Records");
+});
+
+test('TC_TIME_011: View My Attendance Records for a Specific Date', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await time.clickTopMenu("Attendance");
+    await time.selectDropDownItem("My Records");
+    await time.selectDate();
+    await time.clickViewButton();
+    await time.verifyRecordsCount();
 });
