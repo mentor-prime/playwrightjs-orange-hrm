@@ -73,10 +73,17 @@ class TimePage {
     }
 
     async verifyRecordsCount() {
-        const recordsText = await this.page.getByText(/\(\d+\) Records Found/).textContent();
-        const recordCount = recordsText.match(/\d+/)[0]; // Extract just the number
-        console.log('Records Found:', recordCount);
+        const locator = this.page.getByText(/\(\d+\) Records Found|No Records Found/);
+        const recordsText = await locator.textContent();
+
+        if (recordsText.includes('No Records Found')) {
+            console.log('No Records Found');
+        } else {
+            const recordCount = recordsText.match(/\d+/)[0];
+            console.log('Records Found:', recordCount);
+        }
     }
+
 
 }
 
