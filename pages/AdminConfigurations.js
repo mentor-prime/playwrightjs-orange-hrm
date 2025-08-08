@@ -39,7 +39,14 @@ class AdminConfigurationPage {
         this.bindPassword = page.locator('.oxd-input.oxd-input--active').nth(1);
         this.bindUserName = page.locator('.oxd-input.oxd-input--active').nth(2);
         this.enableToggle = this.page.getByRole('checkbox', { name: 'Enable' })
-
+        this.hostField = this.page.locator('div:nth-child(2) > .oxd-input').first();
+        this.postField = this.page.locator('div').filter({ hasText: /^PortIf SSL use port 636 by default$/ }).getByRole('textbox');
+        this.distinguishedNameContainer = this.page.locator('div').filter({ hasText: /^Distinguished Name$/ }).first();
+        this.passwordNameContainer = this.page.locator('div').filter({ hasText: /^Password$/ }).first();
+        this.distinguishNameField = this.page.locator('div:nth-child(6) > .oxd-grid-3 > div > .oxd-input-group > div:nth-child(2) > .oxd-input').first();
+        this.passwordField = this.page.getByRole('textbox', { name: '********' });
+        this.baseDistinguishedName = this.page.locator('div:nth-child(9) > .oxd-grid-3 > div > .oxd-input-group > div:nth-child(2) > .oxd-input').first();
+        this.encryptionDropDown = this.page.locator('.oxd-icon.bi-caret-down-fill.oxd-select-text--arrow').first();
     }
 
     async verifySectionHeading(expectedText) {
@@ -237,13 +244,80 @@ class AdminConfigurationPage {
         await this.enableToggle.click();
         console.log("Enable toggle button clicked");
     }
-      
+
     async addClientByEmptyField() {
         await this.page.getByRole('button', { name: ' Add' }).click();
     }
 
     async clickClientToggle() {
         await this.page.locator('form span').first().click();
+    }
+
+    async toggleEnable(index){
+        const toggle = this.page.locator('.oxd-switch-input.oxd-switch-input--active.--label-right').nth(index);
+        await toggle.click();
+    }
+
+    async enableToggleIfNeeded(index){
+        const toggle = this.page.locator('.oxd-switch-input.oxd-switch-input--active.--label-right').nth(index);
+        const state =await toggle.waitFor({ state: 'visible' });
+        console.log(`Toggle state: ${state}`);
+    }
+  
+    async addClientByValidField(){
+        await this.page.getByRole('button', { name: ' Add' }).click();
+        await this.page.getByRole('textbox').nth(1).fill('ABC123');
+        await this.page.locator('.oxd-input.oxd-input--active').nth(1).fill(' Description 123 abc test');
+        await this.page.getByRole('button', { name: 'Save' }).click();
+        console.log("Client added with valid fields");
+    }
+
+    async enterInHostField(value) {
+        await this.hostField.fill(value);
+    }
+
+    async enterInPortField(value) {
+        await this.postField.fill(value);
+    }
+
+    async emptyFieldErrorMessage() {
+        await this.page.getByText('Required').isVisible();
+    }
+
+    async clickBindAnonymouslyToggle() {
+        await this.page.locator('form span').nth(1);
+    }
+
+    async verifyDistinguishedNameVisible() {
+        await expect(this.distinguishedNameContainer).toBeVisible();
+    }
+
+    async verifyPasswordVisible() {
+        await expect(this.passwordNameContainer).toBeVisible();
+    }
+
+    async enterDistinguishName(name) {
+        await this.distinguishNameField.fill(name);
+    }
+
+    async enterPasswordField(pass) {
+        await this.passwordField.fill(pass);
+    }
+
+    async enterBaseDistinguishedName(name) {
+        await this.baseDistinguishedName.fill(name);
+    }
+
+    async clickEncryptionDropDown() {
+        await this.encryptionDropDown.click();
+    }
+
+    async clickTLSOption() {
+        await this.page.getByRole('option', { name: 'TLS' }).click();
+    }
+
+    async clickSSLOption() {
+        await this.page.getByRole('option', { name: 'SSl' }).click();
     }
 }
 

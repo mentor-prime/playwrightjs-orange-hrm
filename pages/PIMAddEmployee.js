@@ -15,7 +15,18 @@ class PIMAddEmplyeePage {
         this.confirmPassword = this.page.locator('input[type="password"]').nth(1)
         this.loginToggle = this.page.locator('form span');
         this.loginToggleOff = this.page.locator('div').filter({ hasText: /^Create Login Details$/ }).locator('span');
+        this.userName = this.page.locator('.oxd-input.oxd-input--focus');
+        this.passwordInput =this.page.locator('input[type="password"]').first();
+        this.confirmPasswordInput = this.page.locator('input[type="password"]').nth(1);
+        this.passMismatchError = this.page.getByText('Passwords do not match');
+        
     }
+
+    async verifyErrorToast(message) {
+        const errorToast = this.passMismatchError;
+        await expect(errorToast).toHaveText(message);
+    }
+  
     async verifyAddEmplyeePage() {
         await expect(this.assertAddEmplyee).toHaveText('Add Employee')
     }
@@ -33,12 +44,15 @@ class PIMAddEmplyeePage {
     async enterFirstName(firstName) {
         await this.firstNameInput.fill(firstName);
     }
+  
     async enterLastName(lastName) {
         await this.lastNameInput.fill(lastName);
     }
+  
     async enterMiddleName(middleName) {
         await this.middleNameInput.fill(middleName);
     }
+  
     async enterNameField(fieldPlaceholder, value) {
         const input = this.page.locator(`input[placeholder='${fieldPlaceholder}']`);
         await input.fill(value);
@@ -79,5 +93,11 @@ class PIMAddEmplyeePage {
         await expect(this.page.getByRole('heading', { name: fullname })).toBeVisible();
     }
 
+    async enterLoginDetails(username, password, confirmPassword) {
+        await this.userName.fill(username);
+        await this.passwordInput.fill(password);
+        await this.confirmPasswordInput.fill(confirmPassword);
+    }
 }
+
 module.exports = { PIMAddEmplyeePage };

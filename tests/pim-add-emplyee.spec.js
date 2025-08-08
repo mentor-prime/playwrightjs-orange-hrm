@@ -128,4 +128,14 @@ test('TC_PIM_AE_014 - Add Employee and Create Valid Login Details', async () => 
     await adminNationality.clickSave();
     await adminConfiguration.verifySuccessToast();
 });
-    
+
+test('TC_PIM_AE_015: Attempt to Create Login Details with Invalid Password Mismatch', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await adminOrganization.clickTopMenu('Add Employee');
+    await pimAddEmplyee.verifyAddEmplyeePage();
+    await pimAddEmplyee.addCustomEmployeeID('AVB', 'test', '123', '25343');
+    await adminConfiguration.toggleEnable(0);
+    await pimAddEmplyee.enterLoginDetails('hassan.Mehmood', 'Password123', 'Password321');
+    await adminNationality.clickSave();
+    await pimAddEmplyee.verifyErrorToast('Passwords do not match');
+});
