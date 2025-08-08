@@ -287,4 +287,16 @@ test('TC_ADMIN_CONFI_025: Enable/Disable a Single Module', async()=>{
     await adminOrganization.clickTopMenu('Configuration');
     await adminOrganization.selectDropDownItem('Modules');
     await adminConfiguration.toggleEnable(4)
+    await adminOrganization.clickSaveButton();
+    await adminConfiguration.verifySuccessToast();
+});
+
+test('TC_ADMIN_CONFI_026: Enable/Disable Multiple Modules', async()=>{
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Modules');
+    await adminConfiguration.toggleEnable(4)
+    await adminConfiguration.toggleEnable(5)
+    await adminOrganization.clickSaveButton();
+    await adminConfiguration.verifySuccessToast();
 });
