@@ -13,6 +13,16 @@ class PerformancePage{
     async verifyPerformancePage(){
         await expect(this.assertPerformancePage).toHaveText('Performance');
     }
+    
+    async selectDropDownItem(itemText) {
+        await this.page.click(`ul.oxd-dropdown-menu >> text="${itemText}"`);
+    }
+
+    async clickTopMenu(menuItemText) {
+        await this.page
+            .locator(`nav[role='navigation'] li:has-text("${menuItemText}")`)
+            .click();
+    }
 }
 
 module.exports = { PerformancePage }
