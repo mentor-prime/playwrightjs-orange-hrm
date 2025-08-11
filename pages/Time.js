@@ -21,7 +21,6 @@ class TimePage {
         this.viewReportButton = this.page.getByRole('listitem').filter({ hasText: 'Reports' });
         this.assertAddPage = page.locator(".oxd-text.oxd-text--h5.oxd-table-filter-title");
         this.viewButton = page.locator('form').getByRole('button', { name: 'View' });
-<<<<<<< HEAD
         this.edit = this.page.locator("button.oxd-icon-button.oxd-table-cell-action-space >> i.bi-pencil-fill").first();
         this.editName = this.page.locator("input.oxd-input.oxd-input--active", "Your text").first()
         this.deleteRecord = this.page.locator('button:has(i.bi-trash)').first();
@@ -30,7 +29,6 @@ class TimePage {
         this.ascOrder = this.page.getByRole('menu').getByText('Ascending');
         this.descOrder = this.page.getByRole('menu').getByText('Descending');
         this.projectAsc=this.page.getByRole('columnheader', { name: 'Project ' }).locator('i').first();
-=======
         this.projectName = this.page.getByRole('textbox', { name: 'Type for hints...' });
         this.addEmployeeName = this.page.getByRole('textbox', { name: 'Type for hints...' });
         this.viewButton = this.page.getByRole('button', { name: 'View' });
@@ -49,7 +47,6 @@ class TimePage {
     async clickOnViewReportsForAttendanceTotalSummaryReport() {
         await this.viewReportButton.click();
         this.customerName = page.locator('.oxd-input oxd-input--active')
->>>>>>> f241526a5ec24ba848ee90711744afc3a4783934
     }
 
     async clickTimeTab() {
@@ -192,7 +189,7 @@ class TimePage {
     async selectProjectAsendingOrder() {
         await this.projectAsc.click();
         await this.ascOrder.click();
-
+    }
     async enterCustomerName(name){
         await this.customerName.fill(name);
     }
@@ -202,7 +199,7 @@ class TimePage {
 
     }
 }
-}
+
 
 function getRandomTime(startHour = 8, endHour = 18) {
     let hour = Math.floor(Math.random() * (endHour - startHour + 1)) + startHour;
