@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage.js';
 import { PerformancePage } from '../pages/Performance.js';
+import { error } from 'console';
 
 let login;
 let performance;
@@ -15,4 +16,64 @@ test.beforeEach(async ({ page }) => {
 test('TC_PERFORMANCE_001: Verify Page Title and Header Elements', async () => {
     await performance.clickperformanceTab();
     await performance.verifyPerformancePage();
+});
+
+
+test('TC_PERFORMANCE_013 - Navigate to "KPIs" Sub-tab', async () => {
+    await performance.clickperformanceTab();
+    await performance.verifyPerformancePage();
+    await performance.clickTopMenu('Configure');
+    await performance.selectDropDownItem('KPIs');
+});
+
+test('TC_PERFORMANCE_014 -  Verify Page Title and Header Elements', async () => {
+    await performance.clickperformanceTab();
+    await performance.verifyPerformancePage();
+    await performance.clickTopMenu('Configure');
+    await performance.selectDropDownItem('KPIs');
+    await performance.verifyPageHeader('Key Performance Indicators');
+});
+
+test('TC_PERFORMANCE_015 -  Verify Main Content Area Tabs', async () => {
+    await performance.clickperformanceTab();
+    await performance.verifyPerformancePage();
+    await performance.clickTopMenu('Configure');
+    await performance.selectDropDownItem('KPIs');
+    await performance.verifyContentTabs();
+});
+
+test('TC_PERFORMANCE_016 - Verify Section Title and Add Button', async () => {
+    await performance.clickperformanceTab();
+    await performance.verifyPerformancePage();
+    await performance.clickTopMenu('Configure');
+    await performance.selectDropDownItem('KPIs');
+    await performance.verifyContentTabs();
+    await performance.verifyPageHeader('Key Performance Indicators');
+});
+
+test('TC_PERFORMANCE_017 - Search with Default Filters (No Job Title Selected)', async () => {
+    await performance.clickperformanceTab();
+    await performance.verifyPerformancePage();
+    await performance.clickTopMenu('Configure');
+    await performance.selectDropDownItem('KPIs');
+    await performance.clickSearchButton();
+});
+
+test('TC_PERFORMANCE_018 - Reset Button Functionality', async () => {
+    await performance.clickperformanceTab();
+    await performance.verifyPerformancePage();
+    await performance.clickTopMenu('Configure');
+    await performance.selectDropDownItem('KPIs');
+    await performance.clickJobDropDown('Account Assistant')
+    await performance.clickResetButton();
+});
+
+test('TC_PERFORMANCE_020: Search by Job Title (No Matching Records)', async () => {
+    await performance.clickperformanceTab();
+    await performance.verifyPerformancePage();
+    await performance.clickTopMenu('Configure');
+    await performance.selectDropDownItem('KPIs');
+    await performance.clickJobDropDown('VP - Client Services');
+    await performance.clickSearchButton();
+    await performance.verifyNoRecordsFound();
 });
