@@ -66,6 +66,11 @@ class PerformancePage {
     async assertKPIPage() {
         await expect (this.page).toHaveURL('https://opensource-demo.orangehrmlive.com/web/index.php/performance/saveKpi');
     }
+
+    async assertJobTitle() {
+        const jobTitleITmanager = this.page.getByText('IT Manager').first();
+        await expect(jobTitleITmanager).toBeVisible();
+    }
 }
 
 module.exports = { PerformancePage }
