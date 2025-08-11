@@ -13,7 +13,7 @@ let adminOrganization;
 let adminConfiguration;
 let pimReports;
 let pimEmployeeList;
-let adminEducation;
+let adminEducation
 
 test.beforeEach(async ({ page }) => {
     login = new LoginPage(page);
