@@ -21,6 +21,24 @@ class TimePage {
         this.viewReportButton = this.page.getByRole('listitem').filter({ hasText: 'Reports' });
         this.assertAddPage = page.locator(".oxd-text.oxd-text--h5.oxd-table-filter-title");
         this.viewButton = page.locator('form').getByRole('button', { name: 'View' });
+        this.projectName = this.page.getByRole('textbox', { name: 'Type for hints...' });
+        this.addEmployeeName = this.page.getByRole('textbox', { name: 'Type for hints...' });
+        this.viewButton = this.page.getByRole('button', { name: 'View' });
+        this.customerName = page.locator('.oxd-input oxd-input--active')
+        this.alreadyExistsError = this.page.getByText('Already exists', { exact: true });
+    }
+
+    async enterProjectName(name) {
+        await this.projectName.fill(name);
+    }
+
+    async enterEmployeeNameToViewReport(name) {
+        await this.employeeName.fill(name);
+    }
+
+    async clickOnViewReportsForAttendanceTotalSummaryReport() {
+        await this.viewReportButton.click();
+        this.customerName = page.locator('.oxd-input oxd-input--active')
     }
 
     async clickTimeTab() {
@@ -140,6 +158,14 @@ class TimePage {
             const recordCount = recordsText.match(/\d+/)[0];
             console.log('Records Found:', recordCount);
         }
+    }
+
+    async enterCustomerName(name){
+        await this.customerName.fill(name);
+    }
+
+    async verifyAlreadyExistsError() {
+        await expect(this.alreadyExistsError).toBeVisible();
     }
 
     async clickOnToggle(){
