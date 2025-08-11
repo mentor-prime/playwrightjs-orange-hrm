@@ -23,6 +23,24 @@ class TimePage {
         this.viewButton = page.locator('form').getByRole('button', { name: 'View' });
         this.deleteIcon = page.locator('i.oxd-icon.bi-trash');
         this.confirmDeleteButton = page.locator('button:has-text("Yes, Delete")');
+        this.projectName = this.page.getByRole('textbox', { name: 'Type for hints...' });
+        this.addEmployeeName = this.page.getByRole('textbox', { name: 'Type for hints...' });
+        this.viewButton = this.page.getByRole('button', { name: 'View' });
+        this.customerName = page.locator('.oxd-input oxd-input--active')
+        this.alreadyExistsError = this.page.getByText('Already exists', { exact: true });
+    }
+
+    async enterProjectName(name) {
+        await this.projectName.fill(name);
+    }
+
+    async enterEmployeeNameToViewReport(name) {
+        await this.employeeName.fill(name);
+    }
+
+    async clickOnViewReportsForAttendanceTotalSummaryReport() {
+        await this.viewReportButton.click();
+        this.customerName = page.locator('.oxd-input oxd-input--active')
     }
 
     async clickTimeTab() {
