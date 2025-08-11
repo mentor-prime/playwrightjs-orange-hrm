@@ -25,6 +25,9 @@ class TimePage {
         this.editName = this.page.locator("input.oxd-input.oxd-input--active", "Your text").first()
         this.deleteRecord = this.page.locator('button:has(i.bi-trash)').first();
         this.deleteError = this.page.locator('#oxd-toaster_1')
+        this.sort = this.page.getByRole('columnheader', { name: 'Customer Name ' }).locator('i').first();
+        this.ascOrder = this.page.getByRole('menu').getByText('Ascending');
+        this.descOrder = this.page.getByRole('menu').getByText('Descending');
     }
 
     async clickTimeTab() {
@@ -159,6 +162,10 @@ class TimePage {
         await expect(this.deleteError).toBeVisible();
     }
 
+    async selectCustomerAsendingOrder() {
+        await this.sort.click();
+        await this.ascOrder.click();
+    }
 }
 
 

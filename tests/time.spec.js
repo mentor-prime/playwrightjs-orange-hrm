@@ -138,3 +138,12 @@ test('TC_TIME_045: Verify Multi-Selection and Multi-Delete for Projects', async 
     await adminOrganization.selectDropDownItem("Projects");
     console.log('Multi-Selection and Multi-Delete for Projects is not available .');
 });
+
+test("TC_TIME_046: Sort Projects by Customer Name (Ascending/Descending)", async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await adminOrganization.clickTopMenu("Project Info");
+    await adminOrganization.selectDropDownItem("Projects");
+    await time.selectAsendingOrder();
+
+});
