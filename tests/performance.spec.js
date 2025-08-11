@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage.js';
 import { PerformancePage } from '../pages/Performance.js';
+import { error } from 'console';
 
 let login;
 let performance;
@@ -15,4 +16,12 @@ test.beforeEach(async ({ page }) => {
 test('TC_PERFORMANCE_001: Verify Page Title and Header Elements', async () => {
     await performance.clickperformanceTab();
     await performance.verifyPerformancePage();
+});
+
+
+test('TC_PERFORMANCE_013 - Navigate to "KPIs" Sub-tab', async () => {
+    await performance.clickperformanceTab();
+    await performance.verifyPerformancePage();
+    await performance.clickTopMenu('Configure');
+    await performance.selectDropDownItem('KPIs');
 });
