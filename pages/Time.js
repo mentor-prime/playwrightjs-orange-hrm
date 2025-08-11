@@ -29,6 +29,8 @@ class TimePage {
         this.ascOrder = this.page.getByRole('menu').getByText('Ascending');
         this.descOrder = this.page.getByRole('menu').getByText('Descending');
         this.projectAsc=this.page.getByRole('columnheader', { name: 'Project ' }).locator('i').first();
+        this.deleteIcon = page.locator('i.oxd-icon.bi-trash');
+        this.confirmDeleteButton = page.locator('button:has-text("Yes, Delete")');
         this.projectName = this.page.getByRole('textbox', { name: 'Type for hints...' });
         this.addEmployeeName = this.page.getByRole('textbox', { name: 'Type for hints...' });
         this.viewButton = this.page.getByRole('button', { name: 'View' });
@@ -196,7 +198,59 @@ class TimePage {
 
     async verifyAlreadyExistsError() {
         await expect(this.alreadyExistsError).toBeVisible();
+   }
 
+    async clickDeleteIcon(index) {
+        await this.deleteIcon.nth(index).click();
+        await this.confirmDeleteButton.click();
+    }
+
+    async selectDropDownItem(itemText) {
+        await this.page.click(`ul.oxd-dropdown-menu >> text="${itemText}"`);
+    }
+
+    async clickTopMenu(menuItemText) {
+        await this.page
+            .locator(`nav[role='navigation'] li:has-text("${menuItemText}")`)
+            .click();
+    }
+
+    async sortEmployeeById(order) {
+        await this.page.getByRole('menu').getByText(order).click();
+    }
+    async clickNameDropDown() {
+        const nameColumn = this.page.getByRole('columnheader', { name: 'Name ' }).locator('div').first();
+        await nameColumn.waitFor({ state: 'visible' });
+        await nameColumn.click();
+    }
+
+    async clickAddButton(){
+        await this.page.getByRole('button', { name: ' Add' }).click();
+
+    }
+
+    async addProjectinProjects(name,customer_name,description,project_name){
+        await this.page.getByRole('textbox').nth(1).fill(name);
+        await this.page.locator('form div').filter({ hasText: 'NameCustomer Name Add Customer' }).getByPlaceholder('Type for hints...').fill(customer_name);
+        await this.page.getByRole('textbox', { name: 'Type description here' }).fill(description);
+        await this.page.getByRole('textbox', { name: 'Type for hints...' }).nth(1).fill(project_name);
+        await this.page.getByRole('button', { name: 'Save' }).click();
+    }
+
+    async clickOnToggle(){
+        await this.page.locator('div').filter({ hasText: /^Employee can change current time when punching in\/out$/ }).locator('span').click();
+    }
+
+    async searchProject(partialName){
+        await this.page.getByRole('textbox', { name: 'Type for hints...' }).nth(1).fill(partialName);
+    }
+ 
+    async searchButon(){
+        await this.page.getByRole('button', { name: 'Search' }).click();
+    }
+
+    async searchByNameProject(CustomerName){
+        await this.page.getByRole('textbox', { name: 'Type for hints...' }).first().fill(CustomerName);
     }
 }
 
