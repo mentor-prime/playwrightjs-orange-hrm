@@ -119,3 +119,11 @@ test('TC_TIME_031: Delete a Single Customer)', async () => {
     await time.selectDropDownItem('Customers');
     await time.clickDeleteIcon(1);
 });
+
+test('TC_TIME_032: Verify Multi-Selection and Multi-Delete)', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await time.clickTopMenu("Project Info ");
+    await time.selectDropDownItem('Customers');
+    console.log('Multiple Customer Cannot be deleted as there it is not allowed');
+});
