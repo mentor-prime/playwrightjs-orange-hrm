@@ -136,3 +136,10 @@ test('TC_TIME_033: Sort Customers by Name (Ascending/Descending))', async () => 
     await time.clickNameDropDown();
     await time.clickNameDropDown('Ascending')
 });
+
+test('TC_TIME_034: Verify Navigation to Projects List)', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await time.clickTopMenu("Project Info ");
+    await time.selectDropDownItem('Projects');
+});
