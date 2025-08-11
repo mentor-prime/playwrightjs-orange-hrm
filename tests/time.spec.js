@@ -2,15 +2,18 @@ import { test, expect } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage.js';
 import { TimePage } from '../pages/Time.js';
 import { AdminOrganizationPage } from '../pages/AdminOrganization.js';
+import { PIMReportsPage } from '../pages/PIMReports.js';
 
 let login;
 let time;
 let adminOrganization;
+let pimReports;
 
 test.beforeEach(async ({ page }) => {
     login = new LoginPage(page);
     time = new TimePage(page);
     adminOrganization = new AdminOrganizationPage(page);
+    pimReports = new PIMReportsPage(page);
     await login.navigate();
     await login.verifySuccessfulllogin();
 });
@@ -117,4 +120,14 @@ test('TC_TIME_026: Verify Navigation to Customers List', async () =>{
     await time.verifyTimePage();
     await adminOrganization.clickTopMenu('Project Info');
     await adminOrganization.selectDropDownItem('Customers');
+});
+
+test('TC_TIME_027: Add New Customer with Valid Details', async ()=>{
+    await time.clickTimeTab();
+    await adminOrganization.clickTopMenu('Project Info');
+    await adminOrganization.selectDropDownItem('Customers');
+    await pimReports.clickOnAddBtn();
+    await time.enterCustomerName('Test Customer');
+    await adminOrganization.clickSaveButton()
+    await adminOrganization.verifySuccessToast();
 });
