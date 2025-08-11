@@ -4,12 +4,14 @@ import { TimePage } from '../pages/Time.js';
 import { AdminOrganizationPage } from '../pages/AdminOrganization.js';
 import { AdminConfigurationPage } from '../pages/AdminConfigurations.js';
 import { PIMReportsPage } from '../pages/PIMReports.js';
+import { PIMEmployeeListPage } from '../pages/PIMEmployeeList.js';
 
 let login;
 let time;
 let adminOrganization;
 let adminConfiguration;
 let pimReports;
+let pimEmployeeList;
 
 test.beforeEach(async ({ page }) => {
     login = new LoginPage(page);
@@ -17,6 +19,7 @@ test.beforeEach(async ({ page }) => {
     adminOrganization = new AdminOrganizationPage(page);
     adminConfiguration = new AdminConfigurationPage(page);
     pimReports = new PIMReportsPage(page);
+    pimEmployeeList = new PIMEmployeeListPage(page);
     await login.navigate();
     await login.verifySuccessfulllogin();
 });
@@ -147,5 +150,16 @@ test('TC_TIME_024: Generate Attendance Total Summary Report by Employee and Date
     await adminOrganization.selectDropDownItem('Attendance Summary');
     await adminConfiguration.verifySectionHeading('Attendance Total Summary Report');
     //await time.enterEmployeeNameToViewReport('John Doe');
+    await time.clickOnViewReportsForAttendanceTotalSummaryReport();
+});
+
+test('TC_TIME_025: Generate Attendance Total Summary Report with Multiple Filters', async () => {
+    await time.clickTimeTab();
+    await adminOrganization.clickTopMenu('Reports');
+    await adminOrganization.selectDropDownItem('Attendance Summary');
+    await adminConfiguration.verifySectionHeading('Attendance Total Summary Report');
+    //await time.enterEmployeeNameToViewReport('John Doe');
+    await pimEmployeeList.selectDropdown(0);
+    await pimEmployeeList.selectDropdownOption('Account Assistant');
     await time.clickOnViewReportsForAttendanceTotalSummaryReport();
 });
