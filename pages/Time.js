@@ -171,7 +171,6 @@ class TimePage {
         }
     }
 
-<<<<<<< HEAD
     async editButtonFunctionality() {
         await this.edit.click();
     }
@@ -193,17 +192,17 @@ class TimePage {
     async selectProjectAsendingOrder() {
         await this.projectAsc.click();
         await this.ascOrder.click();
-=======
+
     async enterCustomerName(name){
         await this.customerName.fill(name);
     }
 
     async verifyAlreadyExistsError() {
         await expect(this.alreadyExistsError).toBeVisible();
->>>>>>> f241526a5ec24ba848ee90711744afc3a4783934
+
     }
 }
-
+}
 
 function getRandomTime(startHour = 8, endHour = 18) {
     let hour = Math.floor(Math.random() * (endHour - startHour + 1)) + startHour;
