@@ -122,3 +122,11 @@ test('TC_TIME_021: Verify Navigation to Time Reports - Project Report', async ()
     await adminConfiguration.verifySectionHeading('Project Report');
 
 });
+
+test('TC_TIME_022: Generate Project Report with Project Name and Date Range', async () => {
+    await time.clickTimeTab();
+    await adminOrganization.clickTopMenu('Reports');
+    await adminOrganization.selectDropDownItem('Project Reports');
+    await adminConfiguration.verifySectionHeading('Project Report');
+    await time.enterProjectName('ACME Ltd - ACME Ltd');
+});

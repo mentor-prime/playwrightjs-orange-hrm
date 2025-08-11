@@ -21,6 +21,11 @@ class TimePage {
         this.viewReportButton = this.page.getByRole('listitem').filter({ hasText: 'Reports' });
         this.assertAddPage = page.locator(".oxd-text.oxd-text--h5.oxd-table-filter-title");
         this.viewButton = page.locator('form').getByRole('button', { name: 'View' });
+        this.projectName = this.page.getByRole('textbox', { name: 'Type for hints...' });
+    }
+
+    async enterProjectName(name) {
+        await this.projectName.fill(name);
     }
 
     async clickTimeTab() {
