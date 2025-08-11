@@ -77,3 +77,12 @@ test('TC_PERFORMANCE_020: Search by Job Title (No Matching Records)', async () =
     await performance.clickSearchButton();
     await performance.verifyNoRecordsFound();
 });
+
+test('TC_PERFORMANCE_021: Click Add Button', async () => {
+        await performance.clickperformanceTab();
+    await performance.verifyPerformancePage();
+    await performance.clickTopMenu('Configure');
+    await performance.selectDropDownItem('KPIs');
+    await performance.clickAddButton();
+    await performance.assertKPIPage();
+});
