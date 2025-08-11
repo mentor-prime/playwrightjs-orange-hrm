@@ -111,3 +111,13 @@ test('TC_TIME_004: Navigate to "My Timesheets"', async () => {
     await time.verifyTimePage();
     await time.myTimesheetNavigation();
 });
+
+test('TC_TIME_043: Edit Existing Project Details', async () => {    
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await adminOrganization.clickTopMenu("Project Info");
+    await adminOrganization.selectDropDownItem("Projects");
+    await time.editButtonFunctionality();
+    await time.editNameFunctionality("New Project Name");
+    await adminOrganization.clickSaveButton();
+});

@@ -21,6 +21,8 @@ class TimePage {
         this.viewReportButton = this.page.getByRole('listitem').filter({ hasText: 'Reports' });
         this.assertAddPage = page.locator(".oxd-text.oxd-text--h5.oxd-table-filter-title");
         this.viewButton = page.locator('form').getByRole('button', { name: 'View' });
+        this.edit=this.page.locator("button.oxd-icon-button.oxd-table-cell-action-space >> i.bi-pencil-fill").first();
+        this.editName = this.page.locator("input.oxd-input.oxd-input--active", "Your text").first()
     }
 
     async clickTimeTab() {
@@ -141,7 +143,17 @@ class TimePage {
             console.log('Records Found:', recordCount);
         }
     }
+
+    async editButtonFunctionality() {
+        await this.edit.click();
+    }
+    async editNameFunctionality(name) {
+        await this.editName.fill(name);
+
+    }
+
 }
+
 
 function getRandomTime(startHour = 8, endHour = 18) {
     let hour = Math.floor(Math.random() * (endHour - startHour + 1)) + startHour;
