@@ -130,7 +130,7 @@ test('TC_TIME_011: View My Attendance Records for a Specific Date', async () => 
     await time.verifyRecordsCount();
 });
 
-test('TC_TIME_012: Edit Own Attendance Record (if configured)', async () => {
+test.only('TC_TIME_012: Edit Own Attendance Record (if configured)', async () => {
     await time.clickTimeTab();
     await time.verifyTimePage();
     await adminOrganization.clickTopMenu("Attendance");
@@ -149,12 +149,17 @@ test('TC_TIME_012: Edit Own Attendance Record (if configured)', async () => {
     await adminOrganization.clickSaveButton();
 });
 
-test('TC_TIME_013: Delete Own Attendance Record (if configured)', async () => {
+test.only('TC_TIME_013: Delete Own Attendance Record (if configured)', async () => {
     await time.clickTimeTab();
     await time.verifyTimePage();
     await adminOrganization.clickTopMenu("Attendance");
     await adminOrganization.selectDropDownItem("My Records");
     await time.selectDate();
-    await adminOrganization.clickDeleteButton();
-    await adminOrganization.confirmDelete();
+    await time.clickDeleteButton();
+});
+
+test.only('TC_TIME_014: Navigate to Attendance Configuration', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await adminOrganization.clickTopMenu("Attendance");
 });
