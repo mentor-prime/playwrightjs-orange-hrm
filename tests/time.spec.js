@@ -115,17 +115,36 @@ test('TC_TIME_004: Navigate to "My Timesheets"', async () => {
 test('TC_TIME_010: Navigate to "My Attendance Records"', async () => {
     await time.clickTimeTab();
     await time.verifyTimePage();
-    await time.clickTopMenu("Attendance");
-    await time.selectDropDownItem("My Records");
+    await adminOrganization.clickTopMenu("Attendance");
+    await adminOrganization.selectDropDownItem("My Records");
     await time.verifyPageTitle("My Attendance Records");
 });
 
 test('TC_TIME_011: View My Attendance Records for a Specific Date', async () => {
     await time.clickTimeTab();
     await time.verifyTimePage();
-    await time.clickTopMenu("Attendance");
-    await time.selectDropDownItem("My Records");
+    await adminOrganization.clickTopMenu("Attendance");
+    await adminOrganization.selectDropDownItem("My Records");
     await time.selectDate();
     await time.clickViewButton();
     await time.verifyRecordsCount();
+});
+
+test('TC_TIME_012: Edit Own Attendance Record (if configured)', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await adminOrganization.clickTopMenu("Attendance");
+    await adminOrganization.selectDropDownItem("Punch In/Out");
+    await time.selectDate();
+    await time.punchIn('Check in'); 
+    await time.punchOut('Check out');
+    await adminOrganization.selectDropDownItem("My Records");
+    await time.selectDate();
+    await time.clickViewButton();
+    await time.verifyRecordsCount();
+    await time.clickEditButton();
+    await time.projectInputField("I");
+    await time.clickActivityDropDown();
+    await time.selectOption("HR Audit");
+    await adminOrganization.clickSaveButton();
 });

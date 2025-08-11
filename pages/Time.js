@@ -141,15 +141,6 @@ class TimePage {
             console.log('Records Found:', recordCount);
         }
     }
-
-    async clickTopMenu(menuItemText) {
-        await this.page
-            .locator(`nav[role='navigation'] li:has-text("${menuItemText}")`).click();
-    }
-
-    async selectDropDownItem(itemText) {
-        await this.page.click(`ul.oxd-dropdown-menu >> text="${itemText}"`);
-    }
 }
 
 function getRandomTime(startHour = 8, endHour = 18) {
