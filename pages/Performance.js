@@ -1,4 +1,5 @@
 const { expect } = require('@playwright/test');
+const { title } = require('process');
 
 class PerformancePage{
     constructor(page) {
@@ -13,7 +14,7 @@ class PerformancePage{
     async verifyPerformancePage(){
         await expect(this.assertPerformancePage).toHaveText('Performance');
     }
-    
+
     async selectDropDownItem(itemText) {
         await this.page.click(`ul.oxd-dropdown-menu >> text="${itemText}"`);
     }
@@ -22,6 +23,10 @@ class PerformancePage{
         await this.page
             .locator(`nav[role='navigation'] li:has-text("${menuItemText}")`)
             .click();
+    }
+
+    async verifyPageHeader(title){
+        await this.page.getByRole('heading', { name: title });
     }
 }
 

@@ -25,3 +25,11 @@ test('TC_PERFORMANCE_013 - Navigate to "KPIs" Sub-tab', async () => {
     await performance.clickTopMenu('Configure');
     await performance.selectDropDownItem('KPIs');
 });
+
+test('TC_PERFORMANCE_014 -  Verify Page Title and Header Elements', async () => {
+    await performance.clickperformanceTab();
+    await performance.verifyPerformancePage();
+    await performance.clickTopMenu('Configure');
+    await performance.selectDropDownItem('KPIs');
+    await performance.verifyPageHeader('Key Performance Indicators');
+});
