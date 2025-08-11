@@ -33,6 +33,7 @@ class PerformancePage {
         await expect(this.page.getByText('Manage Reviews')).toBeVisible();
         await expect(this.page.getByRole('link', { name: 'My Trackers' })).toBeVisible();
         await expect(this.page.getByRole('link', { name: 'Employee Trackers' })).toBeVisible();
+        await expect(this.page.getByRole('button', { name: ' Add' })).toBeVisible();
     }
 
 }

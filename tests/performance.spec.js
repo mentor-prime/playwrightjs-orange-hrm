@@ -41,3 +41,13 @@ test('TC_PERFORMANCE_015 -  Verify Main Content Area Tabs', async () => {
     await performance.selectDropDownItem('KPIs');
     await performance.verifyContentTabs();
 });
+
+test('TC_PERFORMANCE_016 - Verify Section Title and Add Button', async () => {
+    await performance.clickperformanceTab();
+    await performance.verifyPerformancePage();
+    await performance.clickTopMenu('Configure');
+    await performance.selectDropDownItem('KPIs');
+    await performance.verifyContentTabs();
+    await performance.verifyPageHeader('Key Performance Indicators');
+
+});
