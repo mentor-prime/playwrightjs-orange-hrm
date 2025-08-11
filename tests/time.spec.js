@@ -130,3 +130,10 @@ test('TC_TIME_022: Generate Project Report with Project Name and Date Range', as
     await adminConfiguration.verifySectionHeading('Project Report');
     await time.enterProjectName('ACME Ltd - ACME Ltd');
 });
+
+test('TC_TIME_023: Verify Navigation to Time Reports - Attendance Total Summary Report', async () => {
+    await time.clickTimeTab();
+    await adminOrganization.clickTopMenu('Reports');
+    await adminOrganization.selectDropDownItem('Attendance Summary');
+    await adminConfiguration.verifySectionHeading('Attendance Total Summary Report');
+});
