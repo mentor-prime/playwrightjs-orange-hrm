@@ -21,8 +21,10 @@ class TimePage {
         this.viewReportButton = this.page.getByRole('listitem').filter({ hasText: 'Reports' });
         this.assertAddPage = page.locator(".oxd-text.oxd-text--h5.oxd-table-filter-title");
         this.viewButton = page.locator('form').getByRole('button', { name: 'View' });
-        this.edit=this.page.locator("button.oxd-icon-button.oxd-table-cell-action-space >> i.bi-pencil-fill").first();
+        this.edit = this.page.locator("button.oxd-icon-button.oxd-table-cell-action-space >> i.bi-pencil-fill").first();
         this.editName = this.page.locator("input.oxd-input.oxd-input--active", "Your text").first()
+        this.deleteRecord = this.page.locator('button:has(i.bi-trash)').first();
+        this.deleteError = this.page.locator('#oxd-toaster_1')
     }
 
     async clickTimeTab() {
@@ -32,19 +34,19 @@ class TimePage {
         await expect(this.assertTimePage).toHaveText('Timesheets');
     }
 
-    async searchEmployee(name){
+    async searchEmployee(name) {
         await this.page.getByRole('textbox', { name: 'Type for hints...' }).fill(name)
     }
 
-    async clickViewButton(){
+    async clickViewButton() {
         await this.page.locator('form').getByRole('button', { name: 'View' }).click();
     }
 
-    async clickOnViewReports(){
+    async clickOnViewReports() {
         await this.page.getByRole('row', { name: 'manda akhil user 2023-16-01' }).getByRole('button').click();
     }
 
-    async myTimesheetNavigation(){
+    async myTimesheetNavigation() {
         await this.page.getByRole('listitem').filter({ hasText: 'Timesheets' }).click();
         await this.page.getByRole('listitem').filter({ hasText: /^My Timesheets$/ }).click();
     }
@@ -104,16 +106,16 @@ class TimePage {
     async verifyErrorMessage(expectedMessage) {
         await expect(this.errormsg).toHaveText(expectedMessage);
     }
-    
-    async assertEmployeeReportPage(){
-      await expect (this.page).toHaveURL(/.*employeeReport/);
+
+    async assertEmployeeReportPage() {
+        await expect(this.page).toHaveURL(/.*employeeReport/);
     }
 
     async addEmployeeName(name) {
         await this.employeeName.fill(name);
         await this.page.getByText(name).click();
     }
-    
+
     async verifyStatus() {
         const status = await this.page.getByText('Status: Not Submitted').textContent();
         console.log('Current Status:', status);
@@ -128,7 +130,7 @@ class TimePage {
         await this.page.getByText('Rahul Das').first().click();
     }
 
-    async clickViewButton(){
+    async clickViewButton() {
         await this.viewButton.click();
     }
 
@@ -150,6 +152,11 @@ class TimePage {
     async editNameFunctionality(name) {
         await this.editName.fill(name);
 
+    }
+
+    async deleteRecordFunctionality() {
+        await this.deleteRecord.click();
+        await expect(this.deleteError).toBeVisible();
     }
 
 }

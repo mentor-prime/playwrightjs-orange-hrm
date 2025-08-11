@@ -121,3 +121,12 @@ test('TC_TIME_043: Edit Existing Project Details', async () => {
     await time.editNameFunctionality("New Project Name");
     await adminOrganization.clickSaveButton();
 });
+
+test('TC_TIME_044: Delete a Single Project', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await adminOrganization.clickTopMenu("Project Info");
+    await adminOrganization.selectDropDownItem("Projects");
+    await time.deleteRecordFunctionality();
+    
+});
