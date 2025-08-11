@@ -95,4 +95,4 @@ test('TC_PERFORMANCE_022: Verify Results Table Columns', async () => {
     await performance.clickJobDropDown('VP - Client Services');
     await performance.clickSearchButton();
     await performance.assertJobTitle()
-});;
+});
