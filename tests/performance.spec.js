@@ -79,7 +79,7 @@ test('TC_PERFORMANCE_020: Search by Job Title (No Matching Records)', async () =
 });
 
 test('TC_PERFORMANCE_021: Click Add Button', async () => {
-        await performance.clickperformanceTab();
+    await performance.clickperformanceTab();
     await performance.verifyPerformancePage();
     await performance.clickTopMenu('Configure');
     await performance.selectDropDownItem('KPIs');
