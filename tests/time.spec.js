@@ -112,7 +112,7 @@ test('TC_TIME_004: Navigate to "My Timesheets"', async () => {
     await time.myTimesheetNavigation();
 });
 
-test('TC_TIME_031: Delete a Single Customer)', async () => {
+test('TC_TIME_031: Delete a Single Customer', async () => {
     await time.clickTimeTab();
     await time.verifyTimePage();
     await time.clickTopMenu("Project Info ");
@@ -120,7 +120,7 @@ test('TC_TIME_031: Delete a Single Customer)', async () => {
     await time.clickDeleteIcon(1);
 });
 
-test('TC_TIME_032: Verify Multi-Selection and Multi-Delete)', async () => {
+test('TC_TIME_032: Verify Multi-Selection and Multi-Delete', async () => {
     await time.clickTimeTab();
     await time.verifyTimePage();
     await time.clickTopMenu("Project Info ");
@@ -128,7 +128,7 @@ test('TC_TIME_032: Verify Multi-Selection and Multi-Delete)', async () => {
     console.log('Multiple Customer Cannot be deleted as there it is not allowed');
 });
 
-test('TC_TIME_033: Sort Customers by Name (Ascending/Descending))', async () => {
+test('TC_TIME_033: Sort Customers by Name (Ascending/Descending)', async () => {
     await time.clickTimeTab();
     await time.verifyTimePage();
     await time.clickTopMenu("Project Info ");
@@ -137,9 +137,18 @@ test('TC_TIME_033: Sort Customers by Name (Ascending/Descending))', async () => 
     await time.clickNameDropDown('Ascending')
 });
 
-test('TC_TIME_034: Verify Navigation to Projects List)', async () => {
+test('TC_TIME_034: Verify Navigation to Projects List', async () => {
     await time.clickTimeTab();
     await time.verifyTimePage();
     await time.clickTopMenu("Project Info ");
     await time.selectDropDownItem('Projects');
+});
+
+test('TC_TIME_035: Add New Project with Valid Details', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await time.clickTopMenu("Project Info ");
+    await time.selectDropDownItem('Projects');
+    await time.clickAddButton();
+    await time.addProjectinProjects('John',"Project1",'This is my project','123');
 });

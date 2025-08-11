@@ -167,6 +167,19 @@ class TimePage {
         await nameColumn.waitFor({ state: 'visible' });
         await nameColumn.click();
     }
+
+    async clickAddButton(){
+        await this.page.getByRole('button', { name: ' Add' }).click();
+
+    }
+
+    async addProjectinProjects(name,customer_name,description,project_name){
+        await this.page.getByRole('textbox').nth(1).fill(name);
+        await this.page.locator('form div').filter({ hasText: 'NameCustomer Name Add Customer' }).getByPlaceholder('Type for hints...').fill(customer_name);
+        await this.page.getByRole('textbox', { name: 'Type description here' }).fill(description);
+        await this.page.getByRole('textbox', { name: 'Type for hints...' }).nth(1).fill(project_name);
+        await this.page.getByRole('button', { name: 'Save' }).click();
+    }
 }
 
 function getRandomTime(startHour = 8, endHour = 18) {
