@@ -124,6 +124,64 @@ test('TC_TIME_004: Navigate to "My Timesheets"', async () => {
     await time.myTimesheetNavigation();
 });
 
+test('TC_TIME_010: Navigate to "My Attendance Records"', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await adminOrganization.clickTopMenu("Attendance");
+    await adminOrganization.selectDropDownItem("My Records");
+    await time.verifyPageTitle("My Attendance Records");
+});
+
+test('TC_TIME_011: View My Attendance Records for a Specific Date', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await adminOrganization.clickTopMenu("Attendance");
+    await adminOrganization.selectDropDownItem("My Records");
+    await time.selectDate();
+    await time.clickViewButton();
+    await time.verifyRecordsCount();
+});
+
+test('TC_TIME_012: Edit Own Attendance Record (if configured)', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await adminOrganization.clickTopMenu("Attendance");
+    await adminOrganization.selectDropDownItem("Punch In/Out");
+    await time.selectDate();
+    await time.punchIn('Check in'); 
+    await time.punchOut('Check out');
+    await adminOrganization.selectDropDownItem("My Records");
+    await time.selectDate();
+    await time.clickViewButton();
+    await time.verifyRecordsCount();
+    await time.clickEditButton();
+    await time.projectInputField("I");
+    await time.clickActivityDropDown();
+    await time.selectOption("HR Audit");
+    await adminOrganization.clickSaveButton();
+});
+
+test('TC_TIME_013: Delete Own Attendance Record (if configured)', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await adminOrganization.clickTopMenu("Attendance");
+    await adminOrganization.selectDropDownItem("My Records");
+    await time.clickDeleteIcon(1);
+});
+
+test('TC_TIME_014: Navigate to Attendance Configuration', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await adminOrganization.clickTopMenu("Attendance");
+});
+
+test('TC_TIME_015: Toggle Attendance Configuration Options', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await adminOrganization.clickTopMenu("Attendance");
+    await adminOrganization.selectDropDownItem("Configuration");
+    await time.clickOnToggle();
+});
 
 test('TC_TIME_021: Verify Navigation to Time Reports - Project Report', async () => {
     await time.clickTimeTab();
@@ -214,6 +272,22 @@ test('TC_TIME_030: Edit Existing Customer Details', async ()=>{
     await adminOrganization.verifySuccessToast();
 });
 
+test('TC_TIME_036: Attempt to Add Project with Missing Required Fields', async () => {
+    await time.clickTimeTab();
+    await adminOrganization.clickTopMenu("Project Info ");
+    await adminOrganization.selectDropDownItem('Projects');
+    await time.searchProject('Global');
+    await time.searchButon();
+});
+
+test('TC_TIME_037: Search Projects by Customer Name (Partial)', async () => {
+    await time.clickTimeTab();
+    await adminOrganization.clickTopMenu("Project Info ");
+    await adminOrganization.selectDropDownItem('Projects');
+    await time.searchByNameProject('Apache');
+    await time.searchButon();
+});
+  
 test('TC_TIME_031: Delete a Single Customer', async () => {
     await time.clickTimeTab();
     await time.verifyTimePage();
