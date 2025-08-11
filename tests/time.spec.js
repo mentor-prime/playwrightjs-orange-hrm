@@ -2,15 +2,18 @@ import { test, expect } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage.js';
 import { TimePage } from '../pages/Time.js';
 import { AdminOrganizationPage } from '../pages/AdminOrganization.js';
+import { AdminConfigurationPage } from '../pages/AdminConfigurations.js';
 
 let login;
 let time;
 let adminOrganization;
+let adminConfiguration;
 
 test.beforeEach(async ({ page }) => {
     login = new LoginPage(page);
     time = new TimePage(page);
     adminOrganization = new AdminOrganizationPage(page);
+    adminConfiguration = new AdminConfigurationPage(page);
     await login.navigate();
     await login.verifySuccessfulllogin();
 });
@@ -110,4 +113,12 @@ test('TC_TIME_004: Navigate to "My Timesheets"', async () => {
     await time.clickTimeTab();
     await time.verifyTimePage();
     await time.myTimesheetNavigation();
+});
+
+test('TC_TIME_021: Verify Navigation to Time Reports - Project Report', async () => {
+    await time.clickTimeTab();
+    await adminOrganization.clickTopMenu('Reports');
+    await adminOrganization.selectDropDownItem('Project Reports');
+    await adminConfiguration.verifySectionHeading('Project Report');
+
 });
