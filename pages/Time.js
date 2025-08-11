@@ -21,6 +21,14 @@ class TimePage {
         this.viewReportButton = this.page.getByRole('listitem').filter({ hasText: 'Reports' });
         this.assertAddPage = page.locator(".oxd-text.oxd-text--h5.oxd-table-filter-title");
         this.viewButton = page.locator('form').getByRole('button', { name: 'View' });
+        this.edit = this.page.locator("button.oxd-icon-button.oxd-table-cell-action-space >> i.bi-pencil-fill").first();
+        this.editName = this.page.locator("input.oxd-input.oxd-input--active", "Your text").first()
+        this.deleteRecord = this.page.locator('button:has(i.bi-trash)').first();
+        this.deleteError = this.page.locator('#oxd-toaster_1')
+        this.sort = this.page.getByRole('columnheader', { name: 'Customer Name ' }).locator('i').first();
+        this.ascOrder = this.page.getByRole('menu').getByText('Ascending');
+        this.descOrder = this.page.getByRole('menu').getByText('Descending');
+        this.projectAsc=this.page.getByRole('columnheader', { name: 'Project ' }).locator('i').first();
         this.deleteIcon = page.locator('i.oxd-icon.bi-trash');
         this.confirmDeleteButton = page.locator('button:has-text("Yes, Delete")');
         this.projectName = this.page.getByRole('textbox', { name: 'Type for hints...' });
@@ -162,6 +170,36 @@ class TimePage {
         }
     }
 
+    async editButtonFunctionality() {
+        await this.edit.click();
+    }
+    async editNameFunctionality(name) {
+        await this.editName.fill(name);
+
+    }
+
+    async deleteRecordFunctionality() {
+        await this.deleteRecord.click();
+        await expect(this.deleteError).toBeVisible();
+    }
+
+    async selectCustomerAsendingOrder() {
+        await this.sort.click();
+        await this.ascOrder.click();
+    }
+
+    async selectProjectAsendingOrder() {
+        await this.projectAsc.click();
+        await this.ascOrder.click();
+    }
+    async enterCustomerName(name){
+        await this.customerName.fill(name);
+    }
+
+    async verifyAlreadyExistsError() {
+        await expect(this.alreadyExistsError).toBeVisible();
+   }
+
     async clickDeleteIcon(index) {
         await this.deleteIcon.nth(index).click();
         await this.confirmDeleteButton.click();
@@ -215,6 +253,7 @@ class TimePage {
         await this.page.getByRole('textbox', { name: 'Type for hints...' }).first().fill(CustomerName);
     }
 }
+
 
 function getRandomTime(startHour = 8, endHour = 18) {
     let hour = Math.floor(Math.random() * (endHour - startHour + 1)) + startHour;
