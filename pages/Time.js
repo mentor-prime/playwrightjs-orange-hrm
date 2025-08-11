@@ -141,6 +141,10 @@ class TimePage {
             console.log('Records Found:', recordCount);
         }
     }
+
+    async clickOnToggle(){
+        await this.page.locator('div').filter({ hasText: /^Employee can change current time when punching in\/out$/ }).locator('span').click();
+    }
 }
 
 function getRandomTime(startHour = 8, endHour = 18) {

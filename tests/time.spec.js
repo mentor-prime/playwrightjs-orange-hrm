@@ -130,7 +130,7 @@ test('TC_TIME_011: View My Attendance Records for a Specific Date', async () => 
     await time.verifyRecordsCount();
 });
 
-test.only('TC_TIME_012: Edit Own Attendance Record (if configured)', async () => {
+test('TC_TIME_012: Edit Own Attendance Record (if configured)', async () => {
     await time.clickTimeTab();
     await time.verifyTimePage();
     await adminOrganization.clickTopMenu("Attendance");
@@ -149,7 +149,7 @@ test.only('TC_TIME_012: Edit Own Attendance Record (if configured)', async () =>
     await adminOrganization.clickSaveButton();
 });
 
-test.only('TC_TIME_013: Delete Own Attendance Record (if configured)', async () => {
+test('TC_TIME_013: Delete Own Attendance Record (if configured)', async () => {
     await time.clickTimeTab();
     await time.verifyTimePage();
     await adminOrganization.clickTopMenu("Attendance");
@@ -158,8 +158,16 @@ test.only('TC_TIME_013: Delete Own Attendance Record (if configured)', async () 
     await time.clickDeleteButton();
 });
 
-test.only('TC_TIME_014: Navigate to Attendance Configuration', async () => {
+test('TC_TIME_014: Navigate to Attendance Configuration', async () => {
     await time.clickTimeTab();
     await time.verifyTimePage();
     await adminOrganization.clickTopMenu("Attendance");
+});
+
+test('TC_TIME_015: Toggle Attendance Configuration Options', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await time.clickTopMenu("Attendance");
+    await time.selectDropDownItem("Configuration");
+    await time.clickOnToggle();
 });
