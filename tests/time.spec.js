@@ -192,3 +192,13 @@ test('TC_TIME_028:Attempt to Add Customer with Missing Required Name', async ()=
     await pimReports.clickOnAddBtn();
     await adminOrganization.clickSaveButton()
 });
+
+test('TC_TIME_029: Attempt to Add Duplicate Customer Name (if names must be unique)', async ()=>{
+    await time.clickTimeTab();
+    await adminOrganization.clickTopMenu('Project Info');
+    await adminOrganization.selectDropDownItem('Customers');
+    await pimReports.clickOnAddBtn();
+    await time.enterCustomerName('Test Customer');
+    await adminOrganization.clickSaveButton()
+    await time.verifyAlreadyExistsError();
+});

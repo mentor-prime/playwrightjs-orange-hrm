@@ -25,6 +25,7 @@ class TimePage {
         this.addEmployeeName = this.page.getByRole('textbox', { name: 'Type for hints...' });
         this.viewButton = this.page.getByRole('button', { name: 'View' });
         this.customerName = page.locator('.oxd-input oxd-input--active')
+        this.alreadyExistsError = this.page.getByText('Already exists', { exact: true });
     }
 
     async enterProjectName(name) {
@@ -161,6 +162,10 @@ class TimePage {
 
     async enterCustomerName(name){
         await this.customerName.fill(name);
+    }
+
+    async verifyAlreadyExistsError() {
+        await expect(this.alreadyExistsError).toBeVisible();
     }
 }
 
