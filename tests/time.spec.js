@@ -5,6 +5,7 @@ import { AdminOrganizationPage } from '../pages/AdminOrganization.js';
 import { AdminConfigurationPage } from '../pages/AdminConfigurations.js';
 import { PIMReportsPage } from '../pages/PIMReports.js';
 import { PIMEmployeeListPage } from '../pages/PIMEmployeeList.js';
+import { AdminNationalityPage } from '../pages/AdminNationality.js';
 
 let login;
 let time;
@@ -12,6 +13,7 @@ let adminOrganization;
 let adminConfiguration;
 let pimReports;
 let pimEmployeeList;
+let adminNationality;
 
 test.beforeEach(async ({ page }) => {
     login = new LoginPage(page);
@@ -20,6 +22,7 @@ test.beforeEach(async ({ page }) => {
     adminConfiguration = new AdminConfigurationPage(page);
     pimReports = new PIMReportsPage(page);
     pimEmployeeList = new PIMEmployeeListPage(page);
+    adminNationality
     await login.navigate();
     await login.verifySuccessfulllogin();
 });
@@ -180,4 +183,12 @@ test('TC_TIME_027: Add New Customer with Valid Details', async ()=>{
     await time.enterCustomerName('Test Customer');
     await adminOrganization.clickSaveButton()
     await adminOrganization.verifySuccessToast();
+});
+
+test('TC_TIME_028:Attempt to Add Customer with Missing Required Name', async ()=>{
+    await time.clickTimeTab();
+    await adminOrganization.clickTopMenu('Project Info');
+    await adminOrganization.selectDropDownItem('Customers');
+    await pimReports.clickOnAddBtn();
+    await adminOrganization.clickSaveButton()
 });
