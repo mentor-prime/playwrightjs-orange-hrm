@@ -155,7 +155,7 @@ test('TC_TIME_013: Delete Own Attendance Record (if configured)', async () => {
     await adminOrganization.clickTopMenu("Attendance");
     await adminOrganization.selectDropDownItem("My Records");
     await time.selectDate();
-    await time.clickDeleteButton();
+    await time.clickDeleteIcon(1);
 });
 
 test('TC_TIME_014: Navigate to Attendance Configuration', async () => {
@@ -167,7 +167,15 @@ test('TC_TIME_014: Navigate to Attendance Configuration', async () => {
 test('TC_TIME_015: Toggle Attendance Configuration Options', async () => {
     await time.clickTimeTab();
     await time.verifyTimePage();
-    await time.clickTopMenu("Attendance");
-    await time.selectDropDownItem("Configuration");
+    await adminOrganization.clickTopMenu("Attendance");
+    await adminOrganization.selectDropDownItem("Configuration");
     await time.clickOnToggle();
+});
+
+test('TC_TIME_036: Attempt to Add Project with Missing Required Fields', async () => {
+    await time.clickTimeTab();
+    await adminOrganization.clickTopMenu("Project Info ");
+    await adminOrganization.selectDropDownItem('Projects');
+    await time.searchProject('Global');
+    await time.searchButon();
 });

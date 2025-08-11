@@ -145,6 +145,14 @@ class TimePage {
     async clickOnToggle(){
         await this.page.locator('div').filter({ hasText: /^Employee can change current time when punching in\/out$/ }).locator('span').click();
     }
+
+    async searchProject(partialName){
+        await this.page.getByRole('textbox', { name: 'Type for hints...' }).nth(1).fill(partialName);
+    }
+ 
+    async searchButon(){
+        await this.page.getByRole('button', { name: 'Search' }).click();
+    }
 }
 
 function getRandomTime(startHour = 8, endHour = 18) {
