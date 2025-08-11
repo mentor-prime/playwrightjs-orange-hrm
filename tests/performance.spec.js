@@ -15,4 +15,5 @@ test.beforeEach(async ({ page }) => {
 test('TC_PERFORMANCE_001: Verify Page Title and Header Elements', async () => {
     await performance.clickperformanceTab();
     await performance.verifyPerformancePage();
-});
+})
+
