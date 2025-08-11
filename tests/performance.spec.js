@@ -59,3 +59,12 @@ test('TC_PERFORMANCE_017 - Search with Default Filters (No Job Title Selected)',
     await performance.clickSearchButton();
 });
 
+test('TC_PERFORMANCE_018 - Reset Button Functionality', async () => {
+    await performance.clickperformanceTab();
+    await performance.verifyPerformancePage();
+    await performance.clickTopMenu('Configure');
+    await performance.selectDropDownItem('KPIs');
+    await performance.clickJobDropDown('Account Assistant')
+    await performance.clickResetButton();
+});
+
