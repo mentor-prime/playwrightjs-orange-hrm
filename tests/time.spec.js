@@ -148,3 +148,13 @@ test('TC_TIME_012: Edit Own Attendance Record (if configured)', async () => {
     await time.selectOption("HR Audit");
     await adminOrganization.clickSaveButton();
 });
+
+test('TC_TIME_013: Delete Own Attendance Record (if configured)', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await adminOrganization.clickTopMenu("Attendance");
+    await adminOrganization.selectDropDownItem("My Records");
+    await time.selectDate();
+    await adminOrganization.clickDeleteButton();
+    await adminOrganization.confirmDelete();
+});
