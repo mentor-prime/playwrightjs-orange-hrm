@@ -32,19 +32,19 @@ class TimePage {
         await expect(this.assertTimePage).toHaveText('Timesheets');
     }
 
-    async searchEmployee(name){
+    async searchEmployee(name) {
         await this.page.getByRole('textbox', { name: 'Type for hints...' }).fill(name)
     }
 
-    async clickViewButton(){
+    async clickViewButton() {
         await this.page.locator('form').getByRole('button', { name: 'View' }).click();
     }
 
-    async clickOnViewReports(){
+    async clickOnViewReports() {
         await this.page.getByRole('row', { name: 'manda akhil user 2023-16-01' }).getByRole('button').click();
     }
 
-    async myTimesheetNavigation(){
+    async myTimesheetNavigation() {
         await this.page.getByRole('listitem').filter({ hasText: 'Timesheets' }).click();
         await this.page.getByRole('listitem').filter({ hasText: /^My Timesheets$/ }).click();
     }
@@ -104,16 +104,16 @@ class TimePage {
     async verifyErrorMessage(expectedMessage) {
         await expect(this.errormsg).toHaveText(expectedMessage);
     }
-    
-    async assertEmployeeReportPage(){
-      await expect (this.page).toHaveURL(/.*employeeReport/);
+
+    async assertEmployeeReportPage() {
+        await expect(this.page).toHaveURL(/.*employeeReport/);
     }
 
     async addEmployeeName(name) {
         await this.employeeName.fill(name);
         await this.page.getByText(name).click();
     }
-    
+
     async verifyStatus() {
         const status = await this.page.getByText('Status: Not Submitted').textContent();
         console.log('Current Status:', status);
@@ -128,7 +128,7 @@ class TimePage {
         await this.page.getByText('Rahul Das').first().click();
     }
 
-    async clickViewButton(){
+    async clickViewButton() {
         await this.viewButton.click();
     }
 
@@ -157,6 +157,15 @@ class TimePage {
         await this.page
             .locator(`nav[role='navigation'] li:has-text("${menuItemText}")`)
             .click();
+    }
+
+    async sortEmployeeById(order) {
+        await this.page.getByRole('menu').getByText(order).click();
+    }
+    async clickNameDropDown() {
+        const nameColumn = this.page.getByRole('columnheader', { name: 'Name ' }).locator('div').first();
+        await nameColumn.waitFor({ state: 'visible' });
+        await nameColumn.click();
     }
 }
 
