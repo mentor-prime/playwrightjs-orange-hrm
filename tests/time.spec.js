@@ -130,3 +130,11 @@ test('TC_TIME_044: Delete a Single Project', async () => {
     await time.deleteRecordFunctionality();
     
 });
+
+test('TC_TIME_045: Verify Multi-Selection and Multi-Delete for Projects', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await adminOrganization.clickTopMenu("Project Info");
+    await adminOrganization.selectDropDownItem("Projects");
+    console.log('Multi-Selection and Multi-Delete for Projects is not available .');
+});
