@@ -21,6 +21,8 @@ class TimePage {
         this.viewReportButton = this.page.getByRole('listitem').filter({ hasText: 'Reports' });
         this.assertAddPage = page.locator(".oxd-text.oxd-text--h5.oxd-table-filter-title");
         this.viewButton = page.locator('form').getByRole('button', { name: 'View' });
+        this.deleteIcon = page.locator('i.oxd-icon.bi-trash');
+        this.confirmDeleteButton = page.locator('button:has-text("Yes, Delete")');
     }
 
     async clickTimeTab() {
@@ -140,6 +142,21 @@ class TimePage {
             const recordCount = recordsText.match(/\d+/)[0];
             console.log('Records Found:', recordCount);
         }
+    }
+
+    async clickDeleteIcon(index) {
+        await this.deleteIcon.nth(index).click();
+        await this.confirmDeleteButton.click();
+    }
+
+    async selectDropDownItem(itemText) {
+        await this.page.click(`ul.oxd-dropdown-menu >> text="${itemText}"`);
+    }
+
+    async clickTopMenu(menuItemText) {
+        await this.page
+            .locator(`nav[role='navigation'] li:has-text("${menuItemText}")`)
+            .click();
     }
 }
 

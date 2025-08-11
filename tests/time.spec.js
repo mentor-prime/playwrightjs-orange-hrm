@@ -111,3 +111,11 @@ test('TC_TIME_004: Navigate to "My Timesheets"', async () => {
     await time.verifyTimePage();
     await time.myTimesheetNavigation();
 });
+
+test('TC_TIME_031: Delete a Single Customer)', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await time.clickTopMenu("Project Info ");
+    await time.selectDropDownItem('Customers');
+    await time.clickDeleteIcon(1);
+});
