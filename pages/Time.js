@@ -22,10 +22,20 @@ class TimePage {
         this.assertAddPage = page.locator(".oxd-text.oxd-text--h5.oxd-table-filter-title");
         this.viewButton = page.locator('form').getByRole('button', { name: 'View' });
         this.projectName = this.page.getByRole('textbox', { name: 'Type for hints...' });
+        this.addEmployeeName = this.page.getByRole('textbox', { name: 'Type for hints...' });
+        this.viewButton = this.page.getByRole('button', { name: 'View' });
     }
 
     async enterProjectName(name) {
         await this.projectName.fill(name);
+    }
+
+    async enterEmployeeNameToViewReport(name) {
+        await this.employeeName.fill(name);
+    }
+
+    async clickOnViewReportsForAttendanceTotalSummaryReport() {
+        await this.viewReportButton.click();
     }
 
     async clickTimeTab() {
