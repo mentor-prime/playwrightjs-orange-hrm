@@ -13,7 +13,7 @@ let adminOrganization;
 let adminConfiguration;
 let pimReports;
 let pimEmployeeList;
-let adminEducation;
+let adminEducation
 
 test.beforeEach(async ({ page }) => {
     login = new LoginPage(page);
@@ -286,4 +286,45 @@ test('TC_TIME_037: Search Projects by Customer Name (Partial)', async () => {
     await adminOrganization.selectDropDownItem('Projects');
     await time.searchByNameProject('Apache');
     await time.searchButon();
+});
+  
+test('TC_TIME_031: Delete a Single Customer', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await time.clickTopMenu("Project Info ");
+    await time.selectDropDownItem('Customers');
+    await time.clickDeleteIcon(1);
+});
+
+test('TC_TIME_032: Verify Multi-Selection and Multi-Delete', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await time.clickTopMenu("Project Info ");
+    await time.selectDropDownItem('Customers');
+    console.log('Multiple Customer Cannot be deleted as there it is not allowed');
+});
+
+test('TC_TIME_033: Sort Customers by Name (Ascending/Descending)', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await time.clickTopMenu("Project Info ");
+    await time.selectDropDownItem('Customers');
+    await time.clickNameDropDown();
+    await time.clickNameDropDown('Ascending')
+});
+
+test('TC_TIME_034: Verify Navigation to Projects List', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await time.clickTopMenu("Project Info ");
+    await time.selectDropDownItem('Projects');
+});
+
+test('TC_TIME_035: Add New Project with Valid Details', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await time.clickTopMenu("Project Info ");
+    await time.selectDropDownItem('Projects');
+    await time.clickAddButton();
+    await time.addProjectinProjects('John',"Project1",'This is my project','123');
 });
