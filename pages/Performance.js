@@ -1,7 +1,7 @@
 const { expect } = require('@playwright/test');
 const { title } = require('process');
 
-class PerformancePage{
+class PerformancePage {
     constructor(page) {
         this.page = page;
         this.performanceTab = this.page.locator("[href*='viewPerformanceModule']");
@@ -11,7 +11,7 @@ class PerformancePage{
     async clickperformanceTab() {
         await this.performanceTab.click();
     }
-    async verifyPerformancePage(){
+    async verifyPerformancePage() {
         await expect(this.assertPerformancePage).toHaveText('Performance');
     }
 
@@ -25,9 +25,16 @@ class PerformancePage{
             .click();
     }
 
-    async verifyPageHeader(title){
+    async verifyPageHeader(title) {
         await this.page.getByRole('heading', { name: title });
     }
+
+    async verifyContentTabs() {
+        await expect(this.page.getByText('Manage Reviews')).toBeVisible();
+        await expect(this.page.getByRole('link', { name: 'My Trackers' })).toBeVisible();
+        await expect(this.page.getByRole('link', { name: 'Employee Trackers' })).toBeVisible();
+    }
+
 }
 
 module.exports = { PerformancePage }

@@ -33,3 +33,11 @@ test('TC_PERFORMANCE_014 -  Verify Page Title and Header Elements', async () => 
     await performance.selectDropDownItem('KPIs');
     await performance.verifyPageHeader('Key Performance Indicators');
 });
+
+test('TC_PERFORMANCE_015 -  Verify Main Content Area Tabs', async () => {
+    await performance.clickperformanceTab();
+    await performance.verifyPerformancePage();
+    await performance.clickTopMenu('Configure');
+    await performance.selectDropDownItem('KPIs');
+    await performance.verifyContentTabs();
+});
