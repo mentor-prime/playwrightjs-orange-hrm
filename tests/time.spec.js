@@ -154,7 +154,6 @@ test('TC_TIME_013: Delete Own Attendance Record (if configured)', async () => {
     await time.verifyTimePage();
     await adminOrganization.clickTopMenu("Attendance");
     await adminOrganization.selectDropDownItem("My Records");
-    await time.selectDate();
     await time.clickDeleteIcon(1);
 });
 
@@ -177,5 +176,13 @@ test('TC_TIME_036: Attempt to Add Project with Missing Required Fields', async (
     await adminOrganization.clickTopMenu("Project Info ");
     await adminOrganization.selectDropDownItem('Projects');
     await time.searchProject('Global');
+    await time.searchButon();
+});
+
+test('TC_TIME_037: Search Projects by Customer Name (Partial)', async () => {
+    await time.clickTimeTab();
+    await adminOrganization.clickTopMenu("Project Info ");
+    await adminOrganization.selectDropDownItem('Projects');
+    await time.searchByNameProject('Apache');
     await time.searchButon();
 });

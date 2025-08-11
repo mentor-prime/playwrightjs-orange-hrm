@@ -153,6 +153,10 @@ class TimePage {
     async searchButon(){
         await this.page.getByRole('button', { name: 'Search' }).click();
     }
+
+    async searchByNameProject(CustomerName){
+        await this.page.getByRole('textbox', { name: 'Type for hints...' }).first().fill(CustomerName);
+    }
 }
 
 function getRandomTime(startHour = 8, endHour = 18) {
