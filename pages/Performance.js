@@ -36,8 +36,19 @@ class PerformancePage {
         await expect(this.page.getByRole('button', { name: ' Add' })).toBeVisible();
     }
 
-    async clickSearchButton(){
+    async clickSearchButton() {
         await this.page.getByRole('button', { name: 'Search' }).click();
+    }
+
+
+    async clickJobDropDown(job_title) {
+        await this.page.locator('div').filter({ hasText: /^-- Select --$/ }).nth(2).click();
+        await this.page.getByRole('option', { name: job_title }).click();
+    }
+
+
+    async clickResetButton() {
+        await this.page.getByRole('button', { name: 'Reset' }).click();
     }
 }
 
