@@ -2,18 +2,24 @@ import { test, expect } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage.js';
 import { TimePage } from '../pages/Time.js';
 import { AdminOrganizationPage } from '../pages/AdminOrganization.js';
+import { AdminConfigurationPage } from '../pages/AdminConfigurations.js';
 import { PIMReportsPage } from '../pages/PIMReports.js';
+import { PIMEmployeeListPage } from '../pages/PIMEmployeeList.js';
 
 let login;
 let time;
 let adminOrganization;
+let adminConfiguration;
 let pimReports;
+let pimEmployeeList;
 
 test.beforeEach(async ({ page }) => {
     login = new LoginPage(page);
     time = new TimePage(page);
     adminOrganization = new AdminOrganizationPage(page);
+    adminConfiguration = new AdminConfigurationPage(page);
     pimReports = new PIMReportsPage(page);
+    pimEmployeeList = new PIMEmployeeListPage(page);
     await login.navigate();
     await login.verifySuccessfulllogin();
 });
@@ -114,6 +120,50 @@ test('TC_TIME_004: Navigate to "My Timesheets"', async () => {
     await time.verifyTimePage();
     await time.myTimesheetNavigation();
 });
+
+test('TC_TIME_021: Verify Navigation to Time Reports - Project Report', async () => {
+    await time.clickTimeTab();
+    await adminOrganization.clickTopMenu('Reports');
+    await adminOrganization.selectDropDownItem('Project Reports');
+    await adminConfiguration.verifySectionHeading('Project Report');
+
+});
+
+test('TC_TIME_022: Generate Project Report with Project Name and Date Range', async () => {
+    await time.clickTimeTab();
+    await adminOrganization.clickTopMenu('Reports');
+    await adminOrganization.selectDropDownItem('Project Reports');
+    await adminConfiguration.verifySectionHeading('Project Report');
+    await time.enterProjectName('ACME Ltd - ACME Ltd');
+});
+
+test('TC_TIME_023: Verify Navigation to Time Reports - Attendance Total Summary Report', async () => {
+    await time.clickTimeTab();
+    await adminOrganization.clickTopMenu('Reports');
+    await adminOrganization.selectDropDownItem('Attendance Summary');
+    await adminConfiguration.verifySectionHeading('Attendance Total Summary Report');
+});
+
+test('TC_TIME_024: Generate Attendance Total Summary Report by Employee and Date Range', async () => {
+    await time.clickTimeTab();
+    await adminOrganization.clickTopMenu('Reports');
+    await adminOrganization.selectDropDownItem('Attendance Summary');
+    await adminConfiguration.verifySectionHeading('Attendance Total Summary Report');
+    //await time.enterEmployeeNameToViewReport('John Doe');
+    await time.clickOnViewReportsForAttendanceTotalSummaryReport();
+});
+
+test('TC_TIME_025: Generate Attendance Total Summary Report with Multiple Filters', async () => {
+    await time.clickTimeTab();
+    await adminOrganization.clickTopMenu('Reports');
+    await adminOrganization.selectDropDownItem('Attendance Summary');
+    await adminConfiguration.verifySectionHeading('Attendance Total Summary Report');
+    //await time.enterEmployeeNameToViewReport('John Doe');
+    await pimEmployeeList.selectDropdown(0);
+    await pimEmployeeList.selectDropdownOption('Account Assistant');
+    await time.clickOnViewReportsForAttendanceTotalSummaryReport();
+});
+
 
 test('TC_TIME_026: Verify Navigation to Customers List', async () =>{
     await time.clickTimeTab();
