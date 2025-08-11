@@ -49,5 +49,13 @@ test('TC_PERFORMANCE_016 - Verify Section Title and Add Button', async () => {
     await performance.selectDropDownItem('KPIs');
     await performance.verifyContentTabs();
     await performance.verifyPageHeader('Key Performance Indicators');
-
 });
+
+test('TC_PERFORMANCE_017 - Search with Default Filters (No Job Title Selected)', async () => {
+    await performance.clickperformanceTab();
+    await performance.verifyPerformancePage();
+    await performance.clickTopMenu('Configure');
+    await performance.selectDropDownItem('KPIs');
+    await performance.clickSearchButton();
+});
+

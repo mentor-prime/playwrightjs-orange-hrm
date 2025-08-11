@@ -36,6 +36,9 @@ class PerformancePage {
         await expect(this.page.getByRole('button', { name: ' Add' })).toBeVisible();
     }
 
+    async clickSearchButton(){
+        await this.page.getByRole('button', { name: 'Search' }).click();
+    }
 }
 
 module.exports = { PerformancePage }
