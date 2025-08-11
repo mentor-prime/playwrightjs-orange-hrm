@@ -5,7 +5,7 @@ import { AdminOrganizationPage } from '../pages/AdminOrganization.js';
 import { AdminConfigurationPage } from '../pages/AdminConfigurations.js';
 import { PIMReportsPage } from '../pages/PIMReports.js';
 import { PIMEmployeeListPage } from '../pages/PIMEmployeeList.js';
-import { AdminNationalityPage } from '../pages/AdminNationality.js';
+import { AdminEducationPage } from '../pages/AdminEducation.js';
 
 let login;
 let time;
@@ -13,7 +13,7 @@ let adminOrganization;
 let adminConfiguration;
 let pimReports;
 let pimEmployeeList;
-let adminNationality;
+let adminEducation;
 
 test.beforeEach(async ({ page }) => {
     login = new LoginPage(page);
@@ -22,7 +22,7 @@ test.beforeEach(async ({ page }) => {
     adminConfiguration = new AdminConfigurationPage(page);
     pimReports = new PIMReportsPage(page);
     pimEmployeeList = new PIMEmployeeListPage(page);
-    adminNationality
+    adminEducation = new AdminEducationPage(page);
     await login.navigate();
     await login.verifySuccessfulllogin();
 });
@@ -201,4 +201,14 @@ test('TC_TIME_029: Attempt to Add Duplicate Customer Name (if names must be uniq
     await time.enterCustomerName('Test Customer');
     await adminOrganization.clickSaveButton()
     await time.verifyAlreadyExistsError();
+});
+
+test('TC_TIME_030: Edit Existing Customer Details', async ()=>{
+    await time.clickTimeTab();
+    await adminOrganization.clickTopMenu('Project Info');
+    await adminOrganization.selectDropDownItem('Customers');
+    await adminEducation.clickEditIcon(0);
+    await time.enterCustomerName('Updated Customer Name');
+    await adminOrganization.clickSaveButton();
+    await adminOrganization.verifySuccessToast();
 });
