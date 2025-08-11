@@ -144,6 +144,14 @@ test("TC_TIME_046: Sort Projects by Customer Name (Ascending/Descending)", async
     await time.verifyTimePage();
     await adminOrganization.clickTopMenu("Project Info");
     await adminOrganization.selectDropDownItem("Projects");
-    await time.selectAsendingOrder();
+    await time.selectCustomerAsendingOrder();
 
+});
+
+test('TC_TIME_047: Sort Projects by Project Name (Ascending/Descending)', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await adminOrganization.clickTopMenu("Project Info");
+    await adminOrganization.selectDropDownItem("Projects");
+    await time.selectProjectAsendingOrder();
 });

@@ -28,6 +28,7 @@ class TimePage {
         this.sort = this.page.getByRole('columnheader', { name: 'Customer Name ' }).locator('i').first();
         this.ascOrder = this.page.getByRole('menu').getByText('Ascending');
         this.descOrder = this.page.getByRole('menu').getByText('Descending');
+        this.projectAsc=this.page.getByRole('columnheader', { name: 'Project ' }).locator('i').first();
     }
 
     async clickTimeTab() {
@@ -164,6 +165,11 @@ class TimePage {
 
     async selectCustomerAsendingOrder() {
         await this.sort.click();
+        await this.ascOrder.click();
+    }
+
+    async selectProjectAsendingOrder() {
+        await this.projectAsc.click();
         await this.ascOrder.click();
     }
 }
