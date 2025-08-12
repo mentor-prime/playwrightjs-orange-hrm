@@ -381,3 +381,11 @@ test('TC_TIME_038: Search Projects by Project Name (Partial)', async () => {
     await time.searchButon();
 });
 
+test('TC_TIME_039: Search Projects by Project Admin (Partial)', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await time.clickTopMenu("Project Info ");
+    await time.selectDropDownItem('Projects');
+    await time.searchByProjectAdmin("AQA POWER");
+    await time.searchButon();
+});

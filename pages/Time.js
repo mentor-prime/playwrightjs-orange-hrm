@@ -28,7 +28,7 @@ class TimePage {
         this.sort = this.page.getByRole('columnheader', { name: 'Customer Name ' }).locator('i').first();
         this.ascOrder = this.page.getByRole('menu').getByText('Ascending');
         this.descOrder = this.page.getByRole('menu').getByText('Descending');
-        this.projectAsc=this.page.getByRole('columnheader', { name: 'Project ' }).locator('i').first();
+        this.projectAsc = this.page.getByRole('columnheader', { name: 'Project ' }).locator('i').first();
         this.deleteIcon = page.locator('i.oxd-icon.bi-trash');
         this.confirmDeleteButton = page.locator('button:has-text("Yes, Delete")');
         this.projectName = this.page.getByRole('textbox', { name: 'Type for hints...' });
@@ -36,6 +36,8 @@ class TimePage {
         this.viewButton = this.page.getByRole('button', { name: 'View' });
         this.customerName = page.locator('.oxd-input oxd-input--active')
         this.alreadyExistsError = this.page.getByText('Already exists', { exact: true });
+        this.projectAdmin = this.page.getByRole('textbox', { name: 'Type for hints...' }).nth(2);
+
     }
 
     async enterProjectName(name) {
@@ -192,13 +194,13 @@ class TimePage {
         await this.projectAsc.click();
         await this.ascOrder.click();
     }
-    async enterCustomerName(name){
+    async enterCustomerName(name) {
         await this.customerName.fill(name);
     }
 
     async verifyAlreadyExistsError() {
         await expect(this.alreadyExistsError).toBeVisible();
-   }
+    }
 
     async clickDeleteIcon(index) {
         await this.deleteIcon.nth(index).click();
@@ -224,12 +226,12 @@ class TimePage {
         await nameColumn.click();
     }
 
-    async clickAddButton(){
+    async clickAddButton() {
         await this.page.getByRole('button', { name: ' Add' }).click();
 
     }
 
-    async addProjectinProjects(name,customer_name,description,project_name){
+    async addProjectinProjects(name, customer_name, description, project_name) {
         await this.page.getByRole('textbox').nth(1).fill(name);
         await this.page.locator('form div').filter({ hasText: 'NameCustomer Name Add Customer' }).getByPlaceholder('Type for hints...').fill(customer_name);
         await this.page.getByRole('textbox', { name: 'Type description here' }).fill(description);
@@ -237,21 +239,27 @@ class TimePage {
         await this.page.getByRole('button', { name: 'Save' }).click();
     }
 
-    async clickOnToggle(){
+    async clickOnToggle() {
         await this.page.locator('div').filter({ hasText: /^Employee can change current time when punching in\/out$/ }).locator('span').click();
     }
 
-    async searchProject(partialName){
+    async searchProject(partialName) {
         await this.page.getByRole('textbox', { name: 'Type for hints...' }).nth(1).fill(partialName);
     }
- 
-    async searchButon(){
+
+    async searchButon() {
         await this.page.getByRole('button', { name: 'Search' }).click();
     }
 
-    async searchByNameProject(CustomerName){
+    async searchByNameProject(CustomerName) {
         await this.page.getByRole('textbox', { name: 'Type for hints...' }).first().fill(CustomerName);
     }
+
+    async searchByProjectAdmin(name) {
+        await this.projectAdmin.fill(name);
+        await this.page.getByRole('option').first().click();
+    }
+
 }
 
 
