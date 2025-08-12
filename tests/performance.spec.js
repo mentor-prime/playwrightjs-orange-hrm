@@ -168,3 +168,13 @@ test('TC_PERFORMANCE_025: Verify Checkbox Functionality', async () => {
     await performance.clickSearchButton();
     await adminNationality.clickOnAllNationalityCheckbox();
 });
+
+test('TC_PERFORMANCE_019: Search by Job Title (Valid Selection)', async () => {
+    await performance.clickperformanceTab();
+    await performance.verifyPerformancePage();
+    await performance.clickTopMenu('Configure');
+    await performance.selectDropDownItem('KPIs');
+    await performance.clickJobDropDown('HR Manager');
+    await performance.clickSearchButton();
+    await adminJob.verifyRecordsCount();
+});
