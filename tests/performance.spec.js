@@ -131,3 +131,11 @@ test('TC_PERFORMANCE_024: Verify "Actions" Column Functionality (Edit/Delete)', 
     console.log('Edit action on job title is not available in the website ');
 });
 
+test('TC_PERFORMANCE_025: Verify Checkbox Functionality', async () => {
+    await performance.clickperformanceTab();
+    await performance.verifyPerformancePage();
+    await performance.clickTopMenu('Configure');
+    await performance.selectDropDownItem('KPIs');
+    await performance.clickSearchButton();
+    await adminNationality.clickOnAllNationalityCheckbox();
+});
