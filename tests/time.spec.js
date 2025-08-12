@@ -409,3 +409,14 @@ test('TC_TIME_041: Search for a Non-Existent Project', async () => {
     await time.searchProject("IPHONE");
     await time.noRecordsFoundErrorOption();
 });
+
+test('TC_TIME_042: Use "Reset" Button to Clear Filters', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await time.clickTopMenu("Project Info ");
+    await time.selectDropDownItem('Projects');
+    // await time.enterCustomerName('Internal');
+    await time.searchProject("Recruitment");
+    await time.searchByProjectAdmin("AQA POWER");
+    await adminOrganization.clickResetBtn();
+});
