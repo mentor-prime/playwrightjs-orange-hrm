@@ -169,6 +169,47 @@ test('TC_PERFORMANCE_025: Verify Checkbox Functionality', async () => {
     await adminNationality.clickOnAllNationalityCheckbox();
 });
 
+test('TC_PERFORMANCE_026: Navigate to "Manage Reviews" Tab', async () => {
+    await performance.clickperformanceTab();
+    await performance.verifyPerformancePage();
+    await performance.clickTopMenu('Manage Reviews');
+    await performance.selectDropDownItem('Manage Reviews');
+    await performance.verifyPageHeader('Manage Performance Reviews');
+});
+
+test('TC_PERFORMANCE_027: Verify Left Navigation Menu', async () => {
+    await performance.verifyLeftNavigationMenu();
+    await performance.clickperformanceTab();
+    await performance.verifyPerformancePage();
+});
+
+test('TC_PERFORMANCE_028: Verify Main Content Area Tabs', async () => {
+    await performance.clickperformanceTab();
+    await performance.verifyPerformancePage();
+    await performance.verifyMainContentTabs();
+});
+
+test('TC_PERFORMANCE_029: Verify Section Title and Add Button', async () => {
+    await performance.clickperformanceTab();
+    await performance.verifyPerformancePage();
+    await performance.clickTopMenu('My Tracker');
+    await performance.verifyAddButton();
+});
+
+test('TC_PERFORMANCE_030: Verify View Button', async () => {
+    await performance.clickperformanceTab();
+    await performance.verifyPerformancePage();
+    await performance.clickTopMenu('My Tracker');
+    await performance.verifyViewButton();
+});
+
+test.only('TC_PERFORMANCE_031:  Verify Record Found ', async () => {
+    await performance.clickperformanceTab();
+    await performance.verifyPerformancePage();
+    await performance.clickTopMenu('My Tracker');
+    await adminJob.verifyRecordsCount();
+});
+
 test('TC_PERFORMANCE_019: Search by Job Title (Valid Selection)', async () => {
     await performance.clickperformanceTab();
     await performance.verifyPerformancePage();

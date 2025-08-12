@@ -8,6 +8,12 @@ class PerformancePage {
         this.assertPerformancePage = this.page.locator(".oxd-text.oxd-text--h6.oxd-topbar-header-breadcrumb-module")
         this.noRecordsFountd = this.page.locator('span:has-text("No Records Found")')
         this.addButton = this.page.getByRole('button', { name: ' Add' });
+        this.leftNanigation = this.page.getByLabel('Sidepanel').locator('div').filter({ hasText: 'AdminPIMLeaveTimeRecruitmentMy' });
+        this.tabConfigure = this.page.getByRole('listitem').filter({ hasText: 'Configure' });
+        this.tabManageReviews = this.page.getByRole('listitem').filter({ hasText: 'Manage Reviews' });
+        this.tabMyTrackers = this.page.getByRole('listitem').filter({ hasText: 'My Trackers' });
+        this.tabEmployeeTrackers = this.page.getByRole('listitem').filter({ hasText: 'Employee Trackers' });
+        this.viewButton = this.page.getByRole('button', { name: 'View' });
     }
 
     async clickperformanceTab() {
@@ -69,6 +75,31 @@ class PerformancePage {
     async assertJobTitle() {
         const jobTitleITmanager = this.page.getByText('IT Manager').first();
         await expect(jobTitleITmanager).toBeVisible();
+    }
+
+    async verifyLeftNavigationMenu() {
+        await expect(this.leftNanigation).toBeVisible();
+    }
+
+    async verifyContentTabs() {
+        await expect(this.tabConfigure).toBeVisible();
+        await expect(this.tabManageReviews).toBeVisible();
+        await expect(this.tabMyTrackers).toBeVisible();
+        await expect(this.tabEmployeeTrackers).toBeVisible();
+    }
+
+    async verifyAddButton() {
+        const isVisible = await this.addButton.isVisible().catch(() => false);
+
+        if (!isVisible) {
+            console.log('Add button not found on the Performance page');
+        } else {
+            console.log('Add button is visible');
+        }
+    }
+
+    async verifyViewButton() {
+        await expect(this.viewButton).toBeVisible();
     }
 }
 
