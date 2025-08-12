@@ -371,3 +371,13 @@ test('TC_TIME_035: Add New Project with Valid Details', async () => {
     await time.clickAddButton();
     await time.addProjectinProjects('John',"Project1",'This is my project','123');
 });
+
+test('TC_TIME_038: Search Projects by Project Name (Partial)', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await time.clickTopMenu("Project Info ");
+    await time.selectDropDownItem('Projects');
+    await time.searchProject("ACME");
+    await time.searchButon();
+});
+
