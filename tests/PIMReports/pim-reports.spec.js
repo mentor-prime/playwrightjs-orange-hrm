@@ -1,10 +1,10 @@
 import { test, expect } from '@playwright/test';
-import { LoginPage } from '../pages/LoginPage.js';
-import { PIMEmployeeListPage } from '../pages/PIMEmployeeList.js';
-import { AdminOrganizationPage } from '../pages/AdminOrganization.js';
-import { PIMAddEmplyeePage } from '../pages/PIMAddEmployee.js';
-import { AdminConfigurationPage } from '../pages/AdminConfigurations.js';
-import { PIMReportsPage } from '../pages/PIMReports.js';
+import { LoginPage } from '../../pages/LoginPage.js';
+import { PIMEmployeeListPage } from '../../pages/PIMEmployeeList.js';
+import { AdminOrganizationPage } from '../../pages/AdminOrganization.js';
+import { PIMAddEmplyeePage } from '../../pages/PIMAddEmployee.js';
+import { AdminConfigurationPage } from '../../pages/AdminConfigurations.js';
+import { PIMReportsPage } from '../../pages/PIMReports.js';
 
 let login;
 let pimEmployeeList;

@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
-import { LoginPage } from '../pages/LoginPage.js';
-import { DirectoryPage } from '../pages/Directory.js';
+import { LoginPage } from '../../pages/LoginPage.js';
+import { DirectoryPage } from '../../pages/Directory.js';
 
 let login;
 let directory;

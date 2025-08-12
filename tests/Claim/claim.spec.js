@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
-import { LoginPage } from '../pages/LoginPage.js';
-import { ClaimPage } from '../pages/Claim.js';
+import { LoginPage } from '../../pages/LoginPage.js';
+import { ClaimPage } from '../../pages/Claim.js';
 
 let login;
 let claim;

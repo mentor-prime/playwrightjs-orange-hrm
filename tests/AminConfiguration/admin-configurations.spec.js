@@ -1,9 +1,9 @@
 import { test, expect } from '@playwright/test';
-import { LoginPage } from '../pages/LoginPage.js';
-import { AdminOrganizationPage } from '../pages/AdminOrganization.js';
-import { AdminUserManagementPage } from '../pages/AdminUserManagement.js';
-import { AdminConfigurationPage } from '../pages/AdminConfigurations.js';
-import { AdminJob } from '../pages/AdminJob.js';
+import { LoginPage } from '../../pages/LoginPage.js';
+import { AdminOrganizationPage } from '../../pages/AdminOrganization.js';
+import { AdminUserManagementPage } from '../../pages/AdminUserManagement.js';
+import { AdminConfigurationPage } from '../../pages/AdminConfigurations.js';
+import { AdminJob } from '../../pages/AdminJob.js';
 
 let login;
 let adminOrganization;

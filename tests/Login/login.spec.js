@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
-import { LoginPage } from '../pages/LoginPage.js';
-import { Users } from '../test-data/logindata.js';
-import { DashboardPage } from '../pages/Dashboard.js';
+import { LoginPage } from '../../pages/LoginPage.js';
+import { Users } from '../../test-data/logindata.js';
+import { DashboardPage } from '../../pages/Dashboard.js';
 
 let login;
 let dashboard;

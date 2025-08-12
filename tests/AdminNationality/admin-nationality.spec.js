@@ -1,10 +1,10 @@
 import { test, expect } from '@playwright/test';
-import { LoginPage } from '../pages/LoginPage.js';
-import { AdminNationalityPage } from '../pages/AdminNationality.js';
-import { AdminUserManagementPage } from '../pages/AdminUserManagement.js';
-import { AdminOrganizationPage } from '../pages/AdminOrganization.js';
-import { AdminJob } from '../pages/AdminJob.js';
-import { AdminEducationPage } from '../pages/AdminEducation.js';
+import { LoginPage } from '../../pages/LoginPage.js';
+import { AdminNationalityPage } from '../../pages/AdminNationality.js';
+import { AdminUserManagementPage } from '../../pages/AdminUserManagement.js';
+import { AdminOrganizationPage } from '../../pages/AdminOrganization.js';
+import { AdminJob } from '../../pages/AdminJob.js';
+import { AdminEducationPage } from '../../pages/AdminEducation.js';
 
 let login;
 let adminNationality;

@@ -1,12 +1,12 @@
 import { test, expect } from '@playwright/test';
-import { LoginPage } from '../pages/LoginPage.js';
-import { PerformancePage } from '../pages/Performance.js';
-import { AdminJob } from '../pages/AdminJob.js';
-import { AdminUserManagementPage } from '../pages/AdminUserManagement.js';
-import { PIMEmployeeListPage } from '../pages/PIMEmployeeList.js';
-import { AdminOrganizationPage } from '../pages/AdminOrganization.js';
-import { AdminEducationPage } from '../pages/AdminEducation.js';
-import { AdminNationalityPage } from '../pages/AdminNationality.js';
+import { LoginPage } from '../../pages/LoginPage.js';
+import { PerformancePage } from '../../pages/Performance.js';
+import { AdminJob } from '../../pages/AdminJob.js';
+import { AdminUserManagementPage } from '../../pages/AdminUserManagement.js';
+import { PIMEmployeeListPage } from '../../pages/PIMEmployeeList.js';
+import { AdminOrganizationPage } from '../../pages/AdminOrganization.js';
+import { AdminEducationPage } from '../../pages/AdminEducation.js';
+import { AdminNationalityPage } from '../../pages/AdminNationality.js';
 
 let login;
 let performance;
