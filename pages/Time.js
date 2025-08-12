@@ -260,6 +260,11 @@ class TimePage {
         await this.page.getByRole('option').first().click();
     }
 
+    async noRecordsFoundErrorOption(){
+       await expect(this.page.getByRole('option', { name: 'No Records Found' })).toBeVisible({ timeout: 5000 });
+
+    }
+
 }
 
 

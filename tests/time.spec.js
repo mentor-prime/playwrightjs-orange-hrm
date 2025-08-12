@@ -400,3 +400,12 @@ test('TC_TIME_040: Combine Multiple Search Filters', async () => {
     await time.searchByProjectAdmin("AQA POWER");
     await time.searchButon();
 });
+
+test('TC_TIME_041: Search for a Non-Existent Project', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await time.clickTopMenu("Project Info ");
+    await time.selectDropDownItem('Projects');
+    await time.searchProject("IPHONE");
+    await time.noRecordsFoundErrorOption();
+});
