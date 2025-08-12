@@ -13,6 +13,7 @@ class PerformancePage {
         this.tabManageReviews = this.page.getByRole('listitem').filter({ hasText: 'Manage Reviews' });
         this.tabMyTrackers = this.page.getByRole('listitem').filter({ hasText: 'My Trackers' });
         this.tabEmployeeTrackers = this.page.getByRole('listitem').filter({ hasText: 'Employee Trackers' });
+        this.viewButton = this.page.getByRole('button', { name: 'View' });
     }
 
     async clickperformanceTab() {
@@ -94,6 +95,10 @@ class PerformancePage {
         } else {
             console.log('Add button is visible');
         }
+    }
+
+    async verifyViewButton() {
+        await expect(this.viewButton).toBeVisible();
     }
 }
 
