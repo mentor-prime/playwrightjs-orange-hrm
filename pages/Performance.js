@@ -79,7 +79,7 @@ class PerformancePage {
         await expect(this.leftNanigation).toBeVisible();
     }
 
-    async verifyContentTabs() {
+    async verifyMainContentTabs() {
         await expect(this.tabConfigure).toBeVisible();
         await expect(this.tabManageReviews).toBeVisible();
         await expect(this.tabMyTrackers).toBeVisible();

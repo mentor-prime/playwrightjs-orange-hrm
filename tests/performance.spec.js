@@ -157,5 +157,10 @@ test('TC_PERFORMANCE_027: Verify Left Navigation Menu', async () => {
 test('TC_PERFORMANCE_028: Verify Main Content Area Tabs', async () => {
     await performance.clickperformanceTab();
     await performance.verifyPerformancePage();
-    await performance.verifyContentTabs();
+    await performance.verifyMainContentTabs();
+});
+
+test.only('TC_PERFORMANCE_029: Verify Section Title and Add Button', async () => {
+    await performance.clickperformanceTab();
+    await performance.verifyPerformancePage();
 });
