@@ -2,13 +2,28 @@ import { test, expect } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage.js';
 import { PerformancePage } from '../pages/Performance.js';
 import { error } from 'console';
+import { AdminUserManagementPage } from '../pages/AdminUserManagement.js';
+import { AdminOrganizationPage } from '../pages/AdminOrganization.js';
+import { AdminJob } from '../pages/AdminJob.js';
+import { AdminEducationPage } from '../pages/AdminEducation.js';
+import { AdminNationalityPage } from '../pages/AdminNationality.js';
 
 let login;
 let performance;
+let adminUserManagement;
+let adminOrganization;
+let adminJob;
+let adminEducation;
+let adminNationality;
 
 test.beforeEach(async ({ page }) => {
     login = new LoginPage(page);
     performance = new PerformancePage(page);
+    adminUserManagement = new AdminUserManagementPage(page);
+    adminOrganization = new AdminOrganizationPage(page);
+    adminJob = new AdminJob(page);
+    adminEducation = new AdminEducationPage(page);
+    adminNationality = new AdminNationalityPage(page);
     await login.navigate();
     await login.verifySuccessfulllogin();
 });
@@ -68,3 +83,67 @@ test('TC_PERFORMANCE_018 - Reset Button Functionality', async () => {
     await performance.clickResetButton();
 });
 
+test('TC_PERFORMANCE_020: Search by Job Title (No Matching Records)', async () => {
+    await performance.clickperformanceTab();
+    await performance.verifyPerformancePage();
+    await performance.clickTopMenu('Configure');
+    await performance.selectDropDownItem('KPIs');
+    await performance.clickJobDropDown('VP - Client Services');
+    await performance.clickSearchButton();
+    await performance.verifyNoRecordsFound();
+});
+
+test('TC_PERFORMANCE_021: Click Add Button', async () => {
+    await performance.clickperformanceTab();
+    await performance.verifyPerformancePage();
+    await performance.clickTopMenu('Configure');
+    await performance.selectDropDownItem('KPIs');
+    await performance.clickAddButton();
+    await performance.assertKPIPage();
+});
+
+test('TC_PERFORMANCE_022: Verify Results Table Columns', async () => {
+    await performance.clickperformanceTab();
+    await performance.verifyPerformancePage();
+    await performance.clickTopMenu('Configure');
+    await performance.selectDropDownItem('KPIs');
+    await performance.clickJobDropDown('VP - Client Services');
+    await performance.clickSearchButton();
+    await performance.assertJobTitle()
+});
+
+test('TC_PERFORMANCE_023: Verify "Records Found" Count Display', async () => {
+    await performance.clickperformanceTab();
+    await performance.verifyPerformancePage();
+    await performance.clickTopMenu('Configure');
+    await performance.selectDropDownItem('KPIs');
+    await performance.clickSearchButton();
+    await adminJob.verifyRecordsCount();
+});
+
+test('TC_PERFORMANCE_024: Verify "Actions" Column Functionality (Edit/Delete)', async () => {
+    await performance.clickperformanceTab();
+    await performance.verifyPerformancePage();
+    await performance.clickTopMenu('Configure');
+    await performance.selectDropDownItem('KPIs');
+    await adminNationality.clickDeleteIcon(0);
+    console.log('Delete action performed successfully');
+    console.log('Edit action on job title is not available in the website ');
+});
+
+test('TC_PERFORMANCE_025: Verify Checkbox Functionality', async () => {
+    await performance.clickperformanceTab();
+    await performance.verifyPerformancePage();
+    await performance.clickTopMenu('Configure');
+    await performance.selectDropDownItem('KPIs');
+    await performance.clickSearchButton();
+    await adminNationality.clickOnAllNationalityCheckbox();
+});
+
+test('TC_PERFORMANCE_026: Navigate to "Manage Reviews" Tab', async () => {
+    await performance.clickperformanceTab();
+    await performance.verifyPerformancePage();
+    await performance.clickTopMenu('Manage Reviews');
+    await performance.selectDropDownItem('Manage Reviews');
+    await performance.verifyPageHeader('Manage Performance Reviews');
+});

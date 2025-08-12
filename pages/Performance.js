@@ -6,6 +6,10 @@ class PerformancePage {
         this.page = page;
         this.performanceTab = this.page.locator("[href*='viewPerformanceModule']");
         this.assertPerformancePage = this.page.locator(".oxd-text.oxd-text--h6.oxd-topbar-header-breadcrumb-module")
+        this.noRecordsFountd = this.page.locator('span:has-text("No Records Found")')
+        this.addButton = this.page.getByRole('button', { name: ' Add' });
+
+
     }
 
     async clickperformanceTab() {
@@ -49,6 +53,23 @@ class PerformancePage {
 
     async clickResetButton() {
         await this.page.getByRole('button', { name: 'Reset' }).click();
+    }
+
+    async verifyNoRecordsFound() {
+        await expect(this.noRecordsFountd).toBeVisible();
+    }
+
+    async clickAddButton() {
+        await this.addButton.click();
+    }
+
+    async assertKPIPage() {
+        await expect (this.page).toHaveURL('https://opensource-demo.orangehrmlive.com/web/index.php/performance/saveKpi');
+    }
+
+    async assertJobTitle() {
+        const jobTitleITmanager = this.page.getByText('IT Manager').first();
+        await expect(jobTitleITmanager).toBeVisible();
     }
 }
 
