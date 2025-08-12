@@ -3,17 +3,20 @@ import { LoginPage } from '../pages/LoginPage.js';
 import { PerformancePage } from '../pages/Performance.js';
 import { AdminJob } from '../pages/AdminJob.js';
 import { AdminUserManagementPage } from '../pages/AdminUserManagement.js';
+import { PIMEmployeeListPage } from '../pages/PIMEmployeeList.js';
 
 let login;
 let performance;
 let adminJob;
 let adminUserManagement;
+let pimEmployeeList;
 
 test.beforeEach(async ({ page }) => {
     login = new LoginPage(page);
     performance = new PerformancePage(page);
     adminJob = new AdminJob(page);
     adminUserManagement = new AdminUserManagementPage(page);
+    pimEmployeeList = new PIMEmployeeListPage(page);
     await login.navigate();
     await login.verifySuccessfulllogin();
 });
@@ -33,4 +36,11 @@ test('TC_PERFORMANCE_003: Search with Default Filters (No Records Found)', async
     await performance.verifyPerformancePage();
     await adminUserManagement.clickSearchButton();
     await adminJob.verifyRecordsCount();
+});
+
+test('TC_PERFORMANCE_004: Search by Employee Name', async () => {
+    await performance.clickperformanceTab();
+    await performance.verifyPerformancePage();
+    await pimEmployeeList.enterEmployeeName('John Doe');
+    await adminUserManagement.clickSearchButton();
 });
