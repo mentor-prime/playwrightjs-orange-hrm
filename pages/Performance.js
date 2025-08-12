@@ -85,6 +85,10 @@ class PerformancePage {
         await expect(this.tabMyTrackers).toBeVisible();
         await expect(this.tabEmployeeTrackers).toBeVisible();
     }
+
+    async verifyAddButton() {
+        await expect(this.addButton).toBeVisible();
+    }
 }
 
 module.exports = { PerformancePage }
