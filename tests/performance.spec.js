@@ -161,8 +161,9 @@ test('TC_PERFORMANCE_028: Verify Main Content Area Tabs', async () => {
 });
 
 
-test.only('TC_PERFORMANCE_029: Verify Section Title and Add Button', async () => {
+test('TC_PERFORMANCE_029: Verify Section Title and Add Button', async () => {
     await performance.clickperformanceTab();
     await performance.verifyPerformancePage();
+    await performance.clickTopMenu('My Tracker');
     await performance.verifyAddButton();
 });
