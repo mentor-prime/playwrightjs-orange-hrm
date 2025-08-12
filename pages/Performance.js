@@ -8,13 +8,12 @@ class PerformancePage {
         this.assertPerformancePage = this.page.locator(".oxd-text.oxd-text--h6.oxd-topbar-header-breadcrumb-module")
         this.noRecordsFountd = this.page.locator('span:has-text("No Records Found")')
         this.addButton = this.page.getByRole('button', { name: ' Add' });
-
-
     }
 
     async clickperformanceTab() {
         await this.performanceTab.click();
     }
+  
     async verifyPerformancePage() {
         await expect(this.assertPerformancePage).toHaveText('Performance');
     }
