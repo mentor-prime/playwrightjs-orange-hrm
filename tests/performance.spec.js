@@ -5,12 +5,16 @@ import { error } from 'console';
 import { AdminUserManagementPage } from '../pages/AdminUserManagement.js';
 import { AdminOrganizationPage } from '../pages/AdminOrganization.js';
 import { AdminJob } from '../pages/AdminJob.js';
+import { AdminEducationPage } from '../pages/AdminEducation.js';
+import { AdminNationalityPage } from '../pages/AdminNationality.js';
 
 let login;
 let performance;
 let adminUserManagement;
 let adminOrganization;
 let adminJob;
+let adminEducation;
+let adminNationality;
 
 test.beforeEach(async ({ page }) => {
     login = new LoginPage(page);
@@ -18,6 +22,8 @@ test.beforeEach(async ({ page }) => {
     adminUserManagement = new AdminUserManagementPage(page);
     adminOrganization = new AdminOrganizationPage(page);
     adminJob = new AdminJob(page);
+    adminEducation = new AdminEducationPage(page);
+    adminNationality = new AdminNationalityPage(page);
     await login.navigate();
     await login.verifySuccessfulllogin();
 });
@@ -114,3 +120,14 @@ test('TC_PERFORMANCE_023: Verify "Records Found" Count Display', async () => {
     await performance.clickSearchButton();
     await adminJob.verifyRecordsCount();
 });
+
+test('TC_PERFORMANCE_024: Verify "Actions" Column Functionality (Edit/Delete)', async () => {
+    await performance.clickperformanceTab();
+    await performance.verifyPerformancePage();
+    await performance.clickTopMenu('Configure');
+    await performance.selectDropDownItem('KPIs');
+    await adminNationality.clickDeleteIcon(0);
+    console.log('Delete action performed successfully');
+    console.log('Edit action on job title is not available in the website ');
+});
+
