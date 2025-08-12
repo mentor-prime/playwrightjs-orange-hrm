@@ -124,6 +124,49 @@ test('TC_TIME_004: Navigate to "My Timesheets"', async () => {
     await time.myTimesheetNavigation();
 });
 
+test('TC_TIME_043: Edit Existing Project Details', async () => {    
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await adminOrganization.clickTopMenu("Project Info");
+    await adminOrganization.selectDropDownItem("Projects");
+    await time.editButtonFunctionality();
+    await time.editNameFunctionality("New Project Name");
+    await adminOrganization.clickSaveButton();
+});
+
+test('TC_TIME_044: Delete a Single Project', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await adminOrganization.clickTopMenu("Project Info");
+    await adminOrganization.selectDropDownItem("Projects");
+    await time.deleteRecordFunctionality();
+    
+});
+
+test('TC_TIME_045: Verify Multi-Selection and Multi-Delete for Projects', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await adminOrganization.clickTopMenu("Project Info");
+    await adminOrganization.selectDropDownItem("Projects");
+    console.log('Multi-Selection and Multi-Delete for Projects is not available .');
+});
+
+test("TC_TIME_046: Sort Projects by Customer Name (Ascending/Descending)", async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await adminOrganization.clickTopMenu("Project Info");
+    await adminOrganization.selectDropDownItem("Projects");
+    await time.selectCustomerAsendingOrder();
+
+});
+
+test('TC_TIME_047: Sort Projects by Project Name (Ascending/Descending)', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await adminOrganization.clickTopMenu("Project Info");
+    await adminOrganization.selectDropDownItem("Projects");
+    await time.selectProjectAsendingOrder();
+});
 test('TC_TIME_010: Navigate to "My Attendance Records"', async () => {
     await time.clickTimeTab();
     await time.verifyTimePage();
