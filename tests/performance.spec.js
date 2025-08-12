@@ -44,3 +44,11 @@ test('TC_PERFORMANCE_004: Search by Employee Name', async () => {
     await pimEmployeeList.enterEmployeeName('John Doe');
     await adminUserManagement.clickSearchButton();
 });
+
+test('TC_PERFORMANCE_005: Search by Job Title', async () => {
+    await performance.clickperformanceTab();
+    await performance.verifyPerformancePage();
+    await pimEmployeeList.selectDropdown(0);
+    await pimEmployeeList.selectDropdownOption('Software Engineer');
+    await adminUserManagement.clickSearchButton();
+});
