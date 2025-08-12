@@ -17,3 +17,9 @@ test('TC_PERFORMANCE_001: Verify Page Title and Header Elements', async () => {
     await performance.verifyPerformancePage();
 })
 
+test('TC_PERFORMANCE_002: Verify Main Content Area Tabs and Sub-tabs', async () => {
+    await performance.clickperformanceTab();
+    await performance.verifyPerformancePage();
+    await performance.verifyMainContentAreaTabs();
+    await performance.verifySubTabs();
+});
