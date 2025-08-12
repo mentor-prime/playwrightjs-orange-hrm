@@ -147,3 +147,9 @@ test('TC_PERFORMANCE_026: Navigate to "Manage Reviews" Tab', async () => {
     await performance.selectDropDownItem('Manage Reviews');
     await performance.verifyPageHeader('Manage Performance Reviews');
 });
+
+test('TC_PERFORMANCE_027: Verify Left Navigation Menu', async () => {
+    await performance.verifyLeftNavigationMenu();
+    await performance.clickperformanceTab();
+    await performance.verifyPerformancePage();
+});

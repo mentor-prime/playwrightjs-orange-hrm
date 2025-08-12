@@ -8,7 +8,7 @@ class PerformancePage {
         this.assertPerformancePage = this.page.locator(".oxd-text.oxd-text--h6.oxd-topbar-header-breadcrumb-module")
         this.noRecordsFountd = this.page.locator('span:has-text("No Records Found")')
         this.addButton = this.page.getByRole('button', { name: ' Add' });
-
+        this.leftNanigation = this.page.getByLabel('Sidepanel').locator('div').filter({ hasText: 'AdminPIMLeaveTimeRecruitmentMy' });
 
     }
 
@@ -70,6 +70,10 @@ class PerformancePage {
     async assertJobTitle() {
         const jobTitleITmanager = this.page.getByText('IT Manager').first();
         await expect(jobTitleITmanager).toBeVisible();
+    }
+
+    async verifyLeftNavigationMenu() {
+        await expect(this.leftNanigation).toBeVisible();
     }
 }
 
