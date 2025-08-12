@@ -372,3 +372,52 @@ test('TC_TIME_035: Add New Project with Valid Details', async () => {
     await time.clickAddButton();
     await time.addProjectinProjects('John',"Project1",'This is my project','123');
 });
+
+test('TC_TIME_038: Search Projects by Project Name (Partial)', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await time.clickTopMenu("Project Info ");
+    await time.selectDropDownItem('Projects');
+    await time.searchProject("ACME");
+    await time.searchButon();
+});
+
+test('TC_TIME_039: Search Projects by Project Admin (Partial)', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await time.clickTopMenu("Project Info ");
+    await time.selectDropDownItem('Projects');
+    await time.searchByProjectAdmin("AQA POWER");
+    await time.searchButon();
+});
+
+test('TC_TIME_040: Combine Multiple Search Filters', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await time.clickTopMenu("Project Info ");
+    await time.selectDropDownItem('Projects');
+    // await time.enterCustomerName('Internal');
+    await time.searchProject("Recruitment");
+    await time.searchByProjectAdmin("AQA POWER");
+    await time.searchButon();
+});
+
+test('TC_TIME_041: Search for a Non-Existent Project', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await time.clickTopMenu("Project Info ");
+    await time.selectDropDownItem('Projects');
+    await time.searchProject("IPHONE");
+    await time.noRecordsFoundErrorOption();
+});
+
+test('TC_TIME_042: Use "Reset" Button to Clear Filters', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await time.clickTopMenu("Project Info ");
+    await time.selectDropDownItem('Projects');
+    // await time.enterCustomerName('Internal');
+    await time.searchProject("Recruitment");
+    await time.searchByProjectAdmin("AQA POWER");
+    await adminOrganization.clickResetBtn();
+});

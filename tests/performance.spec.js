@@ -1,29 +1,32 @@
 import { test, expect } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage.js';
 import { PerformancePage } from '../pages/Performance.js';
-import { error } from 'console';
-import { AdminUserManagementPage } from '../pages/AdminUserManagement.js';
-import { AdminOrganizationPage } from '../pages/AdminOrganization.js';
 import { AdminJob } from '../pages/AdminJob.js';
+import { AdminUserManagementPage } from '../pages/AdminUserManagement.js';
+import { PIMEmployeeListPage } from '../pages/PIMEmployeeList.js';
+import { AdminOrganizationPage } from '../pages/AdminOrganization.js';
 import { AdminEducationPage } from '../pages/AdminEducation.js';
 import { AdminNationalityPage } from '../pages/AdminNationality.js';
 
 let login;
 let performance;
-let adminUserManagement;
-let adminOrganization;
 let adminJob;
+let adminUserManagement;
+let pimEmployeeList;
+let adminOrganization;
 let adminEducation;
 let adminNationality;
 
 test.beforeEach(async ({ page }) => {
     login = new LoginPage(page);
     performance = new PerformancePage(page);
-    adminUserManagement = new AdminUserManagementPage(page);
-    adminOrganization = new AdminOrganizationPage(page);
     adminJob = new AdminJob(page);
+    adminUserManagement = new AdminUserManagementPage(page);
+    pimEmployeeList = new PIMEmployeeListPage(page);
+    adminOrganization = new AdminOrganizationPage(page);
     adminEducation = new AdminEducationPage(page);
     adminNationality = new AdminNationalityPage(page);
+
     await login.navigate();
     await login.verifySuccessfulllogin();
 });
@@ -33,6 +36,32 @@ test('TC_PERFORMANCE_001: Verify Page Title and Header Elements', async () => {
     await performance.verifyPerformancePage();
 });
 
+test('TC_PERFORMANCE_002: Verify Main Content Area Tabs and Sub-tabs', async () => {
+    await performance.clickperformanceTab();
+    await performance.verifyPerformancePage();
+});
+
+test('TC_PERFORMANCE_003: Search with Default Filters (No Records Found)', async () => {
+    await performance.clickperformanceTab();
+    await performance.verifyPerformancePage();
+    await adminUserManagement.clickSearchButton();
+    await adminJob.verifyRecordsCount();
+});
+
+test('TC_PERFORMANCE_004: Search by Employee Name', async () => {
+    await performance.clickperformanceTab();
+    await performance.verifyPerformancePage();
+    await pimEmployeeList.enterEmployeeName('John Doe');
+    await adminUserManagement.clickSearchButton();
+});
+
+test('TC_PERFORMANCE_005: Search by Job Title', async () => {
+    await performance.clickperformanceTab();
+    await performance.verifyPerformancePage();
+    await pimEmployeeList.selectDropdown(0);
+    await pimEmployeeList.selectDropdownOption('Software Engineer');
+    await adminUserManagement.clickSearchButton();
+});
 
 test('TC_PERFORMANCE_013 - Navigate to "KPIs" Sub-tab', async () => {
     await performance.clickperformanceTab();
@@ -41,7 +70,7 @@ test('TC_PERFORMANCE_013 - Navigate to "KPIs" Sub-tab', async () => {
     await performance.selectDropDownItem('KPIs');
 });
 
-test('TC_PERFORMANCE_014 -  Verify Page Title and Header Elements', async () => {
+test('TC_PERFORMANCE_014 - Verify Page Title and Header Elements', async () => {
     await performance.clickperformanceTab();
     await performance.verifyPerformancePage();
     await performance.clickTopMenu('Configure');
@@ -49,7 +78,7 @@ test('TC_PERFORMANCE_014 -  Verify Page Title and Header Elements', async () => 
     await performance.verifyPageHeader('Key Performance Indicators');
 });
 
-test('TC_PERFORMANCE_015 -  Verify Main Content Area Tabs', async () => {
+test('TC_PERFORMANCE_015 - Verify Main Content Area Tabs', async () => {
     await performance.clickperformanceTab();
     await performance.verifyPerformancePage();
     await performance.clickTopMenu('Configure');
@@ -79,7 +108,7 @@ test('TC_PERFORMANCE_018 - Reset Button Functionality', async () => {
     await performance.verifyPerformancePage();
     await performance.clickTopMenu('Configure');
     await performance.selectDropDownItem('KPIs');
-    await performance.clickJobDropDown('Account Assistant')
+    await performance.clickJobDropDown('Account Assistant');
     await performance.clickResetButton();
 });
 
@@ -109,7 +138,7 @@ test('TC_PERFORMANCE_022: Verify Results Table Columns', async () => {
     await performance.selectDropDownItem('KPIs');
     await performance.clickJobDropDown('VP - Client Services');
     await performance.clickSearchButton();
-    await performance.assertJobTitle()
+    await performance.assertJobTitle();
 });
 
 test('TC_PERFORMANCE_023: Verify "Records Found" Count Display', async () => {
@@ -128,7 +157,7 @@ test('TC_PERFORMANCE_024: Verify "Actions" Column Functionality (Edit/Delete)', 
     await performance.selectDropDownItem('KPIs');
     await adminNationality.clickDeleteIcon(0);
     console.log('Delete action performed successfully');
-    console.log('Edit action on job title is not available in the website ');
+    console.log('Edit action on job title is not available in the website');
 });
 
 test('TC_PERFORMANCE_025: Verify Checkbox Functionality', async () => {
@@ -178,5 +207,15 @@ test.only('TC_PERFORMANCE_031:  Verify Record Found ', async () => {
     await performance.clickperformanceTab();
     await performance.verifyPerformancePage();
     await performance.clickTopMenu('My Tracker');
+    await adminJob.verifyRecordsCount();
+});
+
+test('TC_PERFORMANCE_019: Search by Job Title (Valid Selection)', async () => {
+    await performance.clickperformanceTab();
+    await performance.verifyPerformancePage();
+    await performance.clickTopMenu('Configure');
+    await performance.selectDropDownItem('KPIs');
+    await performance.clickJobDropDown('HR Manager');
+    await performance.clickSearchButton();
     await adminJob.verifyRecordsCount();
 });

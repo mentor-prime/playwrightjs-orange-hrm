@@ -19,6 +19,7 @@ class PerformancePage {
     async clickperformanceTab() {
         await this.performanceTab.click();
     }
+  
     async verifyPerformancePage() {
         await expect(this.assertPerformancePage).toHaveText('Performance');
     }
