@@ -167,7 +167,6 @@ test('TC_TIME_047: Sort Projects by Project Name (Ascending/Descending)', async 
     await adminOrganization.selectDropDownItem("Projects");
     await time.selectProjectAsendingOrder();
 });
-
 test('TC_TIME_010: Navigate to "My Attendance Records"', async () => {
     await time.clickTimeTab();
     await time.verifyTimePage();
