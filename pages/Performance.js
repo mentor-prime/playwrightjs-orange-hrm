@@ -9,7 +9,10 @@ class PerformancePage {
         this.noRecordsFountd = this.page.locator('span:has-text("No Records Found")')
         this.addButton = this.page.getByRole('button', { name: ' Add' });
         this.leftNanigation = this.page.getByLabel('Sidepanel').locator('div').filter({ hasText: 'AdminPIMLeaveTimeRecruitmentMy' });
-
+        this.tabConfigure = this.page.getByRole('listitem').filter({ hasText: 'Configure' });
+        this.tabManageReviews = this.page.getByRole('listitem').filter({ hasText: 'Manage Reviews' });
+        this.tabMyTrackers = this.page.getByRole('listitem').filter({ hasText: 'My Trackers' });
+        this.tabEmployeeTrackers = this.page.getByRole('listitem').filter({ hasText: 'Employee Trackers' });
     }
 
     async clickperformanceTab() {
@@ -74,6 +77,13 @@ class PerformancePage {
 
     async verifyLeftNavigationMenu() {
         await expect(this.leftNanigation).toBeVisible();
+    }
+
+    async verifyContentTabs() {
+        await expect(this.tabConfigure).toBeVisible();
+        await expect(this.tabManageReviews).toBeVisible();
+        await expect(this.tabMyTrackers).toBeVisible();
+        await expect(this.tabEmployeeTrackers).toBeVisible();
     }
 }
 
