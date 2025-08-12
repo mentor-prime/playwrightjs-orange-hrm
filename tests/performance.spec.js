@@ -167,9 +167,16 @@ test('TC_PERFORMANCE_029: Verify Section Title and Add Button', async () => {
     await performance.verifyAddButton();
 });
 
-test.only('TC_PERFORMANCE_030: Verify View Button', async () => {
+test('TC_PERFORMANCE_030: Verify View Button', async () => {
     await performance.clickperformanceTab();
     await performance.verifyPerformancePage();
     await performance.clickTopMenu('My Tracker');
     await performance.verifyViewButton();
+});
+
+test.only('TC_PERFORMANCE_031:  Verify Record Found ', async () => {
+    await performance.clickperformanceTab();
+    await performance.verifyPerformancePage();
+    await performance.clickTopMenu('My Tracker');
+    await adminJob.verifyRecordsCount();
 });
