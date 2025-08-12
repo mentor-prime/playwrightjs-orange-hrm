@@ -389,3 +389,14 @@ test('TC_TIME_039: Search Projects by Project Admin (Partial)', async () => {
     await time.searchByProjectAdmin("AQA POWER");
     await time.searchButon();
 });
+
+test('TC_TIME_040: Combine Multiple Search Filters', async () => {
+    await time.clickTimeTab();
+    await time.verifyTimePage();
+    await time.clickTopMenu("Project Info ");
+    await time.selectDropDownItem('Projects');
+    // await time.enterCustomerName('Internal');
+    await time.searchProject("Recruitment");
+    await time.searchByProjectAdmin("AQA POWER");
+    await time.searchButon();
+});
