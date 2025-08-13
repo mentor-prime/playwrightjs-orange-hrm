@@ -9,6 +9,7 @@ class MyInfoPage{
         this.employeeImage = this.page.getByRole('img', { name: 'profile picture' }).nth(1);
         this.saveButton = this.page.getByRole('button', { name: 'Save' });
         this.errorMessage = this.page.getByText('File type not allowed');
+        this.contactDetailsLink = this.page.getByRole('link', { name: 'Contact Details' });
     }
 
     async clickMyInfoTab() {
@@ -39,6 +40,10 @@ class MyInfoPage{
     async uploadFileError(error) {
         const isVisible = await this.page.getByText(error).isVisible();
         return isVisible;
+    }
+
+    async navigateToContactDetails() {
+        await this.contactDetailsLink.click();
     }
 
 }
