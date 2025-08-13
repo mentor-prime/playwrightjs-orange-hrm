@@ -104,6 +104,12 @@ class PerformancePage {
     async verifyViewButton() {
         await expect(this.viewButton).toBeVisible();
     }
+
+    async verifyManageReviewDropDownItems() {
+        await expect(this.page.getByRole('menuitem', { name: 'My Reviews' })).toBeVisible();
+        await expect(this.page.getByRole('menuitem', { name: 'Manage Reviews' })).toBeVisible();
+        await expect(this.page.getByRole('menuitem', { name: 'Employee Reviews' })).toBeVisible();
+    }
     
     async selectCalender(elementIndex){
         const calendarIcon = this.page.locator('.oxd-icon.bi-calendar').nth(elementIndex);
@@ -125,6 +131,7 @@ class PerformancePage {
     async enterEmployeeName(name) {
         await this.employeeName.fill(name);
     }
+  
     async visiblityOfContent(){
         await expect(this.page.getByRole('button', { name: 'Upgrade' })).toBeVisible;
         await expect(this.page.getByRole('heading', { name: 'Employee Performance Trackers' })).toBeVisible;
