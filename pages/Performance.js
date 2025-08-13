@@ -108,6 +108,21 @@ class PerformancePage {
         await expect(this.page.getByRole('link', { name: 'client brand banner' })).toBeVisible;
         await expect(this.page.getByRole('button', { name: '' })).toBeVisible;
     }
+
+    async visiblityOfLeftNavigation(){
+        await expect(this.page.getByRole('link', { name: 'Admin' })).toBeVisible;
+        await expect(this.page.getByRole('link', { name: 'PIM' })).toBeVisible;
+        await expect(this.page.getByRole('link', { name: 'Leave' })).toBeVisible;
+        await expect(this.page.getByRole('link', { name: 'Time' })).toBeVisible;
+        await expect(this.page.getByRole('link', { name: 'Recruitment' })).toBeVisible;
+        await expect(this.page.getByRole('link', { name: 'My Info' })).toBeVisible;
+        await expect(this.page.getByRole('link', { name: 'Performance' })).toBeVisible;
+        await expect(this.page.getByRole('link', { name: 'Dashboard' })).toBeVisible;
+        await expect(this.page.getByRole('link', { name: 'Directory' })).toBeVisible;
+        await expect(this.page.getByRole('link', { name: 'Maintenance' })).toBeVisible;
+        await expect(this.page.getByRole('link', { name: 'Claim' })).toBeVisible;
+        await expect(this.page.getByRole('link', { name: 'Buzz' })).toBeVisible;
+    }
 }
 
 module.exports = { PerformancePage }
