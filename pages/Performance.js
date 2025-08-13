@@ -101,6 +101,16 @@ class PerformancePage {
     async verifyViewButton() {
         await expect(this.viewButton).toBeVisible();
     }
+
+    
+    async selectCalender(elementIndex){
+        const calendarIcon = this.page.locator('.oxd-icon.bi-calendar').nth(elementIndex);
+        await calendarIcon.click();
+    }
+
+    async selectDate(selectedDate){
+        const date = await this.page.getByText(`${selectedDate}`, { exact: true }).click();
+    }
 }
 
 module.exports = { PerformancePage }
