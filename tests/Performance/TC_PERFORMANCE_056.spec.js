@@ -13,7 +13,7 @@ test.beforeEach(async ({ page }) => {
     await login.verifySuccessfulllogin();
 });
 
-test.only('TC_PERFORMANCE_056: Navigate to "Manage Reviews" Tab', async () => {
+test('TC_PERFORMANCE_056: Navigate to "Manage Reviews" Tab', async () => {
     await performance.clickperformanceTab();
     await performance.verifyPerformancePage();
     await performance.clickTopMenu('Manage Reviews');
