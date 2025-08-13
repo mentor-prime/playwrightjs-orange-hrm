@@ -10,6 +10,7 @@ class MyInfoPage{
         this.saveButton = this.page.getByRole('button', { name: 'Save' });
         this.errorMessage = this.page.getByText('File type not allowed');
         this.contactDetailsLink = this.page.getByRole('link', { name: 'Contact Details' });
+        this.workEmailField = this.page.locator('.oxd-input.oxd-input--focus');
     }
 
     async clickMyInfoTab() {
@@ -44,6 +45,10 @@ class MyInfoPage{
 
     async navigateToContactDetails() {
         await this.contactDetailsLink.click();
+    }
+
+    async enterWorkEmail(email) {
+        await this.workEmailField.fill(email);
     }
 
 }
