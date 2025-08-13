@@ -14,6 +14,7 @@ class PerformancePage {
         this.tabMyTrackers = this.page.getByRole('listitem').filter({ hasText: 'My Trackers' });
         this.tabEmployeeTrackers = this.page.getByRole('listitem').filter({ hasText: 'Employee Trackers' });
         this.viewButton = this.page.getByRole('button', { name: 'View' });
+        this.dateErrorMsg = this.page.locator('.oxd-text.oxd-text--span.oxd-input-field-error-message.oxd-input-group__message')
         this.resetButton = this.page.locator('.oxd-button.oxd-button--medium.oxd-button--ghost')
         this.employeeName = this.page.getByPlaceholder('Type for hints...');
     }
@@ -102,6 +103,19 @@ class PerformancePage {
 
     async verifyViewButton() {
         await expect(this.viewButton).toBeVisible();
+    }
+    
+    async selectCalender(elementIndex){
+        const calendarIcon = this.page.locator('.oxd-icon.bi-calendar').nth(elementIndex);
+        await calendarIcon.click();
+    }
+
+    async selectDate(selectedDate) {
+        const date = await this.page.getByText(`${selectedDate}`, { exact: true }).click();
+    }
+
+    async verifyDateErrorMessage() {
+        await expect(this.dateErrorMsg).toBeVisible();
     }
 
     async clickOnResetButton() {
