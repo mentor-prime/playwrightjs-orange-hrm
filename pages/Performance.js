@@ -14,6 +14,7 @@ class PerformancePage {
         this.tabMyTrackers = this.page.getByRole('listitem').filter({ hasText: 'My Trackers' });
         this.tabEmployeeTrackers = this.page.getByRole('listitem').filter({ hasText: 'Employee Trackers' });
         this.viewButton = this.page.getByRole('button', { name: 'View' });
+        this.dateErrorMsg = this.page.locator('.oxd-text.oxd-text--span.oxd-input-field-error-message.oxd-input-group__message')
     }
 
     async clickperformanceTab() {
@@ -110,6 +111,10 @@ class PerformancePage {
 
     async selectDate(selectedDate) {
         const date = await this.page.getByText(`${selectedDate}`, { exact: true }).click();
+    }
+
+    async verifyDateErrorMessage() {
+        await expect(this.dateErrorMsg).toBeVisible();
     }
 }
 
