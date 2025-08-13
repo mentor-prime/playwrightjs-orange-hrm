@@ -15,6 +15,7 @@ class PerformancePage {
         this.tabEmployeeTrackers = this.page.getByRole('listitem').filter({ hasText: 'Employee Trackers' });
         this.viewButton = this.page.getByRole('button', { name: 'View' });
         this.resetButton = this.page.locator('.oxd-button.oxd-button--medium.oxd-button--ghost')
+        this.employeeName = this.page.getByPlaceholder('Type for hints...');
     }
 
     async clickperformanceTab() {
@@ -105,6 +106,10 @@ class PerformancePage {
 
     async clickOnResetButton() {
         await this.resetButton.click();
+    }
+
+    async enterEmployeeName(name) {
+        await this.employeeName.fill(name);
     }
 }
 
