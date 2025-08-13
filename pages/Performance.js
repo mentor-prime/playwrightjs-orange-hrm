@@ -101,6 +101,13 @@ class PerformancePage {
     async verifyViewButton() {
         await expect(this.viewButton).toBeVisible();
     }
+
+    async visiblityOfContent(){
+        await expect(this.page.getByRole('button', { name: 'Upgrade' })).toBeVisible;
+        await expect(this.page.getByRole('heading', { name: 'Employee Performance Trackers' })).toBeVisible;
+        await expect(this.page.getByRole('link', { name: 'client brand banner' })).toBeVisible;
+        await expect(this.page.getByRole('button', { name: '' })).toBeVisible;
+    }
 }
 
 module.exports = { PerformancePage }
