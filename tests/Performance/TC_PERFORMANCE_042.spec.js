@@ -35,6 +35,5 @@ test('TC_PERFORMANCE_042 - Verify Page Title and Header Elements', async({page})
     await performance.clickperformanceTab();
     await performance.verifyPerformancePage();
     await performance.clickTopMenu('Employee Trackers');
-    await performance.visiblityOfContent();3
-    
+    await performance.visiblityOfContent();
 });
