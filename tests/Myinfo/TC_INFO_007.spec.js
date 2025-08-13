@@ -15,11 +15,11 @@ test.beforeEach(async ({ page }) => {
     await login.verifySuccessfulllogin();
 });
 
-test('TC_MyInfo_007:  Upload Invalid Profile Picture Type', async () => {
+test('TC_INFO_007:  Upload Invalid Profile Picture Type', async () => {
     await myInfo.clickMyInfoTab();
     await myInfo.verifyMyInfoPage();
     await myInfo.clickonEmployeeImage();
-    await myInfo.uploadInvalidFile();
+    await myInfo.uploadInvalidFile("Contourtrainee.txt");
     await myInfo.clickOnSaveButton();
-    await myInfo.errorOnInvalidFileUpload();
+    await myInfo.uploadFileError('File type not allowed');
 });

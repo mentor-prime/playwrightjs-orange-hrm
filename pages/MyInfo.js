@@ -22,10 +22,10 @@ class MyInfoPage{
         await this.employeeImage.click(); 
     }
 
-    async uploadInvalidFile() {
+    async uploadInvalidFile(filePath) {
         const path = require('path');
-        const filePath = path.resolve(__dirname, '../test-data/Contourtrainee.txt');
-        await this.page.setInputFiles('input[type="file"]', filePath);
+        const resolvedPath = path.resolve(__dirname, '../test-data/', filePath);
+        await this.page.setInputFiles('input[type="file"]', resolvedPath);
     }
 
     async clickOnSaveButton() {
@@ -34,6 +34,11 @@ class MyInfoPage{
 
     async errorOnInvalidFileUpload() {
         await expect(this.errorMessage).toBeVisible();
+    }
+
+    async uploadFileError(error) {
+        const isVisible = await this.page.getByText(error).isVisible();
+        return isVisible;
     }
 
 }
