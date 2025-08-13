@@ -108,7 +108,7 @@ class PerformancePage {
         await calendarIcon.click();
     }
 
-    async selectDate(selectedDate){
+    async selectDate(selectedDate) {
         const date = await this.page.getByText(`${selectedDate}`, { exact: true }).click();
     }
 }
