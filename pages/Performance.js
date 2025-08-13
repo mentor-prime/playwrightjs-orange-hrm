@@ -14,6 +14,8 @@ class PerformancePage {
         this.tabMyTrackers = this.page.getByRole('listitem').filter({ hasText: 'My Trackers' });
         this.tabEmployeeTrackers = this.page.getByRole('listitem').filter({ hasText: 'Employee Trackers' });
         this.viewButton = this.page.getByRole('button', { name: 'View' });
+        this.resetButton = this.page.locator('.oxd-button.oxd-button--medium.oxd-button--ghost')
+        this.employeeName = this.page.getByPlaceholder('Type for hints...');
     }
 
     async clickperformanceTab() {
@@ -102,6 +104,13 @@ class PerformancePage {
         await expect(this.viewButton).toBeVisible();
     }
 
+    async clickOnResetButton() {
+        await this.resetButton.click();
+    }
+
+    async enterEmployeeName(name) {
+        await this.employeeName.fill(name);
+    }
     async visiblityOfContent(){
         await expect(this.page.getByRole('button', { name: 'Upgrade' })).toBeVisible;
         await expect(this.page.getByRole('heading', { name: 'Employee Performance Trackers' })).toBeVisible;
