@@ -14,7 +14,7 @@ class ClaimPage {
         this.commentTextarea = page.locator('textarea');
         this.invalidMessage = page.getByText('Invalid');
         this.createButton = page.getByRole('button', { name: 'Create' });
-        
+        this.recordsContainer = this.page.locator('.orangehrm-container');
     }
 
     async clickClaimTab() {
@@ -23,6 +23,7 @@ class ClaimPage {
     async verifyClaimPage() {
         await expect(this.assertClaimPage).toHaveText('Claim');
     }
+
     async clickAssignClaim() {
         await this.assignClaimButton.click();
     }
@@ -53,6 +54,39 @@ class ClaimPage {
 
     async verifyInvalidMessageVisible() {
         await expect(this.invalidMessage).toBeVisible();
+    }
+
+    async clickCreateButton(){
+        await this.page.getByRole('button', { name: 'Create' }).click();
+    }
+
+    async eventErrorMessage(){
+        await expect(this.page.getByText('Required').first()).toBeVisible();
+    }
+
+    async CurrencyErrorMessage(){
+        await expect(this.page.getByText('Required').nth(1)).toBeVisible();
+    }
+
+    async clickEventNameDropDown(){
+        await this.page.locator('form i').first().click();
+    }
+
+    async selectDropDownOption(value) {
+        await this.page.getByRole('option', { name: value }).click();
+    }
+
+    async verifySelectedEvent(value){
+        const cellText = await this.page.getByRole('cell', { name: value }).locator('span').textContent();
+        console.log(cellText);
+    }
+
+    async clickStatusDropDown(){
+        await this.page.locator('form i').nth(1).click();
+    }
+
+    async verifyRecordContainer(){
+        await expect(this.recordsContainer).toBeVisible();
     }
 
 }
