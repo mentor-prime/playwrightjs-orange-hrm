@@ -153,6 +153,11 @@ class PerformancePage {
         await expect(this.page.getByRole('link', { name: 'Claim' })).toBeVisible;
         await expect(this.page.getByRole('link', { name: 'Buzz' })).toBeVisible;
     }
+
+    async searchonEmployeeTracker(op_text){
+        await this.page.locator('div').filter({ hasText: /^Current Employees Only$/ }).nth(2).click();
+        await this.page.getByText(op_text).click();
+    }
 }
 
 module.exports = { PerformancePage }
