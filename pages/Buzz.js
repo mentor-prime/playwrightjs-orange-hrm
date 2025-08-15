@@ -18,6 +18,9 @@ class BuzzPage{
         this.commentIcon = this.page.locator('i.bi-chat-text-fill').first();
         this.commentBox = this.page.getByRole('textbox', { name: 'Write your comment...' });
         this.commentCount = this.page.locator('p.oxd-text.oxd-text--p.orangehrm-buzz-stats-active');
+        this.actionButton = this.page.locator('li > .oxd-icon-button').first()
+        this.deletePostButton = this.page.getByText('Delete Post', { exact: true });
+        this.confirmDeleteButton = page.locator('button.oxd-button--label-danger', { hasText: 'Yes, Delete' });
     }
 
     async clickBuzzTab() {
@@ -131,6 +134,13 @@ class BuzzPage{
         await expect(timestampLocator).toBeVisible({ timeout: 10000 });
         return timestampLocator.textContent();
     }
+
+    async deleteLatestPost(){
+        await this.actionButton.click();
+        await this.deletePostButton.click();
+        await this.confirmDeleteButton.click();
+    }
+
 }
 
 module.exports = { BuzzPage }
