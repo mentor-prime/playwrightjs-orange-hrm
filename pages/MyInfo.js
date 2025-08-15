@@ -52,6 +52,12 @@ class MyInfoPage {
         await this.page.locator('form').getByRole('textbox').first().click();
         await this.page.locator('form').getByRole('textbox').first().fill(name)
     }
+
+    async dropDownFunctionality() {
+        await this.page.locator('div').filter({ hasText: /^Indian$/ }).nth(2).click();
+        await this.page.locator('div').filter({ hasText: /^Single$/ }).nth(2).click();
+        await this.page.locator('div').filter({ hasText: /^A\+$/ }).nth(2).click();
+    }
 }
 
 module.exports = { MyInfoPage }
