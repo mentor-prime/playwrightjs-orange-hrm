@@ -5,6 +5,7 @@ class ClaimPage{
         this.page = page;
         this.claimTab = this.page.locator("[href*='viewClaim']");
         this.assertClaimPage = this.page.locator(".oxd-text.oxd-text--h6.oxd-topbar-header-breadcrumb-module")
+        this.recordsContainer = this.page.locator('.orangehrm-container');
     }
 
     async clickClaimTab() {
@@ -41,6 +42,10 @@ class ClaimPage{
 
     async clickStatusDropDown(){
         await this.page.locator('form i').nth(1).click();
+    }
+
+    async verifyRecordContainer(){
+        await expect(this.recordsContainer).toBeVisible();
     }
 
 }
