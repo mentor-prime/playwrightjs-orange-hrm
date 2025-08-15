@@ -16,5 +16,5 @@ test('TC_LV_016 - Add Entitlement for Individual Employee (Negative Entitlement)
     await leave.clickleaveTab();
     await leave.verifyleavePage();
     await leave.entitlementPageNavigation();
-    await leave.negativeEntitlement('2');
+    await leave.negativeEntitlement('-2');
 });
