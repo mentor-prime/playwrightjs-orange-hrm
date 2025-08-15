@@ -17,8 +17,6 @@ test.beforeEach(async ({ page }) => {
 });
 
 
-
-
 test('TC_INFO_020: Verify Job Details Display', async () => {
     await myInfo.clickMyInfoTab();
     await myInfo.navigateToJobPage();
