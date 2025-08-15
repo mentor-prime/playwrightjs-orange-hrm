@@ -18,8 +18,8 @@ class MyInfoPage {
     }
 
     async editDetails(option_text) {
-        await this.page.locator('div').filter({ hasText: /^Single$/ }).nth(2).click;
-        await this.page.getByRole('listbox').getByText(option_text).click();
+        await this.page.getByText('-- Select --').nth(1).click();
+        await this.page.getByText(option_text).click();
     }
 
     async editGenderDetails(gender) {
