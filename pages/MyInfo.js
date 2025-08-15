@@ -6,6 +6,8 @@ class MyInfoPage{
         this.page = page;
         this.myInfoTab = this.page.locator("[href*='viewMyDetails']");
         this.assertMyInfoPage = this.page.locator(".oxd-text.oxd-text--h6.oxd-topbar-header-breadcrumb-module")
+        this.deleteIcon = page.locator('i.oxd-icon.bi-trash');
+        this.confirmDeleteButton = page.locator('button:has-text("Yes, Delete")');
     }
 
     async clickMyInfoTab() {
@@ -19,8 +21,14 @@ class MyInfoPage{
         await this.page.locator('div').filter({ hasText: /^Single$/ }).nth(2).click;
         await this.page.getByRole('option', { name: option_text }).click();
     }
+
     async editGenderDetails(gender) {
         await this.page.getByText(gender , { exact: true }).click();
+    }
+
+    async deleteAttachment(index) {
+        await this.deleteIcon.nth(index).click();
+        await this.confirmDeleteButton.click();
     }
 }
 
