@@ -19,6 +19,9 @@ class MyInfoPage{
         await this.page.locator('div').filter({ hasText: /^Single$/ }).nth(2).click;
         await this.page.getByRole('option', { name: option_text }).click();
     }
+    async editGenderDetails(gender) {
+        await this.page.getByText(gender , { exact: true }).click();
+    }
 }
 
 module.exports = { MyInfoPage }
