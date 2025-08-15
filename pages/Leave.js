@@ -13,6 +13,11 @@ class LeavePage{
     async verifyleavePage(){
         await expect(this.assertleavePage).toHaveText('Leave');
     }
+
+    async entitlementPageNavigation() {
+        await this.page.getByText('Entitlements').click();
+        await this.page.getByRole('menuitem', { name: 'Add Entitlements' }).click();
+    }
 }
 
 module.exports = { LeavePage }
