@@ -15,6 +15,8 @@ class PerformancePage {
         this.tabEmployeeTrackers = this.page.getByRole('listitem').filter({ hasText: 'Employee Trackers' });
         this.viewButton = this.page.getByRole('button', { name: 'View' });
         this.dateErrorMsg = this.page.locator('.oxd-text.oxd-text--span.oxd-input-field-error-message.oxd-input-group__message')
+        this.resetButton = this.page.locator('.oxd-button.oxd-button--medium.oxd-button--ghost')
+        this.employeeName = this.page.getByPlaceholder('Type for hints...');
     }
 
     async clickperformanceTab() {
@@ -103,6 +105,11 @@ class PerformancePage {
         await expect(this.viewButton).toBeVisible();
     }
 
+    async verifyManageReviewDropDownItems() {
+        await expect(this.page.getByRole('menuitem', { name: 'My Reviews' })).toBeVisible();
+        await expect(this.page.getByRole('menuitem', { name: 'Manage Reviews' })).toBeVisible();
+        await expect(this.page.getByRole('menuitem', { name: 'Employee Reviews' })).toBeVisible();
+    }
     
     async selectCalender(elementIndex){
         const calendarIcon = this.page.locator('.oxd-icon.bi-calendar').nth(elementIndex);
@@ -115,6 +122,36 @@ class PerformancePage {
 
     async verifyDateErrorMessage() {
         await expect(this.dateErrorMsg).toBeVisible();
+    }
+
+    async clickOnResetButton() {
+        await this.resetButton.click();
+    }
+
+    async enterEmployeeName(name) {
+        await this.employeeName.fill(name);
+    }
+  
+    async visiblityOfContent(){
+        await expect(this.page.getByRole('button', { name: 'Upgrade' })).toBeVisible;
+        await expect(this.page.getByRole('heading', { name: 'Employee Performance Trackers' })).toBeVisible;
+        await expect(this.page.getByRole('link', { name: 'client brand banner' })).toBeVisible;
+        await expect(this.page.getByRole('button', { name: '' })).toBeVisible;
+    }
+
+    async visiblityOfLeftNavigation(){
+        await expect(this.page.getByRole('link', { name: 'Admin' })).toBeVisible;
+        await expect(this.page.getByRole('link', { name: 'PIM' })).toBeVisible;
+        await expect(this.page.getByRole('link', { name: 'Leave' })).toBeVisible;
+        await expect(this.page.getByRole('link', { name: 'Time' })).toBeVisible;
+        await expect(this.page.getByRole('link', { name: 'Recruitment' })).toBeVisible;
+        await expect(this.page.getByRole('link', { name: 'My Info' })).toBeVisible;
+        await expect(this.page.getByRole('link', { name: 'Performance' })).toBeVisible;
+        await expect(this.page.getByRole('link', { name: 'Dashboard' })).toBeVisible;
+        await expect(this.page.getByRole('link', { name: 'Directory' })).toBeVisible;
+        await expect(this.page.getByRole('link', { name: 'Maintenance' })).toBeVisible;
+        await expect(this.page.getByRole('link', { name: 'Claim' })).toBeVisible;
+        await expect(this.page.getByRole('link', { name: 'Buzz' })).toBeVisible;
     }
 }
 
