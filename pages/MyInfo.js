@@ -27,6 +27,10 @@ class MyInfoPage {
         await expect(this.page.getByText('Expected format: admin@')).toBeVisible();
     }
 
+    async clicEmergencyContactAddButton(){
+        await this.page.getByRole('button', { name: ' Add' }).first().click();
+    }
+
 }
 
 module.exports = { MyInfoPage }
