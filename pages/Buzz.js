@@ -124,6 +124,13 @@ class BuzzPage{
         return this.page.locator('.orangehrm-buzz-profile-image > img').first().getAttribute('src');
     }
 
+    async getPostTimeStamp() {
+        const timestampLocator = this.page.locator('.orangehrm-buzz-post-timestamp').first();
+        const count = await this.page.locator('.orangehrm-buzz-post-timestamp').count();
+        console.log('Timestamp elements found:', count);
+        await expect(timestampLocator).toBeVisible({ timeout: 10000 });
+        return timestampLocator.textContent();
+    }
 }
 
 module.exports = { BuzzPage }
