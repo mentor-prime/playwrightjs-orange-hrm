@@ -6,6 +6,7 @@ class MyInfoPage {
         this.page = page;
         this.myInfoTab = this.page.locator("[href*='viewMyDetails']");
         this.assertMyInfoPage = this.page.locator(".oxd-text.oxd-text--h6.oxd-topbar-header-breadcrumb-module")
+        this.fieldErrorMessage = this.page.locator(".oxd-text.oxd-text--span.oxd-input-field-error-message.oxd-input-group__message");
     }
 
     async clickMyInfoTab() {
@@ -29,6 +30,10 @@ class MyInfoPage {
 
     async clicEmergencyContactAddButton(){
         await this.page.getByRole('button', { name: ' Add' }).first().click();
+    }
+
+    async verifyFieldMissingError(){
+        await expect(this.fieldErrorMessage).toBeVisible();
     }
 
 }
