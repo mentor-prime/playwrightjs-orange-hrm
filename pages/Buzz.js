@@ -7,8 +7,10 @@ class BuzzPage{
         this.assertBuzzPage = this.page.locator(".oxd-text.oxd-text--h6.oxd-topbar-header-breadcrumb-module")
         this.postText = this.page.getByRole('textbox', { name: 'What\'s on your mind?' })
         this.postButton = this.page.getByRole('button', { name: 'Post', exact: true });
-        this.saveSuccessToast = this.page.getByText('SuccessSuccessfully Saved', { exact: true });
+        this.saveSuccessToast = this.page.getByText('SuccessSuccessfully Saved×')
         this.latestPost = this.page.locator("div.oxd-text.oxd-text--p.oxd-post-text");
+        this.sharePhoto = this.page.getByRole('button', { name: 'Share Photos' });
+        this.shareButton = this.page.getByRole('button', { name: 'Share', exact: true });
     }
 
     async clickBuzzTab() {
@@ -18,11 +20,11 @@ class BuzzPage{
         await expect(this.assertBuzzPage).toHaveText('Buzz');
     }
 
-    async createPostText(text) {
+    async enterPostText(text) {
         await this.postText.fill(text);
     }
 
-    async clickOnPostButton() {
+    async clickPostButton() {
         await this.postButton.click();
     }
 
@@ -38,6 +40,18 @@ class BuzzPage{
 
     async checkLatestPost(text) {
         await expect(this.latestPost).toHaveText(text);
+    }
+
+    async clickSharePhotosButton() {
+        await this.sharePhoto.click();
+    }
+
+    async uploadImageToPost(filePath) {
+        await this.page.setInputFiles('input[type="file"]', filePath);
+    }
+
+    async clickShareButton() {
+        await this.shareButton.click();
     }
 }
 
