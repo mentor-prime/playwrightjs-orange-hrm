@@ -69,7 +69,16 @@ class MaintenancePage {
   async errorMessage(){
     await expect(this.errormsg).toBeVisible();
   }
-
+  async verifyVisibilityOfButton(){
+    await expect(this.cancelButton).toBeVisible();
+  }
+  
+  async verifyUserNameVisibilty(){
+    await expect(this.inputPass).toBeVisible();
+  }
+  async vefiryConfirmButtonVisibility(){
+    await expect(this.confirmButton).toBeVisible();
+  }
 }
 
 module.exports = { MaintenancePage }
