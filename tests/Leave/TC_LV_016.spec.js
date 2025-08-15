@@ -12,7 +12,7 @@ test.beforeEach(async ({ page }) => {
     await login.verifySuccessfulllogin();
 });
 
-test('TC_LV_015 - Add Entitlement for Individual Employee (Positive)', async () => {
+test('TC_LV_016 - Add Entitlement for Individual Employee (Negative Entitlement)', async () => {
     await leave.clickleaveTab();
     await leave.verifyleavePage();
     await leave.entitlementPageNavigation();
