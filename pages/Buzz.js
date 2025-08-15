@@ -13,7 +13,7 @@ class BuzzPage{
         this.shareButton = this.page.getByRole('button', { name: 'Share', exact: true });
         this.invalidFileTypeError = this.page.getByRole('alert').locator('div').filter({ hasText: 'Only \'gif\', \'png\', \'jpg\', \'' });
         this.likeButton = this.page.locator('#heart-svg').first();
-        this.likeCount= this.page.locator('div').filter({ hasText: /^1 Like$/ }).first();
+        this.likeCount = this.page.locator('div').filter({ hasText: /^\d+ Like(s)?$/ }).first();
     }
 
     async clickBuzzTab() {
@@ -65,8 +65,26 @@ class BuzzPage{
         await this.likeButton.click();
     }
 
+    async getLikeCount() {
+        const text = await this.likeCount.textContent();
+        const count = parseInt(text);
+        return count;
+    }
+
     async verifyLikeButtonFunctionality() {
-        await expect(this.likeCount).toBeVisible();
+        const countBefore = await this.getLikeCount();
+        await this.likeButton.click();
+        await this.page.waitForTimeout(1000);
+        const countAfter = await this.getLikeCount();
+        expect(countAfter).toBe(countBefore + 1);
+    }
+
+    async verifyDisLikeButtonFunctionality() {
+        const countBefore = await this.getLikeCount();
+        await this.likeButton.click();
+        await this.page.waitForTimeout(1000);
+        const countAfter = await this.getLikeCount();
+        expect(countAfter).toBe(countBefore - 1);
     }
 }
 
