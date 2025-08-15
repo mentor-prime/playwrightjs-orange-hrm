@@ -12,6 +12,8 @@ class BuzzPage{
         this.sharePhoto = this.page.getByRole('button', { name: 'Share Photos' });
         this.shareButton = this.page.getByRole('button', { name: 'Share', exact: true });
         this.invalidFileTypeError = this.page.getByRole('alert').locator('div').filter({ hasText: 'Only \'gif\', \'png\', \'jpg\', \'' });
+        this.likeButton = this.page.locator('#heart-svg').first();
+        this.likeCount= this.page.locator('div').filter({ hasText: /^1 Like$/ }).first();
     }
 
     async clickBuzzTab() {
@@ -57,6 +59,14 @@ class BuzzPage{
 
     async verifyInvalidFileTypeError() {
         await expect(this.invalidFileTypeError).toBeVisible();
+    }
+
+    async clickLikeButton(){
+        await this.likeButton.click();
+    }
+
+    async verifyLikeButtonFunctionality() {
+        await expect(this.likeCount).toBeVisible();
     }
 }
 
