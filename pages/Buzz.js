@@ -13,7 +13,9 @@ class BuzzPage{
         this.shareButton = this.page.getByRole('button', { name: 'Share', exact: true });
         this.invalidFileTypeError = this.page.getByRole('alert').locator('div').filter({ hasText: 'Only \'gif\', \'png\', \'jpg\', \'' });
         this.likeButton = this.page.locator('#heart-svg').first();
-        this.likeCount = this.page.locator('div').filter({ hasText: /^\d+ Like(s)?$/ }).first();
+        this.likeCount = this.page.locator('div').filter({ hasText: /^\d+ Like(s)?$/ }).first();    
+        this.commentIcon = this.page.locator('i.bi-chat-text-fill').first();
+        this.commentBox = this.page.getByRole('textbox', { name: 'Write your comment...' });
     }
 
     async clickBuzzTab() {
@@ -85,6 +87,22 @@ class BuzzPage{
         await this.page.waitForTimeout(1000);
         const countAfter = await this.getLikeCount();
         expect(countAfter).toBe(countBefore - 1);
+    }
+
+    async clickCommentIcon() {
+        await this.commentIcon.click();
+    }
+
+    async clickCommentBox(){
+        await this.commentBox.click();
+    }
+
+    async enterCommentText(text) {
+        await this.commentBox.fill(text);
+    }
+
+    async submitComment() {
+        await this.commentBox.press('Enter');
     }
 }
 
