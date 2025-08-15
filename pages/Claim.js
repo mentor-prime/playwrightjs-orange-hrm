@@ -1,6 +1,6 @@
 const { expect } = require('@playwright/test');
 
-class ClaimPage{
+class ClaimPage {
     constructor(page) {
         this.page = page;
         this.claimTab = this.page.locator("[href*='viewClaim']");
@@ -14,12 +14,13 @@ class ClaimPage{
         this.commentTextarea = page.locator('textarea');
         this.invalidMessage = page.getByText('Invalid');
         this.createButton = page.getByRole('button', { name: 'Create' });
+        
     }
 
     async clickClaimTab() {
         await this.claimTab.click();
     }
-    async verifyClaimPage(){
+    async verifyClaimPage() {
         await expect(this.assertClaimPage).toHaveText('Claim');
     }
     async clickAssignClaim() {
@@ -50,7 +51,6 @@ class ClaimPage{
         await this.createButton.click();
     }
 
-    // Assertions
     async verifyInvalidMessageVisible() {
         await expect(this.invalidMessage).toBeVisible();
     }
