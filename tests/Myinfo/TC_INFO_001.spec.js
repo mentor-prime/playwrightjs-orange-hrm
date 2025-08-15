@@ -12,7 +12,7 @@ test.beforeEach(async ({ page }) => {
     await login.verifySuccessfulllogin();
 });
 
-test('TC_MyInfo_001: Verify Apply MyInfo page loads correctly', async () => {
+test('TC_Info_001: Verify Apply MyInfo page loads correctly', async () => {
     await myInfo.clickMyInfoTab();
     await myInfo.verifyMyInfoPage();
 });
