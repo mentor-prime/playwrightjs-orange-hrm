@@ -11,6 +11,12 @@ class MyInfoPage{
         this.errorMessage = this.page.getByText('File type not allowed');
         this.contactDetailsLink = this.page.getByRole('link', { name: 'Contact Details' });
         this.workEmailField = this.page.locator('.oxd-input.oxd-input--focus');
+        this.street1Field = this.page.locator('.oxd-input.oxd-input--active').nth(0);
+        this.street2Field = this.page.locator('.oxd-input.oxd-input--active').nth(1);
+        this.cityField = this.page.locator('.oxd-input.oxd-input--active').nth(2);
+        this.stateField = this.page.locator('.oxd-input.oxd-input--active').nth(3);
+        this.zipCodeField = this.page.locator('.oxd-input.oxd-input--active').nth(4);
+        this.countryDropdown = this.page.locator('form i');
     }
 
     async clickMyInfoTab() {
@@ -49,6 +55,17 @@ class MyInfoPage{
 
     async enterWorkEmail(email) {
         await this.workEmailField.fill(email);
+    }
+
+    async enterAddress(street1, street2, city, state, zipCode, country) {
+        await this.street1Field.fill(street1);
+        await this.street2Field.fill(street2);
+        await this.cityField.fill(city);
+        await this.stateField.fill(state);
+        await this.zipCodeField.fill(zipCode);
+        await this.countryDropdown.click();
+        await this.countryDropdown.getByRole('option', { name: country });
+
     }
 
 }
