@@ -32,6 +32,10 @@ class MaintenancePage{
         await expect(this.page.getByRole('button', { name: '' })).toBeVisible();
         await expect(this.page.getByRole('link', { name: 'client brand banner' })).toBeVisible();
     }
+
+    async verifySidesTabs() {
+        await expect(this.page.getByLabel('Sidepanel').locator('div').filter({ hasText: 'AdminPIMLeaveTimeRecruitmentMy' })).toBeVisible();
+    }
 }
 
 module.exports = { MaintenancePage }
