@@ -5,7 +5,8 @@ class MyInfoPage{
     constructor(page) {
         this.page = page;
         this.myInfoTab = this.page.locator("[href*='viewMyDetails']");
-        this.assertMyInfoPage = this.page.locator(".oxd-text.oxd-text--h6.oxd-topbar-header-breadcrumb-module")
+        this.assertMyInfoPage = this.page.locator(".oxd-text.oxd-text--h6.oxd-topbar-header-breadcrumb-module");
+        this.salaryTab = this.page.locator("[href*='viewSalaryList']");
     }
 
     async clickMyInfoTab() {
@@ -13,6 +14,10 @@ class MyInfoPage{
     }
     async verifyMyInfoPage(){
         await expect(this.assertMyInfoPage).toHaveText('PIM');
+    }
+
+    async clickSalaryTab() {
+        await this.salaryTab.click();
     }
 }
 
