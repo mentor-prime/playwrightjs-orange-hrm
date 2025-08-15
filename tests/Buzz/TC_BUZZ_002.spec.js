@@ -12,7 +12,7 @@ test.beforeEach(async ({ page }) => {
     await login.verifySuccessfulllogin();
 });
 
-test('TC_Buzz_002: Verify Page Title', async () => {
+test('TC_BUZZ_002: Verify Page Title', async () => {
     await buzz.clickBuzzTab();
     await buzz.verifyBuzzPage();
 });
