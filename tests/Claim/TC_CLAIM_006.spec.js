@@ -24,4 +24,5 @@ test('TC_Claim_006: Verify Filtering My Claims by Event Name', async () => {
     await adminOrganization.clickTopMenu('My Claims');
     await claim.clickEventNameDropDown();
     await claim.selectDropDownOption("Accommodation");
+    await claim.verifySelectedEvent("Accommodation");
 });
