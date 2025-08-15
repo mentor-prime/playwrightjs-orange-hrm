@@ -2,7 +2,6 @@ import { test, expect } from '@playwright/test';
 import { LoginPage } from '../../pages/LoginPage.js';
 import { ClaimPage } from '../../pages/Claim.js';
 import { AdminOrganizationPage } from '../../pages/AdminOrganization.js';
-import { callbackify } from 'util';
 
 let login;
 let claim;
@@ -16,7 +15,7 @@ test.beforeEach(async ({ page }) => {
     await login.verifySuccessfulllogin();
 });
 
-test('TC_Claim_001: Verify Required Fields for Employee Claim Submission', async () => {
+test('TC_Claim_003: Verify Required Fields for Employee Claim Submission', async () => {
     await claim.clickClaimTab();
     await claim.verifyClaimPage();
     await adminOrganization.clickTopMenu('Submit Claim');
