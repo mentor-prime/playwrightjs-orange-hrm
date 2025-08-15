@@ -28,7 +28,11 @@ class MyInfoPage {
         this.loginButton = this.page.getByRole('button', { name: 'Login' });
         this.immigrationLink = this.page.getByRole('link', { name: 'Immigration' });
         this.addButton = this.page.getByRole('button', { name: ' Add' }).first();
-
+        this.immigrationLink = this.page.getByRole('link', { name: 'Immigration' });
+        this.passportNumber = this.page.locator('div:nth-child(2) > .oxd-input').first();
+        this.eligibleStatus = this.page.locator('div:nth-child(4) > .oxd-input-group > div:nth-child(2) > .oxd-input');
+        this.issuedBy = this.page.locator('form i').nth(2);
+        this.comment = this.page.getByRole('textbox', { name: 'Type Comments here' });
     }
 
     async clickMyInfoTab() {
@@ -45,15 +49,15 @@ class MyInfoPage {
         await this.addButton.click();
     }
 
-   async navigateToJobPage() {
+    async navigateToJobPage() {
         await this.jobPageLink.click();
     }
- 
+
     async openDependents() {
         await this.myInfoLink.click();
         await this.dependentsLink.click();
     }
- 
+
     async addDependent(name, relationship, dateString) {
         await this.addButton.click();
         await this.nameField.fill(name);
@@ -62,8 +66,6 @@ class MyInfoPage {
         await this.selectDateOfBirth(dateString); // call directly
         await this.saveButton.click();
     }
- 
- 
     async editDependent(relationship, description) {
         await this.editButton.click();
         await this.relationshipDropdown.click();
@@ -71,40 +73,89 @@ class MyInfoPage {
         await this.page.getByRole('textbox').nth(2).fill(description);
         await this.saveButton.click();
     }
- 
+
     async deleteDependent() {
         await this.deleteButton.click();
         await this.confirmDeleteButton.click();
     }
- 
+
     async selectDateOfBirth(dateString) {
         const [year, month, day] = dateString.split('-');
- 
+
         // Open date picker
         await this.page.locator('form i').nth(1).click();
- 
+
         // Click year dropdown
         await this.page.locator('.oxd-date-input-calendar .oxd-calendar-selector-year').click();
- 
+
         // Select year
         await this.page.getByText(year, { exact: true }).click();
- 
+
         // Click month dropdown (so month list appears)
         await this.page.locator('.oxd-date-input-calendar .oxd-calendar-selector-month').click();
- 
+
         // Month names array
         const monthNames = [
             "January", "February", "March", "April", "May", "June",
             "July", "August", "September", "October", "November", "December"
         ];
- 
+
         // Select month
         await this.page.getByText(monthNames[parseInt(month) - 1], { exact: true }).click();
- 
+
         // Select day
         await this.page.getByText(day.replace(/^0/, ''), { exact: true }).click();
     }
-    
+    async clickSave() {
+        await this.saveButton.click();
+    }
+
+    async clickEdit() {
+        await this.editButton.click();
+    }
+
+    async clickDelete() {
+        await this.deleteButton.click();
+        await this.confirmDeleteButton.click();
+    }
+
+    async selectDate(fieldIndex, dateString) {
+        const [year, month, day] = dateString.split('-');
+        await this.page.locator('form i').nth(fieldIndex).click();
+        await this.page.locator('.oxd-date-input-calendar .oxd-calendar-selector-year').click();
+        await this.page.getByText(year, { exact: true }).click();
+        await this.page.locator('.oxd-date-input-calendar .oxd-calendar-selector-month').click();
+        const monthNames = [
+            "January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"
+        ];
+        await this.page.getByText(monthNames[parseInt(month) - 1], { exact: true }).click();
+        await this.page.getByText(day.replace(/^0/, ''), { exact: true }).click();
+    }
+
+    async enterPassportNumber(passportNumber) {
+        await this.passportNumber.fill(passportNumber);
+    }
+
+    async enterEligibleStatus(status) {
+        await this.eligibleStatus.fill(status);
+    }
+
+    async selectNationality(nationality) {
+        await this.issuedBy.click();
+        await this.page
+            .locator('.oxd-select-dropdown') 
+            .getByRole('option', { name: nationality, exact: true })
+            .click();
+    }
+
+    async enterComment(comment) {
+        await this.comment.fill(comment);
+    }
+
+    async navigateToImmigration() {
+        await this.immigrationLink.click();
+    }
 
 }
 
