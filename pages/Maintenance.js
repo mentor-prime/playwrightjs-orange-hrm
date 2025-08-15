@@ -38,7 +38,7 @@ class MaintenancePage{
     }
 
     async verifyPurgeNavigation() {
-        await expect(this.page.thisgetByRole('listitem').filter({ hasText: 'Purge Records' })).toBeVisible();
+        await expect(this.page.getByRole('listitem').filter({ hasText: 'Purge Records' })).toBeVisible();
     }
 
     async clickAccessRecords() {

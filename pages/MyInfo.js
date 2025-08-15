@@ -17,9 +17,9 @@ class MyInfoPage {
         await expect(this.assertMyInfoPage).toHaveText('PIM');
     }
 
-    async editDetails(option_textss) {
+    async editDetails(option_text) {
         await this.page.locator('div').filter({ hasText: /^Single$/ }).nth(2).click;
-        await this.page.getByRole('option', { name: option_text }).click();
+        await this.page.getByRole('listbox').getByText(option_text).click();
     }
 
     async editGenderDetails(gender) {
@@ -43,7 +43,7 @@ class MyInfoPage {
 
     async clearingCookie() {
         const start = Date.now();
-        await page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewPersonalDetails/empNumber/7');
+        await this.page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewPersonalDetails/empNumber/7');
         const end = Date.now();
         console.log(`Page loaded in ${end - start} ms`);
     }
@@ -54,9 +54,8 @@ class MyInfoPage {
     }
 
     async dropDownFunctionality() {
-        await this.page.locator('div').filter({ hasText: /^Indian$/ }).nth(2).click();
-        await this.page.locator('div').filter({ hasText: /^Single$/ }).nth(2).click();
-        await this.page.locator('div').filter({ hasText: /^A\+$/ }).nth(2).click();
+        await this.page.getByText('-- Select --').first().click();
+        await this.page.getByText('-- Select --').nth(1).click();
     }
 }
 
