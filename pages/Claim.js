@@ -25,6 +25,17 @@ class ClaimPage{
     async CurrencyErrorMessage(){
         await expect(this.page.getByText('Required').nth(1)).toBeVisible();
     }
+
+    async clickEventNameDropDown(){
+        await this.page.locator('form i').first().click();
+    }
+
+    async selectDropDownOption(value) {
+        await this.page.getByRole('option', { name: value }).click();
+        const cellText = await this.page.getByRole('cell', { name: value }).locator('span').textContent();
+        console.log(cellText);
+    }
+
 }
 
 module.exports = { ClaimPage }
