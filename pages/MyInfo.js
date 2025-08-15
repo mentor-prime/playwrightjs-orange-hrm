@@ -65,7 +65,6 @@ class MyInfoPage{
         await this.zipCodeField.fill(zipCode);
         await this.countryDropdown.click();
         await this.countryDropdown.getByRole('option', { name: country });
-
     }
 
 }
