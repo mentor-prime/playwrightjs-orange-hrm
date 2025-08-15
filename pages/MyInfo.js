@@ -1,7 +1,7 @@
 
 const { expect } = require('@playwright/test');
 
-class MyInfoPage{
+class MyInfoPage {
     constructor(page) {
         this.page = page;
         this.myInfoTab = this.page.locator("[href*='viewMyDetails']");
@@ -11,9 +11,22 @@ class MyInfoPage{
     async clickMyInfoTab() {
         await this.myInfoTab.click();
     }
-    async verifyMyInfoPage(){
+    async verifyMyInfoPage() {
         await expect(this.assertMyInfoPage).toHaveText('PIM');
     }
+
+    async clickNavbarItem(value) {
+        await this.page.getByRole('link', { name: value }).click();
+    }
+
+    async enterInputByIndex(index, text) {
+        await this.page.locator(`(//input[@class='oxd-input oxd-input--active'])[${index}]`).fill(text);
+    }
+
+    async invalidEmailError(){
+        await expect(this.page.getByText('Expected format: admin@')).toBeVisible();
+    }
+
 }
 
 module.exports = { MyInfoPage }
