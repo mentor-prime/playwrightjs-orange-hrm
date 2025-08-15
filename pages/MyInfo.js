@@ -47,6 +47,11 @@ class MyInfoPage {
         const end = Date.now();
         console.log(`Page loaded in ${end - start} ms`);
     }
+
+    async checkValidation(name) {
+        await this.page.locator('form').getByRole('textbox').first().click();
+        await this.page.locator('form').getByRole('textbox').first().fill(name)
+    }
 }
 
 module.exports = { MyInfoPage }

@@ -17,4 +17,3 @@ test("TC_INFO_042 - Save Button Disabled when No Changes", async () => {
     await myInfo.verifyMyInfoPage();
     await myInfo.clicksaveButton();
 });
-
