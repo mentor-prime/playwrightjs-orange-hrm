@@ -11,6 +11,8 @@ class MyInfoPage{
         this.addExperienceTab = this.page.locator('.oxd-button').first();
         this.companyNameinput = this.page.locator('form').getByRole('textbox').first();
         this.jobTitleInput = this.page.locator('form').getByRole('textbox').nth(1);
+        this.addEducationTab = this.page.locator('.oxd-button').nth(1);
+        this.educationLevelDropdown = this.page.locator('form i').first();
         
     }
 
@@ -36,6 +38,15 @@ class MyInfoPage{
     async fillExperienceDetails(companyName, jobTitle) {
         await this.companyNameinput.fill(companyName);
         await this.jobTitleInput.fill(jobTitle);
+    }
+
+    async clickAddEducationTab() {
+        await this.addEducationTab.click();
+    }
+
+    async selectEducationLevel(level) {
+        await this.educationLevelDropdown.click();
+        await this.page.locator(`text=${level}`).click();
     }
 
 }
