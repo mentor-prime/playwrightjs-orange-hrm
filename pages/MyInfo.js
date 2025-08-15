@@ -33,6 +33,7 @@ class MyInfoPage {
         this.eligibleStatus = this.page.locator('div:nth-child(4) > .oxd-input-group > div:nth-child(2) > .oxd-input');
         this.issuedBy = this.page.locator('form i').nth(2);
         this.comment = this.page.getByRole('textbox', { name: 'Type Comments here' });
+        this.expiryDateErrorMsg=this.page.getByText('Expiry date should be after');
     }
 
     async clickMyInfoTab() {
@@ -156,7 +157,10 @@ class MyInfoPage {
     async navigateToImmigration() {
         await this.immigrationLink.click();
     }
-
+    
+    async expiryDateErrorMsgDisplay(){
+        await expect (this.expiryDateErrorMsg).toBeVisible();
+    }
 }
 
 module.exports = { MyInfoPage }
