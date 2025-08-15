@@ -22,6 +22,10 @@ class LeavePage{
     async clickLeaveStatus(value){
         await this.page.getByRole('option', { name: value }).click();
     }
+
+    async clickLeaveTypeDropDown(){
+        await this.page.locator("(//i)[18]").click();
+    }
 }
 
 module.exports = { LeavePage }
