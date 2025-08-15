@@ -17,6 +17,7 @@ class PerformancePage {
         this.dateErrorMsg = this.page.locator('.oxd-text.oxd-text--span.oxd-input-field-error-message.oxd-input-group__message')
         this.resetButton = this.page.locator('.oxd-button.oxd-button--medium.oxd-button--ghost')
         this.employeeName = this.page.getByPlaceholder('Type for hints...');
+        this.saveButton = page.getByRole('button', { name: 'Save' });
     }
 
     async clickperformanceTab() {
@@ -154,6 +155,10 @@ class PerformancePage {
         await expect(this.page.getByRole('link', { name: 'Buzz' })).toBeVisible;
     }
 
+    async clickSaveButton(index) {
+        await this.saveButton.nth(index).click();
+    }
+  
     async searchonEmployeeTracker(op_text) {
         await this.page.locator('div').filter({ hasText: /^Current Employees Only$/ }).nth(2).click();
         await this.page.getByText(op_text).click();
