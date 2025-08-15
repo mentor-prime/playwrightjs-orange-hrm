@@ -30,6 +30,10 @@ class MyInfoPage{
         await this.deleteIcon.nth(index).click();
         await this.confirmDeleteButton.click();
     }
+
+    async clicksaveButton() {
+        await this.page.getByText(' Save ', { exact: true }).click();
+    }
 }
 
 module.exports = { MyInfoPage }
