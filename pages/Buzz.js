@@ -1,4 +1,5 @@
 const { expect } = require('@playwright/test');
+const { text } = require('stream/consumers');
 
 class BuzzPage{
     constructor(page) {
@@ -17,6 +18,7 @@ class BuzzPage{
         this.commentIcon = this.page.locator('i.bi-chat-text-fill').first();
         this.commentBox = this.page.getByRole('textbox', { name: 'Write your comment...' });
         this.commentCount = this.page.locator('p.oxd-text.oxd-text--p.orangehrm-buzz-stats-active');
+        this.latestPost = this.page.getByText(text, { exact: true });
     }
 
     async clickBuzzTab() {
@@ -109,6 +111,12 @@ class BuzzPage{
     async getCommentCount() {
         return await this.commentCount.count();
     }
+
+    async verifyRecentPost(text) {
+        const postLocator = this.page.getByText(text, { exact: true }).first();
+        await expect(postLocator).toBeVisible();
+    }
+
 }
 
 module.exports = { BuzzPage }
