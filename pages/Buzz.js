@@ -16,6 +16,7 @@ class BuzzPage{
         this.likeCount = this.page.locator('div').filter({ hasText: /^\d+ Like(s)?$/ }).first();    
         this.commentIcon = this.page.locator('i.bi-chat-text-fill').first();
         this.commentBox = this.page.getByRole('textbox', { name: 'Write your comment...' });
+        this.commentCount = this.page.locator('p.oxd-text.oxd-text--p.orangehrm-buzz-stats-active');
     }
 
     async clickBuzzTab() {
@@ -103,6 +104,10 @@ class BuzzPage{
 
     async submitComment() {
         await this.commentBox.press('Enter');
+    }
+
+    async getCommentCount() {
+        return await this.commentCount.count();
     }
 }
 
