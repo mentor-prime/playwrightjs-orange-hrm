@@ -26,6 +26,12 @@ class MaintenancePage{
     async verifymaintenancePage(){
         await expect(this.assertmaintenancePage).toHaveText('Maintenance');
     }
+
+    async verifyTabs() {
+        await expect(this.page.getByRole('button', { name: 'Upgrade' })).toBeVisible();
+        await expect(this.page.getByRole('button', { name: '' })).toBeVisible();
+        await expect(this.page.getByRole('link', { name: 'client brand banner' })).toBeVisible();
+    }
 }
 
 module.exports = { MaintenancePage }
