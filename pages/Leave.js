@@ -36,6 +36,18 @@ class LeavePage{
     async enterToDate(date){
         await this.toDate.fill(date);
     }
+
+    async entitlementPageNavigation() {
+        await this.page.getByText('Entitlements').click();
+        await this.page.getByRole('menuitem', { name: 'Add Entitlements' }).click();
+    }
+     async positiveEntitlement(leave) {
+        await this.page.getByRole('textbox').nth(2).fill(leave);
+    }
+    async negativeEntitlement(leave) {
+        await this.page.getByRole('textbox').nth(2).fill(leave);
+        await expect(this.page.getByText('Should be a number with upto')).toBeVisible();
+    }
 }
 
 module.exports = { LeavePage }
