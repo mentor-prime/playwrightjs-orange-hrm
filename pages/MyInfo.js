@@ -34,6 +34,9 @@ class MyInfoPage {
         this.issuedBy = this.page.locator('form i').nth(2);
         this.comment = this.page.getByRole('textbox', { name: 'Type Comments here' });
         this.expiryDateErrorMsg=this.page.getByText('Expiry date should be after');
+        this.jobDetailHeading=this.page.getByRole('heading', { name: 'Job Details' });
+        this.joinDateLAble=this.page.getByText('Joined Date');
+        this.jobTitleLabel=this.page.getByText('Job Title');
     }
 
     async clickMyInfoTab() {
@@ -161,6 +164,17 @@ class MyInfoPage {
     async expiryDateErrorMsgDisplay(){
         await expect (this.expiryDateErrorMsg).toBeVisible();
     }
+
+      async assertJobDetails() {
+        await expect(this.jobDetailHeading).toBeVisible();
+    }
+    async assertJoinDate() {
+        await expect(this.joinDateLAble).toBeVisible();
+    }
+    async assertJobTitle() {
+        await expect(this.jobTitleLabel).toBeVisible();
+    }
+
 }
 
 module.exports = { MyInfoPage }
