@@ -1,18 +1,94 @@
 const { expect } = require('@playwright/test');
 
-class ClaimPage{
+class ClaimPage {
     constructor(page) {
         this.page = page;
         this.claimTab = this.page.locator("[href*='viewClaim']");
         this.assertClaimPage = this.page.locator(".oxd-text.oxd-text--h6.oxd-topbar-header-breadcrumb-module")
+        this.claimTab = page.getByRole('link', { name: 'Claim' });
+        this.assignClaimButton = page.getByRole('button', { name: ' Assign Claim' });
+        this.typeHintsInput = page.getByRole('textbox', { name: 'Type for hints...' });
+        this.dropdownIcon = page.locator('form i');
+        this.medicalReimbursementOption = page.getByText('Medical Reimbursement');
+        this.currencyOption = page.getByText('Pakistan Rupee');
+        this.commentTextarea = page.locator('textarea');
+        this.invalidMessage = page.getByText('Invalid');
+        this.createButton = page.getByRole('button', { name: 'Create' });
+        this.recordsContainer = this.page.locator('.orangehrm-container');
     }
 
     async clickClaimTab() {
         await this.claimTab.click();
     }
-    async verifyClaimPage(){
+    async verifyClaimPage() {
         await expect(this.assertClaimPage).toHaveText('Claim');
     }
+
+    async clickAssignClaim() {
+        await this.assignClaimButton.click();
+    }
+
+    async searchAndSelectHint(text) {
+        await this.typeHintsInput.dblclick();
+        await this.typeHintsInput.fill(text);
+        await this.dropdownIcon.first().click();
+    }
+
+    async selectMedicalReimbursement() {
+        await this.medicalReimbursementOption.click();
+    }
+
+    async selectCurrency() {
+        await this.dropdownIcon.nth(1).click();
+        await this.currencyOption.click();
+    }
+
+    async addComment(comment) {
+        await this.commentTextarea.dblclick();
+        await this.commentTextarea.fill(comment);
+    }
+
+    async clickCreateButton() {
+        await this.createButton.click();
+    }
+
+    async verifyInvalidMessageVisible() {
+        await expect(this.invalidMessage).toBeVisible();
+    }
+
+    async clickCreateButton(){
+        await this.page.getByRole('button', { name: 'Create' }).click();
+    }
+
+    async eventErrorMessage(){
+        await expect(this.page.getByText('Required').first()).toBeVisible();
+    }
+
+    async CurrencyErrorMessage(){
+        await expect(this.page.getByText('Required').nth(1)).toBeVisible();
+    }
+
+    async clickEventNameDropDown(){
+        await this.page.locator('form i').first().click();
+    }
+
+    async selectDropDownOption(value) {
+        await this.page.getByRole('option', { name: value }).click();
+    }
+
+    async verifySelectedEvent(value){
+        const cellText = await this.page.getByRole('cell', { name: value }).locator('span').textContent();
+        console.log(cellText);
+    }
+
+    async clickStatusDropDown(){
+        await this.page.locator('form i').nth(1).click();
+    }
+
+    async verifyRecordContainer(){
+        await expect(this.recordsContainer).toBeVisible();
+    }
+
 }
 
 module.exports = { ClaimPage }

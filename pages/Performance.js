@@ -23,7 +23,7 @@ class PerformancePage {
     async clickperformanceTab() {
         await this.performanceTab.click();
     }
-  
+
     async verifyPerformancePage() {
         await expect(this.assertPerformancePage).toHaveText('Performance');
     }
@@ -73,7 +73,7 @@ class PerformancePage {
     }
 
     async assertKPIPage() {
-        await expect (this.page).toHaveURL('https://opensource-demo.orangehrmlive.com/web/index.php/performance/saveKpi');
+        await expect(this.page).toHaveURL('https://opensource-demo.orangehrmlive.com/web/index.php/performance/saveKpi');
     }
 
     async assertJobTitle() {
@@ -111,8 +111,8 @@ class PerformancePage {
         await expect(this.page.getByRole('menuitem', { name: 'Manage Reviews' })).toBeVisible();
         await expect(this.page.getByRole('menuitem', { name: 'Employee Reviews' })).toBeVisible();
     }
-    
-    async selectCalender(elementIndex){
+
+    async selectCalender(elementIndex) {
         const calendarIcon = this.page.locator('.oxd-icon.bi-calendar').nth(elementIndex);
         await calendarIcon.click();
     }
@@ -132,15 +132,15 @@ class PerformancePage {
     async enterEmployeeName(name) {
         await this.employeeName.fill(name);
     }
-  
-    async visiblityOfContent(){
+
+    async visiblityOfContent() {
         await expect(this.page.getByRole('button', { name: 'Upgrade' })).toBeVisible;
         await expect(this.page.getByRole('heading', { name: 'Employee Performance Trackers' })).toBeVisible;
         await expect(this.page.getByRole('link', { name: 'client brand banner' })).toBeVisible;
         await expect(this.page.getByRole('button', { name: '' })).toBeVisible;
     }
 
-    async visiblityOfLeftNavigation(){
+    async visiblityOfLeftNavigation() {
         await expect(this.page.getByRole('link', { name: 'Admin' })).toBeVisible;
         await expect(this.page.getByRole('link', { name: 'PIM' })).toBeVisible;
         await expect(this.page.getByRole('link', { name: 'Leave' })).toBeVisible;
@@ -157,6 +157,15 @@ class PerformancePage {
 
     async clickSaveButton(index) {
         await this.saveButton.nth(index).click();
+    }
+  
+    async searchonEmployeeTracker(op_text) {
+        await this.page.locator('div').filter({ hasText: /^Current Employees Only$/ }).nth(2).click();
+        await this.page.getByText(op_text).click();
+    }
+
+    async actionColumnVisiblity() {
+        await expect(this.page.getByRole('button', { name: 'View' })).toBeVisible();
     }
 }
 
