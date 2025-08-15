@@ -7,6 +7,11 @@ class MyInfoPage{
         this.myInfoTab = this.page.locator("[href*='viewMyDetails']");
         this.assertMyInfoPage = this.page.locator(".oxd-text.oxd-text--h6.oxd-topbar-header-breadcrumb-module");
         this.salaryTab = this.page.locator("[href*='viewSalaryList']");
+        this.qualificationTab = this.page.locator("[href*='viewQualifications']");
+        this.addExperienceTab = this.page.locator('.oxd-button').first();
+        this.companyNameinput = this.page.locator('form').getByRole('textbox').first();
+        this.jobTitleInput = this.page.locator('form').getByRole('textbox').nth(1);
+        
     }
 
     async clickMyInfoTab() {
@@ -19,6 +24,20 @@ class MyInfoPage{
     async clickSalaryTab() {
         await this.salaryTab.click();
     }
+
+    async clickQualificationTab() {
+        await this.qualificationTab.click();
+    }
+
+    async clickAddExperienceTab() {
+        await this.addExperienceTab.click();
+    }
+
+    async fillExperienceDetails(companyName, jobTitle) {
+        await this.companyNameinput.fill(companyName);
+        await this.jobTitleInput.fill(jobTitle);
+    }
+
 }
 
 module.exports = { MyInfoPage }
