@@ -34,6 +34,12 @@ class MyInfoPage{
     async clicksaveButton() {
         await this.page.getByText(' Save ', { exact: true }).click();
     }
+
+    async clickCancelButtonOnEC(){
+        await this.page.getByRole('link', { name: 'Emergency Contacts' }).click();
+        await this.page.getByRole('button', { name: ' Add' }).first().click();
+        await this.page.getByRole('button', { name: 'Cancel' }).click();
+    }
 }
 
 module.exports = { MyInfoPage }
