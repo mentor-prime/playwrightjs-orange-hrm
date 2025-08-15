@@ -17,8 +17,8 @@ test.beforeEach(async ({ page }) => {
 test('TC_PERFORMANCE_063 - Verify Results Table Columns', async ({ page }) => {
     await performance.clickperformanceTab();
     await performance.verifyPerformancePage();
-    await performance.clickTopMenu('Manage Reviews');
-    await performance.selectDropDownItem('Employee Reviews');
+    await adminOrganization.clickTopMenu('Manage Reviews');
+    await adminOrganization.selectDropDownItem('Employee Reviews');
     await expect(page.locator('.orangehrm-container')).toBeVisible();
 });
 

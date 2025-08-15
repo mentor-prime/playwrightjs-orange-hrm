@@ -17,7 +17,7 @@ test.beforeEach(async ({ page }) => {
 test('TC_PERFORMANCE_065 - Verify My Performance Trackers Actions Column Functionality', async ({ page }) => {
     await performance.clickperformanceTab();
     await performance.verifyPerformancePage();
-    await performance.clickTopMenu('My Trackers');
+    await adminOrganization.clickTopMenu('My Trackers');
     await performance.verifyViewButton();
 });
 
