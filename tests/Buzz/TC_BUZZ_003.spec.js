@@ -15,6 +15,7 @@ test.beforeEach(async ({ page }) => {
 test('TC_BUZZ_003: Verify Post Text Creation', async () => {
     await buzz.clickBuzzTab();
     await buzz.verifyBuzzPage();
-    await buzz.createPostText("Updated post text");
-    await buzz.verifySuccessToast("Sucessfully Saved");
+    await buzz.createPostText("Create post text");
+    await buzz.clickOnPostButton();
+    await buzz.verifySuccessToast("Successfully Saved");
 });
