@@ -32,8 +32,15 @@ class ClaimPage{
 
     async selectDropDownOption(value) {
         await this.page.getByRole('option', { name: value }).click();
+    }
+
+    async verifySelectedEvent(value){
         const cellText = await this.page.getByRole('cell', { name: value }).locator('span').textContent();
         console.log(cellText);
+    }
+
+    async clickStatusDropDown(){
+        await this.page.locator('form i').nth(1).click();
     }
 
 }
