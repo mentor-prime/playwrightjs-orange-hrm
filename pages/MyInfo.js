@@ -1,7 +1,7 @@
 
 const { expect } = require('@playwright/test');
 
-class MyInfoPage{
+class MyInfoPage {
     constructor(page) {
         this.page = page;
         this.myInfoTab = this.page.locator("[href*='viewMyDetails']");
@@ -13,7 +13,7 @@ class MyInfoPage{
     async clickMyInfoTab() {
         await this.myInfoTab.click();
     }
-    async verifyMyInfoPage(){
+    async verifyMyInfoPage() {
         await expect(this.assertMyInfoPage).toHaveText('PIM');
     }
 
@@ -23,7 +23,7 @@ class MyInfoPage{
     }
 
     async editGenderDetails(gender) {
-        await this.page.getByText(gender , { exact: true }).click();
+        await this.page.getByText(gender, { exact: true }).click();
     }
 
     async deleteAttachment(index) {
@@ -35,10 +35,17 @@ class MyInfoPage{
         await this.page.getByText(' Save ', { exact: true }).click();
     }
 
-    async clickCancelButtonOnEC(){
+    async clickCancelButtonOnEC() {
         await this.page.getByRole('link', { name: 'Emergency Contacts' }).click();
         await this.page.getByRole('button', { name: ' Add' }).first().click();
         await this.page.getByRole('button', { name: 'Cancel' }).click();
+    }
+
+    async clearingCookie() {
+        const start = Date.now();
+        await page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewPersonalDetails/empNumber/7');
+        const end = Date.now();
+        console.log(`Page loaded in ${end - start} ms`);
     }
 }
 
