@@ -36,6 +36,10 @@ class MaintenancePage{
     async verifySidesTabs() {
         await expect(this.page.getByLabel('Sidepanel').locator('div').filter({ hasText: 'AdminPIMLeaveTimeRecruitmentMy' })).toBeVisible();
     }
+
+    async verifyPurgeNavigation() {
+        await expect(this.page.thisgetByRole('listitem').filter({ hasText: 'Purge Records' })).toBeVisible();
+    }
 }
 
 module.exports = { MaintenancePage }
