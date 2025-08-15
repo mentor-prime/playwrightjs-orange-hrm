@@ -14,6 +14,11 @@ class MyInfoPage{
     async verifyMyInfoPage(){
         await expect(this.assertMyInfoPage).toHaveText('PIM');
     }
+
+    async editDetails(option_textss) {
+        await this.page.locator('div').filter({ hasText: /^Single$/ }).nth(2).click;
+        await this.page.getByRole('option', { name: option_text }).click();
+    }
 }
 
 module.exports = { MyInfoPage }
