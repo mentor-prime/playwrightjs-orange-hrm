@@ -1,6 +1,6 @@
 const { expect } = require('@playwright/test');
 
-class LeavePage{
+class LeavePage {
     constructor(page) {
         this.page = page;
         this.leaveTab = this.page.locator("[href*='viewLeaveModule']");
@@ -29,7 +29,7 @@ class LeavePage{
     async clickleaveTab() {
         await this.leaveTab.click();
     }
-    async verifyleavePage(){
+    async verifyleavePage() {
         await expect(this.assertleavePage).toHaveText('Leave');
     }
 
@@ -80,23 +80,23 @@ class LeavePage{
         await expect(this.validationMessage).toHaveText(expectedMsg);
     }
 
-    async clickLeaveStatusDropdown(){
+    async clickLeaveStatusDropdown() {
         await this.leaveStatusDropdown.click();
     }
 
-    async clickLeaveStatus(value){
+    async clickLeaveStatus(value) {
         await this.page.getByRole('option', { name: value }).click();
     }
 
-    async clickLeaveTypeDropDown(){
+    async clickLeaveTypeDropDown() {
         await this.page.locator("(//i)[18]").click();
     }
 
-    async enterFromDate(date){
+    async enterFromDate(date) {
         await this.fromDate.fill(date);
     }
 
-    async enterToDate(date){
+    async enterToDate(date) {
         await this.toDate.fill(date);
     }
 
@@ -104,12 +104,12 @@ class LeavePage{
         await this.page.getByText('Entitlements').click();
         await this.page.getByRole('menuitem', { name: 'Add Entitlements' }).click();
     }
-   
-  async positiveEntitlement(leave) {
+
+    async positiveEntitlement(leave) {
         await this.page.getByRole('textbox').nth(2).fill(leave);
     }
-    
-  async negativeEntitlement(leave) {
+
+    async negativeEntitlement(leave) {
         await this.page.getByRole('textbox').nth(2).fill(leave);
         await expect(this.page.getByText('Should be a number with upto')).toBeVisible();
     }
@@ -117,6 +117,17 @@ class LeavePage{
     async searchEmployeeName(emp_name) {
         await this.page.getByRole('textbox', { name: 'Type for hints...' }).fill(emp_name)
     }
+
+    async totalDays(date) {
+        await this.page.locator('div').filter({ hasText: /^01-01-2025 - 31-12-2025$/ }).nth(2).click();
+        await this.page.getByText(date).click();
+    }
+
+    async daysCount() {
+        const totalDays = this.page.getByText(/Total \d+(\.\d{1,2})? Day\(s\)/);
+        await expect(totalDays).toBeVisible();
+    }
+
 }
 
 module.exports = { LeavePage }

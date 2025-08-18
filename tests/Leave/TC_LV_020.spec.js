@@ -20,5 +20,5 @@ test('TC_LV_020 - Search ""Employee Entitlements"" with no criteria', async () =
     await leave.verifyleavePage();
     await time.clickTopMenu('Entitlements');
     await time.selectDropDownItem('Employee Entitlements');
-    await time.clickSearchButton();
+    await leave.clickSearchButton();
 });
