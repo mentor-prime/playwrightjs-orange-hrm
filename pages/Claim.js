@@ -94,6 +94,10 @@ class ClaimPage {
         await this.employeeNameField.fill(name);
     }
 
+    async verifyIncludeOption(text){
+        await this.page.getByText(text).isVisible();
+    }
+
 }
 
 module.exports = { ClaimPage }
