@@ -147,6 +147,13 @@ class ClaimPage {
         await this.page.getByText(text).isVisible();
     }
 
+    async clickStatusDropDown(){
+        await this.page.locator('form i').nth(1).click();
+    }
+
+    async selectStatusOption(text){
+        await this.page.getByRole('option', { name: text }).click();
+    }
 }
 
 module.exports = { ClaimPage }
