@@ -44,6 +44,7 @@ class MyInfoPage {
         this.companyNameinput = this.page.locator('form').getByRole('textbox').first();
         this.jobTitleInput = this.page.locator('form').getByRole('textbox').nth(1);
         this.addEducationTab = this.page.locator('.oxd-button').nth(1);
+        this.addSkillTab = this.page.locator('.oxd-button').nth(2);
         this.educationLevelDropdown = this.page.locator('form i').first();
         this.assertMyInfoPage = this.page.locator(".oxd-text.oxd-text--h6.oxd-topbar-header-breadcrumb-module")
         this.employeeImage = this.page.getByRole('img', { name: 'profile picture' }).nth(1);
@@ -60,6 +61,10 @@ class MyInfoPage {
         this.fieldErrorMessage = this.page.locator(".oxd-text.oxd-text--span.oxd-input-field-error-message.oxd-input-group__message");
         this.deleteIcon = page.locator('i.oxd-icon.bi-trash');
         this.confirmDeleteButton = page.locator('button:has-text("Yes, Delete")');
+    }
+
+    async clickOnAddSkkillButton(){
+        await this.addSkillTab.click();
     }
 
     async clickMyInfoTab() {
