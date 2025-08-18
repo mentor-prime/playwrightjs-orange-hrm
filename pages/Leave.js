@@ -113,6 +113,10 @@ class LeavePage{
         await this.page.getByRole('textbox').nth(2).fill(leave);
         await expect(this.page.getByText('Should be a number with upto')).toBeVisible();
     }
+
+    async searchEmployeeName(emp_name) {
+        await this.page.getByRole('textbox', { name: 'Type for hints...' }).fill(emp_name)
+    }
 }
 
 module.exports = { LeavePage }
