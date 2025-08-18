@@ -143,6 +143,10 @@ class ClaimPage {
 >>>>>>> 759f35c (TC_CLAIM_011)
     }
 
+    async verifyIncludeOption(text){
+        await this.page.getByText(text).isVisible();
+    }
+
 }
 
 module.exports = { ClaimPage }
