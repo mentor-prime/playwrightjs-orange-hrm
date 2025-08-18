@@ -15,6 +15,7 @@ class ClaimPage {
         this.invalidMessage = page.getByText('Invalid');
         this.createButton = page.getByRole('button', { name: 'Create' });
         this.recordsContainer = this.page.locator('.orangehrm-container');
+        this.employeeNameField = this.page.getByRole('textbox', { name: 'Type for hints...' }).first();
     }
 
     async clickClaimTab() {
@@ -87,6 +88,10 @@ class ClaimPage {
 
     async verifyRecordContainer(){
         await expect(this.recordsContainer).toBeVisible();
+    }
+
+    async enterEmployeeName(name){
+        await this.employeeNameField.fill(name);
     }
 
 }
