@@ -17,6 +17,7 @@ class ClaimPage {
         this.recordsContainer = this.page.locator('.orangehrm-container');
         this.expense = this.page.getByRole('textbox').nth(1);
         this.dropdownIcons = this.page.locator('form i');
+        this.cancelButton = this.page.getByRole('button', { name: 'Cancel' });
     }
 
     async clickClaimTab() {
@@ -132,6 +133,10 @@ class ClaimPage {
         async selectEvent(eventName) {
         await this.dropdownIcons.first().click();
         await this.page.getByRole('option', { name: eventName }).click();
+    }
+
+        async clickCancel() {
+        await this.cancelButton.click();
     }
 
 }
