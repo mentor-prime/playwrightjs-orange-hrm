@@ -154,6 +154,10 @@ class ClaimPage {
     async selectStatusOption(text){
         await this.page.getByRole('option', { name: text }).click();
     }
+
+    async clickViewDetailButton(){
+        await this.page.getByRole('cell', { name: 'View Details' }).first().click();
+    }
 }
 
 module.exports = { ClaimPage }
