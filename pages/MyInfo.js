@@ -40,6 +40,7 @@ class MyInfoPage {
         this.jobTitleLabel=this.page.getByText('Job Title');
         this.salaryTab = this.page.locator("[href*='viewSalaryList']");
         this.qualificationTab = this.page.locator("[href*='viewQualifications']");
+        this.membershipTab = this.page.locator("[href*='viewMemberships']");
         this.addExperienceTab = this.page.locator('.oxd-button').first();
         this.companyNameinput = this.page.locator('form').getByRole('textbox').first();
         this.jobTitleInput = this.page.locator('form').getByRole('textbox').nth(1);
@@ -50,6 +51,7 @@ class MyInfoPage {
         this.languageDropdown = this.page.locator('form i').first();
         this.fluencyDropdown = this.page.locator('form i').nth(1);
         this.CompetencyDropdown = this.page.locator('form i').nth(2);
+        this.membershipDropdown = this.page.locator('form i').first();
         this.assertMyInfoPage = this.page.locator(".oxd-text.oxd-text--h6.oxd-topbar-header-breadcrumb-module")
         this.employeeImage = this.page.getByRole('img', { name: 'profile picture' }).nth(1);
         this.saveButton = this.page.getByRole('button', { name: 'Save' });
@@ -65,6 +67,10 @@ class MyInfoPage {
         this.fieldErrorMessage = this.page.locator(".oxd-text.oxd-text--span.oxd-input-field-error-message.oxd-input-group__message");
         this.deleteIcon = page.locator('i.oxd-icon.bi-trash');
         this.confirmDeleteButton = page.locator('button:has-text("Yes, Delete")');
+    }
+
+    async clickOnMembershipTab(){
+        await this.membershipTab.click();
     }
 
     async clickOnAddSkkillButton(){
@@ -352,6 +358,11 @@ class MyInfoPage {
     async dropDownFunctionality() {
         await this.page.getByText('-- Select --').first().click();
         await this.page.getByText('-- Select --').nth(1).click();
+    }
+
+    async selectMembership(level) {
+        await this.membershipDropdown.click();
+        await this.page.locator(`text=${level}`).click();
     }
 }
 
