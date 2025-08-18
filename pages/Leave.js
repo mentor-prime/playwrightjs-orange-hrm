@@ -24,6 +24,7 @@ class LeavePage{
         this.leaveStatusDropdown = this.page.locator('.oxd-icon.bi-caret-down-fill.oxd-select-text--arrow').first();
         this.fromDate = this.page.getByRole('textbox', { name: 'yyyy-dd-mm' }).first();
         this.toDate = this.page.getByRole('textbox', { name: 'yyyy-dd-mm' }).nth(1);
+        this.leaveTypeName = this.page.getByRole('textbox', { name: 'Leave Type Name' });
     }
 
     async clickleaveTab() {
@@ -112,6 +113,10 @@ class LeavePage{
   async negativeEntitlement(leave) {
         await this.page.getByRole('textbox').nth(2).fill(leave);
         await expect(this.page.getByText('Should be a number with upto')).toBeVisible();
+    }
+
+    async fillLeaveTypeDetails(name) {
+        await this.leaveTypeName.fill(name);
     }
 }
 
