@@ -157,6 +157,11 @@ class LeavePage {
     async searchByEmployee(name) {
         await this.page.getByRole('textbox', { name: 'Type for hints...' }).fill(name)
     }
+
+    async selectLeavePeriod(date_leave) {
+        await this.page.getByText('-01-2025 - 31-12-2025').click();
+        await this.page.getByText(date_leave).click();
+    }
 }
 
 module.exports = { LeavePage }
