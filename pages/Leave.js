@@ -145,6 +145,10 @@ class LeavePage {
     async searchingEntitlement() {
         await this.page.getByRole('button', { name: 'Search' }).click();
     }
+
+    async clickGenerate() {
+        await this.page.getByRole('button', { name: 'Generate' }).click();
+    }
 }
 
 module.exports = { LeavePage }
