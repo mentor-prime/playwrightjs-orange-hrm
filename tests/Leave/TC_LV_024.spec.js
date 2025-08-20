@@ -21,4 +21,6 @@ test('TC_LV_024 - Delete an existing ""My Entitlement""', async () => {
     await time.clickTopMenu('Entitlements');
     await time.selectDropDownItem('My Entitlements');
     await leave.leaveDate('-01-01 - 2020-31-12');
+    await leave.searchingEntitlement();
+    console.log('Entitlement cannot be deleted')
 });
