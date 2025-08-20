@@ -21,4 +21,6 @@ test('TC_LV_027 - Generate ""Leave Entitlements and Usage Report"" by Employee',
     await time.clickTopMenu('Reports');
     await time.selectDropDownItem('Leave Entitlements and Usage Report');
     await leave.employeeUA();
+    await leave.searchByEmployee('Rahul  Das');
+    await leave.clickGenerate();
 });

@@ -153,6 +153,10 @@ class LeavePage {
     async employeeUA() {
         await this.page.locator('label').filter({ hasText: 'Employee' }).click();
     }
+
+    async searchByEmployee(name) {
+        await this.page.getByRole('textbox', { name: 'Type for hints...' }).fill(name)
+    }
 }
 
 module.exports = { LeavePage }
