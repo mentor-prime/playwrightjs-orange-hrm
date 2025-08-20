@@ -118,8 +118,8 @@ class LeavePage {
         await this.page.getByRole('textbox', { name: 'Type for hints...' }).fill(emp_name)
     }
 
-    async totalDays(date) {
-        await this.page.locator('div').filter({ hasText: /^01-01-2025 - 31-12-2025$/ }).nth(2).click();
+    async leaveDate(date) {
+        await this.page.locator('form i').nth(1).click();
         await this.page.getByText(date).click();
     }
 
