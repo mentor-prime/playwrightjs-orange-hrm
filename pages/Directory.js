@@ -13,6 +13,11 @@ class DirectoryPage{
     async verifydirectoryPage(){
         await expect(this.assertdirectoryPage).toHaveText('Directory');
     }
+
+    async selectJobTitle(text){
+        await this.page.locator('form i').first().click();
+        await this.page.getByRole('option', { name: text}).click();
+    }
 }
 
 module.exports = { DirectoryPage }
