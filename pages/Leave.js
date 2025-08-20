@@ -128,6 +128,23 @@ class LeavePage {
         await expect(totalDays).toBeVisible();
     }
 
+    async addEntittlement(name) {
+        await this.page.getByRole('textbox', { name: 'Type for hints...' }).fill(name);
+        await this.page.getByRole('option', { name: name }).click();
+    }
+
+    async dropDownLeaveType(leave_type) {
+        await this.page.getByText('-- Select --').click();
+        await this.page.getByRole('option', { name: leave_type }).click();
+    }
+
+    async savingButton() {
+        await this.page.getByRole('button', { name: 'Save' }).click();
+    }
+
+    async searchingEntitlement() {
+        await this.page.getByRole('button', { name: 'Search' }).click();
+    }
 }
 
 module.exports = { LeavePage }

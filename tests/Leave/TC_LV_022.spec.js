@@ -20,7 +20,6 @@ test('TC_LV_022 - Verify total entitlement days calculation', async () => {
     await leave.verifyleavePage();
     await time.clickTopMenu('Entitlements');
     await time.selectDropDownItem('My Entitlements');
-    await leave.totalDays('-01-2020 - 31-12-2020');
     await leave.clickSearchButton();
     await leave.daysCount();
 });

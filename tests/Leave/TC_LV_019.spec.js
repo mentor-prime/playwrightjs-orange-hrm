@@ -20,6 +20,6 @@ test('TC_LV_019 - Search ""Employee Entitlements"" by Employee Name', async () =
     await leave.verifyleavePage();
     await time.clickTopMenu('Entitlements');
     await time.selectDropDownItem('Employee Entitlements');
-    await leave.searchEmployeeName('Rodrick Finley Frami');
-    await time.clickSearchButton();
+    await leave.searchEmployeeName('rkbqaoxdhzrkbqaoxdhz  lszuvmchnilszuvmchni');
+    await leave.searchingEntitlement();
 });
