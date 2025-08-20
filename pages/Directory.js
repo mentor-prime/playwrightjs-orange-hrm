@@ -18,6 +18,11 @@ class DirectoryPage{
         await this.page.locator('form i').first().click();
         await this.page.getByRole('option', { name: text}).click();
     }
+
+    async selectLocation(text){
+        await this.page.locator('form i').nth(1).click();
+        await this.page.getByRole('option', { name: text}).click();
+    }
 }
 
 module.exports = { DirectoryPage }
