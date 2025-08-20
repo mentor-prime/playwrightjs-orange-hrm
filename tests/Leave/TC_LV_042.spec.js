@@ -21,10 +21,11 @@ test.beforeEach(async ({ page }) => {
     await login.verifySuccessfulllogin();
 });
 
-test('TC_LV_041 - Verify ""Leave Period"" configuration page loads correctly', async () => {
+test('TC_LV_042 - Configure ""Leave Period"" with valid data', async () => {
     await leave.clickleaveTab();
     await leave.verifyleavePage();
     await adminOrganization.clickTopMenu("Configure");
     await adminOrganization.selectDropDownItem("Leave Period");
     await adminEducation.clickSaveButton();
+
 });
