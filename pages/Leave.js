@@ -7,6 +7,7 @@ class LeavePage{
         this.assertleavePage = this.page.locator(".oxd-text.oxd-text--h6.oxd-topbar-header-breadcrumb-module")
         this.leaveTypeDropdown = page.locator('.oxd-select-wrapper > .oxd-select-text > .oxd-select-text--after > .oxd-icon').first();
         this.personalLeaveOption = page.getByRole('option', { name: 'CAN - Personal' });
+        this.personalLeaveOption1 = page.getByRole('option', { name: 'US - Personal' });
         this.employeeNameInput = page.getByRole('textbox', { name: 'Type for hints...' });
         this.subunitDropdown = page.locator('div:nth-child(2) > .oxd-input-group > div:nth-child(2) > .oxd-select-wrapper > .oxd-select-text > .oxd-select-text--after > .oxd-icon');
         this.administrationOption = page.getByText('Administration');
@@ -47,6 +48,11 @@ class LeavePage{
     async selectLeaveTypePersonal() {
         await this.leaveTypeDropdown.click();
         await this.personalLeaveOption.click();
+    }
+
+     async selectLeaveTypePersonal1() {
+        await this.leaveTypeDropdown.click();
+        await this.personalLeaveOption1.click();
     }
 
     async searchEmployee(name) {
