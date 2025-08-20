@@ -25,6 +25,7 @@ class LeavePage{
         this.fromDate = this.page.getByRole('textbox', { name: 'yyyy-dd-mm' }).first();
         this.toDate = this.page.getByRole('textbox', { name: 'yyyy-dd-mm' }).nth(1);
         this.leaveTypeName = this.page.getByRole('textbox', { name: 'Leave Type Name' });
+        this.asssignBtn = this.page.getByRole('button', { name: 'Assign' });
     }
 
     async clickleaveTab() {
@@ -32,6 +33,10 @@ class LeavePage{
     }
     async verifyleavePage(){
         await expect(this.assertleavePage).toHaveText('Leave');
+    }
+
+    async clickAssignButton() {
+        await this.asssignBtn.click();
     }
 
     async selectLeaveStatusScheduled() {
