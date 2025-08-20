@@ -149,6 +149,10 @@ class LeavePage {
     async clickGenerate() {
         await this.page.getByRole('button', { name: 'Generate' }).click();
     }
+
+    async employeeUA() {
+        await this.page.locator('label').filter({ hasText: 'Employee' }).click();
+    }
 }
 
 module.exports = { LeavePage }
