@@ -15,6 +15,7 @@ class ClaimPage {
         this.invalidMessage = page.getByText('Invalid');
         this.createButton = page.getByRole('button', { name: 'Create' });
         this.recordsContainer = this.page.locator('.orangehrm-container');
+        this.status = page.locator('.oxd-switch-input.oxd-switch-input--active.--label-right');
     }
 
     async clickClaimTab() {
@@ -22,6 +23,10 @@ class ClaimPage {
     }
     async verifyClaimPage() {
         await expect(this.assertClaimPage).toHaveText('Claim');
+    }
+
+    async clickStatus() {
+        await this.status.click();
     }
 
     async clickAssignClaim() {
