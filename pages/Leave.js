@@ -24,6 +24,7 @@ class LeavePage{
         this.leaveStatusDropdown = this.page.locator('.oxd-icon.bi-caret-down-fill.oxd-select-text--arrow').first();
         this.fromDate = this.page.getByRole('textbox', { name: 'yyyy-dd-mm' }).first();
         this.toDate = this.page.getByRole('textbox', { name: 'yyyy-dd-mm' }).nth(1);
+        this.leaveTypeName = this.page.getByRole('textbox', { name: 'Leave Type Name' });
     }
 
     async clickleaveTab() {
@@ -128,6 +129,11 @@ class LeavePage{
 
     async clickSaveButton(){
         await this.page.getByRole('button', { name: 'Save' }).click();
+    }
+
+    async fillLeaveTypeDetails(name) {
+        await this.leaveTypeName.fill(name);
+
     }
 }
 
