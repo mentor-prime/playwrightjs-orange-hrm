@@ -16,6 +16,7 @@ class ClaimPage {
         this.createButton = page.getByRole('button', { name: 'Create' });
         this.recordsContainer = this.page.locator('.orangehrm-container');
         this.status = page.locator('.oxd-switch-input.oxd-switch-input--active.--label-right');
+        this.inputEvent = page.getByRole('textbox').nth(1);
     }
 
     async clickClaimTab() {
@@ -23,6 +24,10 @@ class ClaimPage {
     }
     async verifyClaimPage() {
         await expect(this.assertClaimPage).toHaveText('Claim');
+    }
+
+    async addEvent(eventName) {
+        await this.inputEvent.fill(eventName);
     }
 
     async clickStatus() {
