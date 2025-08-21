@@ -194,6 +194,11 @@ class LeavePage {
         await this.page.locator('.oxd-select-text').first().click();
         await this.page.getByText(day).first();
     }
+
+    async addHoliday(days, days_of){
+        await this.page.getByRole('textbox').nth(1).fill(days);
+        await this.page.getByRole('textbox', { name: days_of });
+    }
 }
 
 module.exports = { LeavePage }
