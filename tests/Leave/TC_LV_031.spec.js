@@ -12,7 +12,7 @@ test.beforeEach(async ({ page }) => {
     await login.verifySuccessfulllogin();
 });
 
-test('TC_LV_013 - Cancel a ""Pending Approval"" leave request', async () => {
+test('TC_LV_031 - Cancel a ""Pending Approval"" leave request', async () => {
     await leave.clickleaveTab();
     await leave.verifyleavePage();
     console.log('There is no Peniding Leave at the moment');
