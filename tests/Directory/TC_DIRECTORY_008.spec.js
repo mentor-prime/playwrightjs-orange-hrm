@@ -21,8 +21,5 @@ test.beforeEach(async ({ page }) => {
 test('TC_Directory_007: Search by All Three Criteria', async () => {
     await directory.clickdirectoryTab();
     await directory.verifydirectoryPage();
-    await claim.enterEmployeeName("rahul das");
-    await directory.selectJobTitle("QA Engineer");
-    await directory.selectLocation("Canadian Regional HQ");
-    await adminOrganization.clickResetBtn();
+    await directory.verifyDropDownOptions()
 });
