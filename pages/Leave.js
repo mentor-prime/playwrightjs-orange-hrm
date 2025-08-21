@@ -180,6 +180,10 @@ class LeavePage {
     async assignButton() {
         await this.page.getByRole('button', { name: 'Assign' }).click();
     }
+
+    async balance_insufficent() {
+        await expect(this.page.getByText('Balance not sufficient')).toBeVisible();
+    }
 }
 
 module.exports = { LeavePage }
