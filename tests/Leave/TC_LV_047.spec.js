@@ -18,7 +18,7 @@ test.beforeEach(async ({ page }) => {
     await login.verifySuccessfulllogin();
 });
 
-test('TC_LV_046 - Edit an existing ""Leave Type""', async () => {
+test('TC_LV_047 - Delete an existing ""Leave Type""', async () => {
     await leave.clickleaveTab();
     await leave.verifyleavePage();
     await time.clickTopMenu('Configure');
