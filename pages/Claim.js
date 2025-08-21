@@ -39,6 +39,11 @@ class ClaimPage {
         await this.dropdownIcon.first().click();
     }
 
+    async searchByName(text) {
+        await this.typeHintsInput.dblclick();
+        await this.typeHintsInput.fill(text);
+    }
+
     async selectMedicalReimbursement() {
         await this.medicalReimbursementOption.click();
     }
