@@ -15,8 +15,12 @@ class ClaimPage {
         this.invalidMessage = page.getByText('Invalid');
         this.createButton = page.getByRole('button', { name: 'Create' });
         this.recordsContainer = this.page.locator('.orangehrm-container');
+<<<<<<< HEAD
         this.expense = this.page.getByRole('textbox').nth(1);
         this.dropdownIcons = this.page.locator('form i');
+=======
+        this.employeeNameField = this.page.getByRole('textbox', { name: 'Type for hints...' }).first();
+>>>>>>> 759f35c (TC_CLAIM_011)
     }
 
     async clickClaimTab() {
@@ -91,6 +95,7 @@ class ClaimPage {
         await expect(this.recordsContainer).toBeVisible();
     }
 
+<<<<<<< HEAD
     async clickBack() {
         await this.backButton.click();
     }
@@ -132,6 +137,10 @@ class ClaimPage {
         async selectEvent(eventName) {
         await this.dropdownIcons.first().click();
         await this.page.getByRole('option', { name: eventName }).click();
+=======
+    async enterEmployeeName(name){
+        await this.employeeNameField.fill(name);
+>>>>>>> 759f35c (TC_CLAIM_011)
     }
 
 }
