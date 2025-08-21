@@ -18,8 +18,11 @@ test.beforeEach(async ({ page }) => {
     await login.verifySuccessfulllogin();
 });
 
-test('TC_Directory_009: Verify Dropdown Options', async () => {
+test('TC_Directory_008: Test Reset Button', async () => {
     await directory.clickdirectoryTab();
     await directory.verifydirectoryPage();
-    await directory.verifyDropDownOptions()
+    await claim.enterEmployeeName("rahul das");
+    await directory.selectJobTitle("QA Engineer");
+    await directory.selectLocation("Canadian Regional HQ");
+    await adminOrganization.clickResetBtn();
 });
