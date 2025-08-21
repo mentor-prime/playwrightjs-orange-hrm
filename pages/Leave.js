@@ -184,6 +184,11 @@ class LeavePage {
     async balance_insufficent() {
         await expect(this.page.getByText('Balance not sufficient')).toBeVisible();
     }
+    
+    async editLeave(edit) {
+        await this.page.getByRole('row', { name: ' CAN - Bereavement  ' }).getByRole('button').nth(1).click();
+        await this.page.locator('form').getByRole('textbox').fill(edit);
+    }
 }
 
 module.exports = { LeavePage }

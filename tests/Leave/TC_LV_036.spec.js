@@ -19,7 +19,7 @@ test('TC_LV_036 - Assign Leave with insufficient balance for employee', async ()
     await leave.clickleaveTab();
     await leave.verifyleavePage();
     await time.clickTopMenu('Assign Leave');
-    await leave.employee_name('Ranga  Akunuri');
+    await leave.employee_name('Russel  Hamilton');
     await leave.leaveType('CAN - Bereavement')
     await leave.dateSelector('2025-21-08','2025-22-08');
     await leave.balance_insufficent();
