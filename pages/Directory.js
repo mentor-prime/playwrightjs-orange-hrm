@@ -28,6 +28,10 @@ class DirectoryPage{
         await this.page.locator('form i').first().click();
         await this.page.locator('form i').nth(1).click();
     }
+
+    async clickEmployeeCard(){
+        await this.page.locator('.oxd-sheet').first().click();
+    }
 }
 
 module.exports = { DirectoryPage }
