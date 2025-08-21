@@ -189,6 +189,11 @@ class LeavePage {
         await this.page.getByRole('row', { name: ' CAN - Bereavement  ' }).getByRole('button').nth(1).click();
         await this.page.locator('form').getByRole('textbox').fill(edit);
     }
+
+    async configureWork(day) {
+        await this.page.locator('.oxd-select-text').first().click();
+        await this.page.getByText(day).first();
+    }
 }
 
 module.exports = { LeavePage }
