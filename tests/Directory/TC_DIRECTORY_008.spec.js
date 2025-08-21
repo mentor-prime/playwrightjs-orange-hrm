@@ -18,7 +18,7 @@ test.beforeEach(async ({ page }) => {
     await login.verifySuccessfulllogin();
 });
 
-test('TC_Directory_007: Search by All Three Criteria', async () => {
+test('TC_Directory_008: Test Reset Button', async () => {
     await directory.clickdirectoryTab();
     await directory.verifydirectoryPage();
     await claim.enterEmployeeName("rahul das");
