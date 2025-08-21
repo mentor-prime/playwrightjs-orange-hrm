@@ -162,6 +162,24 @@ class LeavePage {
         await this.page.getByText('-01-2025 - 31-12-2025').click();
         await this.page.getByText(date_leave).click();
     }
+
+    async employee_name(name) {
+        await this.page.getByRole('textbox', { name: 'Type for hints...' }).fill(name);
+    }
+
+    async leaveType(leave_type) {
+        await this.page.getByText('-- Select --').click();
+        await this.page.getByText(leave_type).click();
+    }
+
+    async dateSelector(date,date_to) {
+        await this.page.getByRole('textbox', { name: date }).first();
+        await this.page.getByRole('textbox', { name: date_to }).nth(1);
+    }
+
+    async assignButton() {
+        await this.page.getByRole('button', { name: 'Assign' }).click();
+    }
 }
 
 module.exports = { LeavePage }
