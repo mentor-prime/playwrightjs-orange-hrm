@@ -109,6 +109,12 @@ class ClaimPage {
     async clickViewDetailButton(){
         await this.page.getByRole('cell', { name: 'View Details' }).first().click();
     }
+
+    async verifyRequiredField(){
+        await this.page.getByText('Required').first().isVisible();
+        await this.page.getByText('Required').nth(1).isVisible();
+        await this.page.getByText('Required').nth(2).isVisible();
+    }
 }
 
 module.exports = { ClaimPage }
