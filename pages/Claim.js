@@ -15,6 +15,8 @@ class ClaimPage {
         this.invalidMessage = page.getByText('Invalid');
         this.createButton = page.getByRole('button', { name: 'Create' });
         this.recordsContainer = this.page.locator('.orangehrm-container');
+        this.status = page.locator('.oxd-switch-input.oxd-switch-input--active.--label-right');
+        this.inputEvent = page.getByRole('textbox').nth(1);
         this.expense = this.page.getByRole('textbox').nth(1);
         this.dropdownIcons = this.page.locator('form i');
         this.cancelButton = this.page.getByRole('button', { name: 'Cancel' });
@@ -27,6 +29,14 @@ class ClaimPage {
         await expect(this.assertClaimPage).toHaveText('Claim');
     }
 
+    async addEvent(eventName) {
+        await this.inputEvent.fill(eventName);
+    }
+
+    async clickStatus() {
+        await this.status.click();
+    }
+
     async clickAssignClaim() {
         await this.assignClaimButton.click();
     }
@@ -35,6 +45,11 @@ class ClaimPage {
         await this.typeHintsInput.dblclick();
         await this.typeHintsInput.fill(text);
         await this.dropdownIcon.first().click();
+    }
+
+    async searchByName(text) {
+        await this.typeHintsInput.dblclick();
+        await this.typeHintsInput.fill(text);
     }
 
     async selectMedicalReimbursement() {
