@@ -17,6 +17,9 @@ class ClaimPage {
         this.recordsContainer = this.page.locator('.orangehrm-container');
         this.status = page.locator('.oxd-switch-input.oxd-switch-input--active.--label-right');
         this.inputEvent = page.getByRole('textbox').nth(1);
+        this.expense = this.page.getByRole('textbox').nth(1);
+        this.dropdownIcons = this.page.locator('form i');
+        this.cancelButton = this.page.getByRole('button', { name: 'Cancel' });
     }
 
     async clickClaimTab() {
@@ -71,19 +74,19 @@ class ClaimPage {
         await expect(this.invalidMessage).toBeVisible();
     }
 
-    async clickCreateButton(){
+    async clickCreateButton() {
         await this.page.getByRole('button', { name: 'Create' }).click();
     }
 
-    async eventErrorMessage(){
+    async eventErrorMessage() {
         await expect(this.page.getByText('Required').first()).toBeVisible();
     }
 
-    async CurrencyErrorMessage(){
+    async CurrencyErrorMessage() {
         await expect(this.page.getByText('Required').nth(1)).toBeVisible();
     }
 
-    async clickEventNameDropDown(){
+    async clickEventNameDropDown() {
         await this.page.locator('form i').first().click();
     }
 
@@ -91,17 +94,64 @@ class ClaimPage {
         await this.page.getByRole('option', { name: value }).click();
     }
 
-    async verifySelectedEvent(value){
+    async verifySelectedEvent(value) {
         const cellText = await this.page.getByRole('cell', { name: value }).locator('span').textContent();
         console.log(cellText);
     }
 
-    async clickStatusDropDown(){
+    async clickStatusDropDown() {
         await this.page.locator('form i').nth(1).click();
     }
 
-    async verifyRecordContainer(){
+    async verifyRecordContainer() {
         await expect(this.recordsContainer).toBeVisible();
+    }
+
+    async clickBack() {
+        await this.backButton.click();
+    }
+
+    async openConfiguration() {
+        await this.configMenu.click();
+        await this.expenseTypesMenu.click();
+    }
+
+    async clickAddExpense() {
+        await this.addButton.click();
+    }
+
+    async fillExpenseName(name) {
+        await this.expense.fill(name);
+    }
+
+    async clickSave() {
+        await this.saveButton.click();
+    }
+
+    async verifyInvalidMessage() {
+        await expect(this.invalidMessage).toBeVisible();
+    }
+
+    async verifyRequiredMessage() {
+        await expect(this.requiredMessage).toBeVisible();
+    }
+
+    async verifyRecordContainer() {
+        await expect(this.recordsContainer).toBeVisible();
+    }
+
+    async searchAndSelectEmployee(name) {
+        await this.typeHintsInput.fill(name);
+        await this.page.getByRole('option', { name }).first().click();
+    }
+
+        async selectEvent(eventName) {
+        await this.dropdownIcons.first().click();
+        await this.page.getByRole('option', { name: eventName }).click();
+    }
+
+        async clickCancel() {
+        await this.cancelButton.click();
     }
 
 }
