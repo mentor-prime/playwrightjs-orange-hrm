@@ -21,11 +21,23 @@ test.beforeEach(async ({ page }) => {
     await login.verifySuccessfulllogin();
 });
 
-test('TC_Claim_018: Retrieving data. Wait a few seconds and try to cut or copy again.', async () => {
+test('TC_Claim_018: Verify Required Fields and Claim Creation', async () => {
     await claim.clickClaimTab();
     await claim.verifyClaimPage();
     await adminOrganization.clickTopMenu('Assign Claim');
+
+    // Verify navigation to the claim creation page
     await adminJob.verifyPageTitle("Create Claim Request");
+
+    // First, check required field validation
     await claim.clickCreateButton();
     await claim.verifyRequiredField();
+
+    // Then, fill details to create a claim (optional additional step)
+    await claim.searchAndSelectEmployee('Russel Hamilton');
+    await claim.selectEvent('Medical Reimbursement');
+    await claim.selectCurrency('United States Dollar');
+    await claim.addComment('Test claim description');
+    await claim.clickCreateButton();
+    await adminOrganization.verifySuccessToast();
 });

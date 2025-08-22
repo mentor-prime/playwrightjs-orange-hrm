@@ -1,18 +1,19 @@
 const { expect } = require('@playwright/test');
 
-class LeavePage{
+class LeavePage {
     constructor(page) {
         this.page = page;
         this.leaveTab = this.page.locator("[href*='viewLeaveModule']");
-        this.assertleavePage = this.page.locator(".oxd-text.oxd-text--h6.oxd-topbar-header-breadcrumb-module")
+        this.assertleavePage = this.page.locator(".oxd-text.oxd-text--h6.oxd-topbar-header-breadcrumb-module");
         this.leaveTypeDropdown = page.locator('.oxd-select-wrapper > .oxd-select-text > .oxd-select-text--after > .oxd-icon').first();
         this.personalLeaveOption = page.getByRole('option', { name: 'CAN - Personal' });
+        this.personalLeaveOption1 = page.getByRole('option', { name: 'US - Personal' });
         this.employeeNameInput = page.getByRole('textbox', { name: 'Type for hints...' });
         this.subunitDropdown = page.locator('div:nth-child(2) > .oxd-input-group > div:nth-child(2) > .oxd-select-wrapper > .oxd-select-text > .oxd-select-text--after > .oxd-icon');
         this.administrationOption = page.getByText('Administration');
         this.invalidMessage = page.getByText('Invalid');
         this.searchButton = page.getByRole('button', { name: 'Search' });
-        this.leaveStatusDropdown = page.locator('.oxd-icon.bi-caret-down-fill.oxd-select-text--arrow').first();
+        this.leaveStatusDropdown = this.page.locator('.oxd-icon.bi-caret-down-fill.oxd-select-text--arrow').first();
         this.scheduledStatusOption = page.getByText('Scheduled');
         this.fromDateCalendarIcon = page.locator('div:nth-child(2) > .oxd-input-group > div:nth-child(2) .oxd-icon.bi-calendar');
         this.toDateCalendarIcon = page.locator('[placeholder="To Date"] ~ .oxd-icon.bi-calendar');
@@ -21,17 +22,22 @@ class LeavePage{
         this.yearDropdown = page.locator('.oxd-calendar-selector-year');
         this.applyButton = page.getByRole('button', { name: 'Apply' });
         this.validationMessage = page.getByText('To date should be after from', { exact: true });
-        this.leaveStatusDropdown = this.page.locator('.oxd-icon.bi-caret-down-fill.oxd-select-text--arrow').first();
         this.fromDate = this.page.getByRole('textbox', { name: 'yyyy-dd-mm' }).first();
         this.toDate = this.page.getByRole('textbox', { name: 'yyyy-dd-mm' }).nth(1);
         this.leaveTypeName = this.page.getByRole('textbox', { name: 'Leave Type Name' });
+        this.asssignBtn = this.page.getByRole('button', { name: 'Assign' });
     }
 
     async clickleaveTab() {
         await this.leaveTab.click();
     }
-    async verifyleavePage(){
+
+    async verifyleavePage() {
         await expect(this.assertleavePage).toHaveText('Leave');
+    }
+
+    async clickAssignButton() {
+        await this.asssignBtn.click();
     }
 
     async selectLeaveStatusScheduled() {
@@ -42,6 +48,11 @@ class LeavePage{
     async selectLeaveTypePersonal() {
         await this.leaveTypeDropdown.click();
         await this.personalLeaveOption.click();
+    }
+
+    async selectLeaveTypePersonal1() {
+        await this.leaveTypeDropdown.click();
+        await this.personalLeaveOption1.click();
     }
 
     async searchEmployee(name) {
@@ -81,23 +92,23 @@ class LeavePage{
         await expect(this.validationMessage).toHaveText(expectedMsg);
     }
 
-    async clickLeaveStatusDropdown(){
+    async clickLeaveStatusDropdown() {
         await this.leaveStatusDropdown.click();
     }
 
-    async clickLeaveStatus(value){
+    async clickLeaveStatus(value) {
         await this.page.getByRole('option', { name: value }).click();
     }
 
-    async clickLeaveTypeDropDown(){
+    async clickLeaveTypeDropDown() {
         await this.page.locator("(//i)[18]").click();
     }
 
-    async enterFromDate(date){
+    async enterFromDate(date) {
         await this.fromDate.fill(date);
     }
 
-    async enterToDate(date){
+    async enterToDate(date) {
         await this.toDate.fill(date);
     }
 
@@ -105,36 +116,123 @@ class LeavePage{
         await this.page.getByText('Entitlements').click();
         await this.page.getByRole('menuitem', { name: 'Add Entitlements' }).click();
     }
-   
+
     async positiveEntitlement(leave) {
         await this.page.getByRole('textbox').nth(2).fill(leave);
     }
-    
+
     async negativeEntitlement(leave) {
         await this.page.getByRole('textbox').nth(2).fill(leave);
         await expect(this.page.getByText('Should be a number with upto')).toBeVisible();
     }
 
-    async addHolidayButton(){
+    // Holiday-related methods
+    async addHolidayButton() {
         await this.page.getByRole('button', { name: ' Add' }).click();
     }
 
-    async enterNameHoliday(name){
+    async enterNameHoliday(name) {
         await this.page.getByRole('textbox').nth(1).fill(name);
     }
 
-    async selectHolidayDate(date){
+    async selectHolidayDate(date) {
         await this.page.getByRole('textbox', { name: 'yyyy-dd-mm' }).fill(date);
     }
 
-    async clickSaveButton(){
+    async clickSaveButton() {
         await this.page.getByRole('button', { name: 'Save' }).click();
+    }
+
+    // Additional methods from TC_LV_051 branch
+    async searchEmployeeName(emp_name) {
+        await this.page.getByRole('textbox', { name: 'Type for hints...' }).fill(emp_name);
+    }
+
+    async leaveDate(date) {
+        await this.page.locator('form i').nth(1).click();
+        await this.page.getByText(date).click();
+    }
+
+    async daysCount() {
+        const totalDays = this.page.getByText(/Total \d+(\.\d{1,2})? Day\(s\)/);
+        await expect(totalDays).toBeVisible();
+    }
+
+    async addEntittlement(name) {
+        await this.page.getByRole('textbox', { name: 'Type for hints...' }).fill(name);
+        await this.page.getByRole('option', { name: name }).click();
+    }
+
+    async dropDownLeaveType(leave_type) {
+        await this.page.getByText('-- Select --').click();
+        await this.page.getByRole('option', { name: leave_type }).click();
+    }
+
+    async savingButton() {
+        await this.page.getByRole('button', { name: 'Save' }).click();
+    }
+
+    async searchingEntitlement() {
+        await this.page.getByRole('button', { name: 'Search' }).click();
+    }
+
+    async clickGenerate() {
+        await this.page.getByRole('button', { name: 'Generate' }).click();
+    }
+
+    async employeeUA() {
+        await this.page.locator('label').filter({ hasText: 'Employee' }).click();
+    }
+
+    async searchByEmployee(name) {
+        await this.page.getByRole('textbox', { name: 'Type for hints...' }).fill(name);
+    }
+
+    async selectLeavePeriod(date_leave) {
+        await this.page.getByText('-01-2025 - 31-12-2025').click();
+        await this.page.getByText(date_leave).click();
+    }
+
+    async employee_name(name) {
+        await this.page.getByRole('textbox', { name: 'Type for hints...' }).fill(name);
+    }
+
+    async leaveType(leave_type) {
+        await this.page.getByText('-- Select --').click();
+        await this.page.getByText(leave_type).click();
+    }
+
+    async dateSelector(date, date_to) {
+        await this.page.getByRole('textbox', { name: date }).first();
+        await this.page.getByRole('textbox', { name: date_to }).nth(1);
+    }
+
+    async assignButton() {
+        await this.page.getByRole('button', { name: 'Assign' }).click();
+    }
+
+    async balance_insufficent() {
+        await expect(this.page.getByText('Balance not sufficient')).toBeVisible();
+    }
+
+    async editLeave(edit) {
+        await this.page.getByRole('row', { name: ' CAN - Bereavement  ' }).getByRole('button').nth(1).click();
+        await this.page.locator('form').getByRole('textbox').fill(edit);
+    }
+
+    async configureWork(day) {
+        await this.page.locator('.oxd-select-text').first().click();
+        await this.page.getByText(day).first();
+    }
+
+    async addHoliday(days, days_of) {
+        await this.page.getByRole('textbox').nth(1).fill(days);
+        await this.page.getByRole('textbox', { name: days_of }).fill(days_of);
     }
 
     async fillLeaveTypeDetails(name) {
         await this.leaveTypeName.fill(name);
-
     }
 }
 
-module.exports = { LeavePage }
+module.exports = { LeavePage };

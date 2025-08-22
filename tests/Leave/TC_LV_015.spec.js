@@ -20,5 +20,5 @@ test('TC_LV_015 - Add Entitlement for Individual Employee (Positive)', async () 
     await leave.verifyleavePage();
     await leave.entitlementPageNavigation();
     await leave.positiveEntitlement('2');
-    await leave.clicksaveButton();
+    await leave.savingButton();
 });

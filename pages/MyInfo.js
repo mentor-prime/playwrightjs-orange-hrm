@@ -8,6 +8,7 @@ class MyInfoPage {
         this.assertMyInfoPage = this.page.locator(".oxd-text.oxd-text--h6.oxd-topbar-header-breadcrumb-module");
         this.dependentsTab = this.page.getByRole('link', { name: 'Dependents' });
         this.addButton = this.page.getByRole('button', { name: 'Add' }).first();
+        this.addButtonForAttachment = this.page.getByRole('button', { name: 'Add' }).nth(1);
         this.name = this.page.locator('input.oxd-input.oxd-input--active').nth(0);
         this.dropDown = this.page.locator('i.oxd-icon.bi-caret-down-fill.oxd-select-text--arrow');
         this.date = this.page.locator('i.oxd-icon.bi-calendar.oxd-date-input-icon');
@@ -75,6 +76,10 @@ class MyInfoPage {
 
     async clickOnAddSkkillButton(){
         await this.addSkillTab.click();
+    }
+
+    async clickOnAttachmentTab(){
+        await this.addButtonForAttachment.click();
     }
 
     async clickOnLanguageTab(){
