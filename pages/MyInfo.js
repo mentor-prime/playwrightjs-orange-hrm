@@ -40,11 +40,18 @@ class MyInfoPage {
         this.jobTitleLabel=this.page.getByText('Job Title');
         this.salaryTab = this.page.locator("[href*='viewSalaryList']");
         this.qualificationTab = this.page.locator("[href*='viewQualifications']");
+        this.membershipTab = this.page.locator("[href*='viewMemberships']");
         this.addExperienceTab = this.page.locator('.oxd-button').first();
         this.companyNameinput = this.page.locator('form').getByRole('textbox').first();
         this.jobTitleInput = this.page.locator('form').getByRole('textbox').nth(1);
         this.addEducationTab = this.page.locator('.oxd-button').nth(1);
+        this.addSkillTab = this.page.locator('.oxd-button').nth(2);
+        this.addLanguageTab = this.page.locator('.oxd-button').nth(3);
         this.educationLevelDropdown = this.page.locator('form i').first();
+        this.languageDropdown = this.page.locator('form i').first();
+        this.fluencyDropdown = this.page.locator('form i').nth(1);
+        this.CompetencyDropdown = this.page.locator('form i').nth(2);
+        this.membershipDropdown = this.page.locator('form i').first();
         this.assertMyInfoPage = this.page.locator(".oxd-text.oxd-text--h6.oxd-topbar-header-breadcrumb-module")
         this.employeeImage = this.page.getByRole('img', { name: 'profile picture' }).nth(1);
         this.saveButton = this.page.getByRole('button', { name: 'Save' });
@@ -60,6 +67,18 @@ class MyInfoPage {
         this.fieldErrorMessage = this.page.locator(".oxd-text.oxd-text--span.oxd-input-field-error-message.oxd-input-group__message");
         this.deleteIcon = page.locator('i.oxd-icon.bi-trash');
         this.confirmDeleteButton = page.locator('button:has-text("Yes, Delete")');
+    }
+
+    async clickOnMembershipTab(){
+        await this.membershipTab.click();
+    }
+
+    async clickOnAddSkkillButton(){
+        await this.addSkillTab.click();
+    }
+
+    async clickOnLanguageTab(){
+        await this.addLanguageTab.click();
     }
 
     async clickMyInfoTab() {
@@ -230,6 +249,15 @@ class MyInfoPage {
         await this.page.locator(`text=${level}`).click();
     }
 
+    async addLanguage(language, fluency, competency) {
+        await this.languageDropdown.click();
+        await this.page.getByRole('option', { name: language }).click();
+        await this.fluencyDropdown.click();
+        await this.page.getByRole('option', { name: fluency }).click();
+        await this.CompetencyDropdown.click();
+        await this.page.getByRole('option', { name: competency }).click();
+    }
+
     async clickonEmployeeImage() {
         await this.employeeImage.click(); 
     }
@@ -330,6 +358,11 @@ class MyInfoPage {
     async dropDownFunctionality() {
         await this.page.getByText('-- Select --').first().click();
         await this.page.getByText('-- Select --').nth(1).click();
+    }
+
+    async selectMembership(level) {
+        await this.membershipDropdown.click();
+        await this.page.locator(`text=${level}`).click();
     }
 }
 
