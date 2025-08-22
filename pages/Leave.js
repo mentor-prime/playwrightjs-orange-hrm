@@ -50,7 +50,7 @@ class LeavePage {
         await this.personalLeaveOption.click();
     }
 
-     async selectLeaveTypePersonal1() {
+    async selectLeaveTypePersonal1() {
         await this.leaveTypeDropdown.click();
         await this.personalLeaveOption1.click();
     }
@@ -126,7 +126,24 @@ class LeavePage {
         await expect(this.page.getByText('Should be a number with upto')).toBeVisible();
     }
 
-    // Methods from TC_LV_051 branch
+    // Holiday-related methods
+    async addHolidayButton() {
+        await this.page.getByRole('button', { name: ' Add' }).click();
+    }
+
+    async enterNameHoliday(name) {
+        await this.page.getByRole('textbox').nth(1).fill(name);
+    }
+
+    async selectHolidayDate(date) {
+        await this.page.getByRole('textbox', { name: 'yyyy-dd-mm' }).fill(date);
+    }
+
+    async clickSaveButton() {
+        await this.page.getByRole('button', { name: 'Save' }).click();
+    }
+
+    // Additional methods from TC_LV_051 branch
     async searchEmployeeName(emp_name) {
         await this.page.getByRole('textbox', { name: 'Type for hints...' }).fill(emp_name);
     }
@@ -213,7 +230,6 @@ class LeavePage {
         await this.page.getByRole('textbox', { name: days_of }).fill(days_of);
     }
 
-    // Method from main branch
     async fillLeaveTypeDetails(name) {
         await this.leaveTypeName.fill(name);
     }

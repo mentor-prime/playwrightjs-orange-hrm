@@ -4,7 +4,7 @@ class ClaimPage {
     constructor(page) {
         this.page = page;
         this.claimTab = this.page.locator("[href*='viewClaim']");
-        this.assertClaimPage = this.page.locator(".oxd-text.oxd-text--h6.oxd-topbar-header-breadcrumb-module")
+        this.assertClaimPage = this.page.locator(".oxd-text.oxd-text--h6.oxd-topbar-header-breadcrumb-module");
         this.claimTab = page.getByRole('link', { name: 'Claim' });
         this.assignClaimButton = page.getByRole('button', { name: ' Assign Claim' });
         this.typeHintsInput = page.getByRole('textbox', { name: 'Type for hints...' });
@@ -20,11 +20,13 @@ class ClaimPage {
         this.expense = this.page.getByRole('textbox').nth(1);
         this.dropdownIcons = this.page.locator('form i');
         this.cancelButton = this.page.getByRole('button', { name: 'Cancel' });
+        this.employeeNameField = this.page.getByRole('textbox', { name: 'Type for hints...' }).first();
     }
 
     async clickClaimTab() {
         await this.claimTab.click();
     }
+
     async verifyClaimPage() {
         await expect(this.assertClaimPage).toHaveText('Claim');
     }
@@ -72,10 +74,6 @@ class ClaimPage {
 
     async verifyInvalidMessageVisible() {
         await expect(this.invalidMessage).toBeVisible();
-    }
-
-    async clickCreateButton() {
-        await this.page.getByRole('button', { name: 'Create' }).click();
     }
 
     async eventErrorMessage() {
@@ -136,24 +134,47 @@ class ClaimPage {
         await expect(this.requiredMessage).toBeVisible();
     }
 
-    async verifyRecordContainer() {
-        await expect(this.recordsContainer).toBeVisible();
-    }
-
     async searchAndSelectEmployee(name) {
         await this.typeHintsInput.fill(name);
         await this.page.getByRole('option', { name }).first().click();
     }
 
-        async selectEvent(eventName) {
+    async selectEvent(eventName) {
         await this.dropdownIcons.first().click();
         await this.page.getByRole('option', { name: eventName }).click();
     }
 
-        async clickCancel() {
-        await this.cancelButton.click();
+    async enterEmployeeName(name) {
+        await this.employeeNameField.fill(name);
     }
 
+    async verifyIncludeOption(text) {
+        await this.page.getByText(text).isVisible();
+    }
+
+    async selectStatusOption(text) {
+        await this.page.getByRole('option', { name: text }).click();
+    }
+
+    async clickViewDetailButton() {
+        await this.page.getByRole('cell', { name: 'View Details' }).first().click();
+    }
+
+    async claimPageRequiredFields() {
+        await this.page.getByText('Required').first().isVisible();
+        await this.page.getByText('Required').nth(1).isVisible();
+        await this.page.getByText('Required').nth(2).isVisible();
+    }
+
+    async verifyRequiredField() {
+        await this.page.getByText('Required').first().isVisible();
+        await this.page.getByText('Required').nth(1).isVisible();
+        await this.page.getByText('Required').nth(2).isVisible();
+    }
+
+    async clickCancel() {
+        await this.cancelButton.click();
+    }
 }
 
-module.exports = { ClaimPage }
+module.exports = { ClaimPage };
