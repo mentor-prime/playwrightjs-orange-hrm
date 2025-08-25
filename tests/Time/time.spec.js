@@ -72,11 +72,11 @@ test('TC_TIME_017: Perform Punch Out - Invalid Time (Before Punch In)', async ()
     await time.verifyErrorMessage('Overlapping Records Found');
 });
 
-test('TC_TIME_018: Verify Navigation to Time Reports - Employee Report', async () => {
+test('TC_TIME_018: Verify Navigation to Time Reports - Employee Reports', async () => {
     await time.clickTimeTab();
     await time.verifyTimePage();
     await time.clickTopMenu("Reports");
-    await time.selectDropDownItem("Employee Report");
+    await time.selectDropDownItem("Employee Reports");
     await time.assertEmployeeReportPage();
 });
 
