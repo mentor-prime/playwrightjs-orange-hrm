@@ -34,7 +34,7 @@ class TimePage {
         this.projectName = this.page.getByRole('textbox', { name: 'Type for hints...' });
         this.addEmployeeName = this.page.getByRole('textbox', { name: 'Type for hints...' });
         this.viewButton = this.page.getByRole('button', { name: 'View' });
-        this.customerName = page.locator('.oxd-input oxd-input--active')
+        this.customerName = this.page.locator('.oxd-input.oxd-input--active').nth(0);
         this.alreadyExistsError = this.page.getByText('Already exists', { exact: true });
         this.projectAdmin = this.page.getByRole('textbox', { name: 'Type for hints...' }).nth(2);
 

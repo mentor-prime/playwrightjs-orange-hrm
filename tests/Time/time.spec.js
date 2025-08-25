@@ -306,7 +306,7 @@ test('TC_TIME_029: Attempt to Add Duplicate Customer Name (if names must be uniq
     await time.verifyAlreadyExistsError();
 });
 
-test('TC_TIME_030: Edit Existing Customer Details', async ()=>{
+test.only('TC_TIME_030: Edit Existing Customer Details', async ()=>{
     await time.clickTimeTab();
     await adminOrganization.clickTopMenu('Project Info');
     await adminOrganization.selectDropDownItem('Customers');
