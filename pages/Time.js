@@ -262,8 +262,7 @@ class TimePage {
 
     async noRecordsFoundErrorOption() {
         await expect(this.page.getByRole('option', { name: 'No Records Found' })).toBeVisible({ timeout: 5000 });
-
-    }
+    }   
 
     async enteringEmployeeName(name) {
         await this.page.getByRole('textbox', { name: 'Type for hints...' }).fill(name);
@@ -281,7 +280,6 @@ class TimePage {
     }
 
 }
-
 
 function getRandomTime(startHour = 8, endHour = 18) {
     let hour = Math.floor(Math.random() * (endHour - startHour + 1)) + startHour;

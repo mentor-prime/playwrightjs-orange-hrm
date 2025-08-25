@@ -439,6 +439,11 @@ async deleteStructureByIndex() {
     await expect(this.success).toBeVisible();
   }
 
+  async selectUserDropdownItem(itemText) {
+    await this.page.locator('.oxd-topbar-body-nav-tab-item').first().click();
+    await this.page.getByRole('menuitem', { name: itemText }).click();
+  }
+
   async verifyUpdatingNoteField1() {
     await this.editToggleOnADminOrg.check();
     await this.page.locator('textarea').fill("Hi there");
