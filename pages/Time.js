@@ -122,7 +122,7 @@ class TimePage {
     }
 
     async punchOut(note) {
-        const randomTime = getRandomTime(15, 20); // Afternoon/evening for punch out
+        const randomTime = getRandomTime(10, 20); // Afternoon/evening for punch out
         await this.addNote(note);
         await this.setTime(randomTime);
         await this.outButton.click();
@@ -260,12 +260,26 @@ class TimePage {
         await this.page.getByRole('option').first().click();
     }
 
-    async noRecordsFoundErrorOption(){
-       await expect(this.page.getByRole('option', { name: 'No Records Found' })).toBeVisible({ timeout: 5000 });
-
+    async noRecordsFoundErrorOption() {
+        await expect(this.page.getByRole('option', { name: 'No Records Found' })).toBeVisible({ timeout: 5000 });
     }   
-}
 
+    async enteringEmployeeName(name) {
+        await this.page.getByRole('textbox', { name: 'Type for hints...' }).fill(name);
+        await this.page.getByRole('option', { name: name }).locator('span').click();
+        // await this.page.getByRole('row', { name: `${name} 0.00 View` }).getByRole('button').click();
+    }
+
+    async clickOnViewReportsForAttendanceTotalSummaryReport1() {
+        await this.viewReportButton.click();
+        this.customerName = this.page.locator('.oxd-input oxd-input--active')
+    }
+
+    async verifyInfoRecordsCount() {
+        await this.page.getByText('InfoNo Records Found').isVisible();
+    }
+
+}
 
 function getRandomTime(startHour = 8, endHour = 18) {
     let hour = Math.floor(Math.random() * (endHour - startHour + 1)) + startHour;

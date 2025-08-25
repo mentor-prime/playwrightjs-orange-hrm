@@ -444,6 +444,11 @@ async deleteStructureByIndex() {
     await this.page.getByRole('menuitem', { name: itemText }).click();
   }
 
+  async verifyUpdatingNoteField1() {
+    await this.editToggleOnADminOrg.check();
+    await this.page.locator('textarea').fill("Hi there");
+    await this.saveButton.click();
+  }
 }
 
 module.exports = { AdminOrganizationPage };
