@@ -59,7 +59,7 @@ test('TC_ADMIN_QUALIFICATION_005: "Add" Button Functionality', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Qualifications');
     await adminOrganization.selectDropDownItem('Education');
-    await adminEducation.clickAddBtn();
+    await adminEducation.clickOnAddButton();
     await adminEducation.verifyAddEducationPage();
 })
 
