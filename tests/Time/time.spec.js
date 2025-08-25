@@ -337,7 +337,7 @@ test('TC_TIME_031: Delete a Single Customer', async () => {
     await time.verifyTimePage();
     await time.clickTopMenu("Project Info ");
     await time.selectDropDownItem('Customers');
-    await time.clickDeleteIcon(1);
+    await time.deleteRecordFunctionality();
 });
 
 test('TC_TIME_032: Verify Multi-Selection and Multi-Delete', async () => {
