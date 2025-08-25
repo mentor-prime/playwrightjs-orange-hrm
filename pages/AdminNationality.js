@@ -30,8 +30,26 @@ class AdminNationalityPage {
         await this.addButton.click();
     }
 
-    async AddNationalityName(nationalityName = 'USA') {
+    async AddNationalityName(nationalityName = 'KSA') {
         await this.nationalityName.fill(nationalityName);
+    }
+
+    async AddNewNationalityNameEveryTime(){
+        const nationalities = [
+        "American", "Canadian", "Pakistani", "Indian", "British", 
+        "French", "German", "Turkish", "Egyptian", "Brazilian",
+        "Saudi", "Japanese", "Chinese", "South African", "Australian"
+        ];
+
+        const randomIndex = Math.floor(Math.random() * nationalities.length);
+        const baseNationality = nationalities[randomIndex];
+
+        const randomSuffix = Math.floor(Math.random() * 10000);
+        const nationalityName = `${baseNationality}_${randomSuffix}`;
+
+        await this.nationalityName.fill(nationalityName);
+
+        return nationalityName;
     }
 
     async clickSave() {

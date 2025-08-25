@@ -34,11 +34,9 @@ test('TC_ADMIN_NAT_002: Add a Valid Unique Nationality', async () => {
     await adminUserManagement.clickAdminTab();
     await adminNationality.clickOnNationalities();
     await adminNationality.clickAddnationality();
-    await adminNationality.AddNationalityName();
+    await adminNationality.AddNewNationalityNameEveryTime();
     await adminNationality.clickSave();
     await adminNationality.nationalityAddedSuccessfully();
-    
-
 });
 
 test('TC_ADMIN_NAT_003: Attempt to Add a Duplicate Nationality', async () => {

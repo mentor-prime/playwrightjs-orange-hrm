@@ -46,7 +46,7 @@ test('TC_ADMIN_JOB_005 : "Records Found" Count Accuracy', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Job');
     await adminOrganization.selectDropDownItem('Job Titles');
-    await adminjob.verifyRecordsCount();
+    await adminJob.verifyRecordsCount();
 });
 
 test('TC_ADMIN_JOB_006: "Add" Button Functionality', async () => {
