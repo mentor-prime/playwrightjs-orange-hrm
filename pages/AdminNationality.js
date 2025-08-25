@@ -16,6 +16,7 @@ class AdminNationalityPage {
         this.deleteIcon = page.locator('i.oxd-icon.bi-trash');
         this.confirmDeleteButton = page.locator('button:has-text("Yes, Delete")');
         this.selectAllCheckbox = this.page.locator('div.oxd-table-header .oxd-checkbox-wrapper');
+        this.pageTitle = this.page.getByRole('heading', { name: 'Nationalities' });
     }
     async clickOnNationalities() {
         await this.clickNationalities.click();
@@ -69,6 +70,10 @@ class AdminNationalityPage {
 
     async clickOnAllNationalityCheckbox() {
         await this.selectAllCheckbox.click();
+    }
+
+    async verifyPageTitle(expectedTitle) {
+        await expect(this.pageTitle).toHaveText(expectedTitle); ;
     }
 }
 
