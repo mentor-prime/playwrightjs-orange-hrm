@@ -20,7 +20,7 @@ test("TC_INFO_036 - Upload Oversized Attachment (General)", async () => {
     await myInfo.navigateToImmigration();
     await myInfo.clickOnAttachmentTab();
     await admincorporatebrandingpage.uploadInvalidLogo();
-    await admincorporatebrandingpage.clickPublishButton();
+    await myInfo.fileExceededError();
 
 });
 

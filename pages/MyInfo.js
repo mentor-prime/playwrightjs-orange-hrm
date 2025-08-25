@@ -378,6 +378,10 @@ class MyInfoPage {
     async verifySuccessMessage(){
         await this.page.getByText('SuccessSuccessfully Updated×').isVisible();
     }
+
+    async fileExceededError(){
+        await this.page.getByText('Attachment Size Exceeded').isVisible();
+    }
 }
 
 module.exports = { MyInfoPage }
