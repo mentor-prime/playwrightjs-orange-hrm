@@ -59,7 +59,7 @@ test('TC_PIM_EL_005: Filter by Employment Status', async () => {
     await adminOrganization.clickSearchButton();
 });
 
-test('TC_PIM_EL_006: Filter by Job Title', async () => {
+test.only('TC_PIM_EL_006: Filter by Job Title', async () => {
     await pimEmployeeList.clickPIMTab();
     await pimEmployeeList.verifyPIM();
     //As Job is the 3rd dropdown index wise

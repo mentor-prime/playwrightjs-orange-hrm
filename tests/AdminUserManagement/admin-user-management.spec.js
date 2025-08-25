@@ -35,7 +35,7 @@ test('TC_ADMIN_USER_002: Search by Non-Existing Username', async ({ page }) => {
 });
 
 
-test.only('TC_ADMIN_USER_003: Filter by User Role', async () => {
+test('TC_ADMIN_USER_003: Filter by User Role', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.selectUserDropdownItem('Users');
 });
