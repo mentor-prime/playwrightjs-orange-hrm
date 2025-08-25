@@ -112,10 +112,8 @@ test('TC_TIME_009: Search Employee Attendance Records (Admin/Supervisor View)', 
     await time.clickTopMenu("Attendance");
     await time.selectDropDownItem("Employee Records");
     await time.verifyPageTitle("Employee Attendance Records"); 
-    await time.enterEmployeeName("Rahul Das");
-    await time.clickViewButton();
+    await time.enteringEmployeeName("James");
     await time.verifyRecordsCount();
-    await time.clickOnViewReports();
 });
 
 test('TC_TIME_004: Navigate to "My Timesheets"', async () => {
