@@ -14,7 +14,7 @@ class AdminEducationPage {
         //this.addButton = this.page.getByRole('button', { name: 'Add' });
         //this.recordsFound = this.page.locator('.oxd-text.oxd-text--span.oxd-table-pagination-total');
         // this.recordsFound = this.page.getByText(/\(\d+\) Records Found/);
-        //this.addMemberShip = this.page.getByRole('textbox', { name: 'Username' }).fill('your text');
+        this.addMemberShip = this.page.locator('form').getByRole('textbox');
     }
     async clickDeleteIcon(elementIndex) {
         await this.deleteIcon.nth(elementIndex).click();
@@ -63,6 +63,7 @@ class AdminEducationPage {
     }
 
     async addMemberShipName(memberName) {
+        
         await this.addMemberShip.fill(memberName);
     }
 
