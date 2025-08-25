@@ -271,6 +271,11 @@ class TimePage {
         // await this.page.getByRole('row', { name: `${name} 0.00 View` }).getByRole('button').click();
     }
 
+    async clickOnViewReportsForAttendanceTotalSummaryReport1() {
+        await this.viewReportButton.click();
+        this.customerName = this.page.locator('.oxd-input oxd-input--active')
+    }
+
 }
 
 

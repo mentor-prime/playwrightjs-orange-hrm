@@ -254,7 +254,7 @@ test('TC_TIME_024: Generate Attendance Total Summary Report by Employee and Date
     await adminOrganization.selectDropDownItem('Attendance Summary');
     await adminConfiguration.verifySectionHeading('Attendance Total Summary Report');
     //await time.enterEmployeeNameToViewReport('John Doe');
-    await time.clickOnViewReportsForAttendanceTotalSummaryReport();
+    await time.clickOnViewReportsForAttendanceTotalSummaryReport1();
 });
 
 test('TC_TIME_025: Generate Attendance Total Summary Report with Multiple Filters', async () => {
@@ -265,7 +265,7 @@ test('TC_TIME_025: Generate Attendance Total Summary Report with Multiple Filter
     //await time.enterEmployeeNameToViewReport('John Doe');
     await pimEmployeeList.selectDropdown(0);
     await pimEmployeeList.selectDropdownOption('Account Assistant');
-    await time.clickOnViewReportsForAttendanceTotalSummaryReport();
+    await time.clickOnViewReportsForAttendanceTotalSummaryReport1();
 });
 
 
