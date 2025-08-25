@@ -84,10 +84,10 @@ test('TC_TIME_019: Generate Employee Report with Employee Name and Date Range', 
     await time.clickTimeTab();
     await time.verifyTimePage();
     await time.clickTopMenu("Reports");
-    await time.selectDropDownItem("Employee Report");
+    await time.selectDropDownItem("Employee Reports");
     await time.assertEmployeeReportPage();
-    await time.addEmployeeName('John Doe');
-    await time.clickViewReportButton();
+    await time.enterEmployeeNameToGenerateReport('John Doe');
+    await time.clickViewButton();
 });
 
 test('TC_TIME_007: Verify Timesheet Status and Actions History', async () => {

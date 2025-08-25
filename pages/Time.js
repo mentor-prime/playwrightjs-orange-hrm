@@ -37,6 +37,7 @@ class TimePage {
         this.customerName = page.locator('.oxd-input oxd-input--active')
         this.alreadyExistsError = this.page.getByText('Already exists', { exact: true });
         this.projectAdmin = this.page.getByRole('textbox', { name: 'Type for hints...' }).nth(2);
+        this.employeeNameToGenerateReport = this.page.getByRole('textbox', { name: 'Type for hints...' }).first();
 
     }
 
@@ -46,6 +47,11 @@ class TimePage {
 
     async enterEmployeeNameToViewReport(name) {
         await this.employeeName.fill(name);
+    }
+
+    async enterEmployeeNameToGenerateReport(name) {
+        await this.employeeNameToGenerateReport.fill(name);
+        await this.page.getByText(name).click();
     }
 
     async clickOnViewReportsForAttendanceTotalSummaryReport() {
@@ -134,7 +140,7 @@ class TimePage {
     }
 
     async assertEmployeeReportPage() {
-        await expect(this.page).toHaveURL(/.*employeeReport/);
+        await expect(this.page).toHaveURL(/.*displayEmployeeReportCriteria/);
     }
 
     async addEmployeeName(name) {
