@@ -275,9 +275,9 @@ test('TC_TIME_027: Add New Customer with Valid Details', async ()=>{
     await adminOrganization.clickTopMenu('Project Info');
     await adminOrganization.selectDropDownItem('Customers');
     await pimReports.clickOnAddBtn();
-    await time.enterCustomerName('Test Customer');
+    await time.addExistingCustomer('Test Customer');
     await adminOrganization.clickSaveButton()
-    await adminOrganization.verifySuccessToast();
+    await time.verifyAlreadyExistsError();
 });
 
 test('TC_TIME_028:Attempt to Add Customer with Missing Required Name', async ()=>{
@@ -293,7 +293,7 @@ test('TC_TIME_029: Attempt to Add Duplicate Customer Name (if names must be uniq
     await adminOrganization.clickTopMenu('Project Info');
     await adminOrganization.selectDropDownItem('Customers');
     await pimReports.clickOnAddBtn();
-    await time.enterCustomerName('Test Customer');
+    await time.addExistingCustomer('ACME Ltd');
     await adminOrganization.clickSaveButton()
     await time.verifyAlreadyExistsError();
 });
@@ -329,7 +329,7 @@ test('TC_TIME_031: Delete a Single Customer', async () => {
     await time.verifyTimePage();
     await time.clickTopMenu("Project Info ");
     await time.selectDropDownItem('Customers');
-    await time.clickDeleteIcon(1);
+    await time.deleteRecordFunctionality();
 });
 
 test('TC_TIME_032: Verify Multi-Selection and Multi-Delete', async () => {

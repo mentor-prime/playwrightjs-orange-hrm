@@ -34,9 +34,10 @@ class TimePage {
         this.projectName = this.page.getByRole('textbox', { name: 'Type for hints...' });
         this.addEmployeeName = this.page.getByRole('textbox', { name: 'Type for hints...' });
         this.viewButton = this.page.getByRole('button', { name: 'View' });
-        this.customerName = page.locator('.oxd-input oxd-input--active')
-        this.alreadyExistsError = this.page.getByText('Already exists', { exact: true });
+        this.customerName = this.page.locator('.oxd-input.oxd-input--active').nth(0);
+        this.alreadyExistsError = this.page.locator('.oxd-input-field-error-message');
         this.projectAdmin = this.page.getByRole('textbox', { name: 'Type for hints...' }).nth(2);
+        this.addExistingCustomerName = this.page.getByRole('textbox').nth(1);
         this.employeeNameToGenerateReport = this.page.getByRole('textbox', { name: 'Type for hints...' }).first();
 
     }
@@ -205,6 +206,7 @@ class TimePage {
     }
 
     async verifyAlreadyExistsError() {
+        await expect(this.alreadyExistsError).toHaveText('Already exists');
         await expect(this.alreadyExistsError).toBeVisible();
     }
 
@@ -274,6 +276,10 @@ class TimePage {
         await this.page.getByRole('textbox', { name: 'Type for hints...' }).fill(name);
         await this.page.getByRole('option', { name: name }).locator('span').click();
         // await this.page.getByRole('row', { name: `${name} 0.00 View` }).getByRole('button').click();
+    }
+
+    async addExistingCustomer(){
+        await this.addExistingCustomerName.fill('ACME Ltd');
     }
 
     async clickOnViewReportsForAttendanceTotalSummaryReport1() {

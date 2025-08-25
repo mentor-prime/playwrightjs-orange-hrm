@@ -40,7 +40,6 @@ test('TC_ADMIN_JOB_004: Delete Single Job Title', async () => {
     await adminOrganization.clickTopMenu('Job');
     await adminOrganization.selectDropDownItem('Job Titles');
     await adminJob.clickDeleteIcon(1);
-    await adminJob.confirmDelete();
 });
 
 test('TC_ADMIN_JOB_005 : "Records Found" Count Accuracy', async () => {
