@@ -68,6 +68,7 @@ class MyInfoPage {
         this.fieldErrorMessage = this.page.locator(".oxd-text.oxd-text--span.oxd-input-field-error-message.oxd-input-group__message");
         this.deleteIcon = page.locator('i.oxd-icon.bi-trash');
         this.confirmDeleteButton = page.locator('button:has-text("Yes, Delete")');
+        this.workEmailInputField = this.page.locator('div:nth-child(9) > .oxd-grid-3 > div > .oxd-input-group > div:nth-child(2) > .oxd-input').first();
     }
 
     async clickOnMembershipTab(){
@@ -368,6 +369,18 @@ class MyInfoPage {
     async selectMembership(level) {
         await this.membershipDropdown.click();
         await this.page.locator(`text=${level}`).click();
+    }
+
+    async enterWorkEmailInput(email) {
+        await this.workEmailInputField.fill(email);
+    }
+
+    async verifySuccessMessage(){
+        await this.page.getByText('SuccessSuccessfully Updated×').isVisible();
+    }
+
+    async fileExceededError(){
+        await this.page.getByText('Attachment Size Exceeded').isVisible();
     }
 }
 

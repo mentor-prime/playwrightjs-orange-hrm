@@ -22,7 +22,7 @@ test('TC_INFO_010: Update Employees Work Email (Positive)', async () => {
     await myInfo.clickMyInfoTab();
     await myInfo.verifyMyInfoPage();
     await myInfo.navigateToContactDetails();
-    await myInfo.enterWorkEmail("bb.stein@example.com");
+    await myInfo.enterWorkEmailInput("bbss.stein@example.com");
     await myInfo.clickOnSaveButton();
-    await adminConfiguration.verifySuccessToast();
+    await myInfo.verifySuccessMessage();
 });
