@@ -33,7 +33,7 @@ test('TC_ADMIN_QUALIFICATION_002: Edit Education Record', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Qualifications');
     await adminOrganization.selectDropDownItem('Education');
-    await adminEducation.clickEditButton();
+    await adminEducation.clickEditIcon(0);
     await adminEducation.clickSaveButton();
     await adminEducation.verifySuccessToast();
 
@@ -51,7 +51,7 @@ test('TC_ADMIN_QUALIFICATION_004: "Records Found" Count Accuracy', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Qualifications');
     await adminOrganization.selectDropDownItem('Skills');
-    await admineducation.verifyRecordsCount();
+    await adminEducation.verifyRecordsCount();
 });
 
 
@@ -59,7 +59,7 @@ test('TC_ADMIN_QUALIFICATION_005: "Add" Button Functionality', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Qualifications');
     await adminOrganization.selectDropDownItem('Education');
-    await adminEducation.clickAddBtn();
+    await adminEducation.clickOnAddButton();
     await adminEducation.verifyAddEducationPage();
 })
 

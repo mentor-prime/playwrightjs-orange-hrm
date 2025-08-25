@@ -72,16 +72,16 @@ test('TC_TIME_017: Perform Punch Out - Invalid Time (Before Punch In)', async ()
     await time.clickTopMenu("Attendance");
     await time.selectDropDownItem("Punch In/Out");
     await time.selectDate();
-    await time.punchIn('Check in'); 
+    //await time.punchIn('Check in'); 
     await time.punchOut('Check out');
-    await time.verifyErrorMessage('Overlapping Records Found');
+    await time.verifyErrorMessage('Punch out Time Should Be Later Than Punch in Time');
 });
 
-test('TC_TIME_018: Verify Navigation to Time Reports - Employee Report', async () => {
+test('TC_TIME_018: Verify Navigation to Time Reports - Employee Reports', async () => {
     await time.clickTimeTab();
     await time.verifyTimePage();
     await time.clickTopMenu("Reports");
-    await time.selectDropDownItem("Employee Report");
+    await time.selectDropDownItem("Employee Reports");
     await time.assertEmployeeReportPage();
 });
 
@@ -89,10 +89,10 @@ test('TC_TIME_019: Generate Employee Report with Employee Name and Date Range', 
     await time.clickTimeTab();
     await time.verifyTimePage();
     await time.clickTopMenu("Reports");
-    await time.selectDropDownItem("Employee Report");
+    await time.selectDropDownItem("Employee Reports");
     await time.assertEmployeeReportPage();
-    await time.addEmployeeName('John Doe');
-    await time.clickViewReportButton();
+    await time.enterEmployeeNameToGenerateReport('John Doe');
+    await time.clickViewButton();
 });
 
 test('TC_TIME_007: Verify Timesheet Status and Actions History', async () => {
