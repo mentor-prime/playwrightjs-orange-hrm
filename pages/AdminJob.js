@@ -10,6 +10,8 @@ class AdminJob {
         this.pageTitle = this.page.locator("h6.oxd-text.oxd-text--h6.orangehrm-main-title");
         this.recordsFound = this.page.locator('text=/\\(\\d+\\) Records? Found/');
         this.jobHeaders = this.page.locator("div[class='oxd-table-header'] div[role='row']");
+        this.deleteIcon = page.locator('i.oxd-icon.bi-trash');
+        this.confirmDeleteButton = page.locator('button:has-text("Yes, Delete")');
     }
 
     async verifyAddButtonFunctionality() {
@@ -39,6 +41,11 @@ class AdminJob {
 
     async verifyHeader(text) {
         await expect(this.jobHeaders.filter({ hasText: text })).toBeVisible();
+    }
+
+    async clickDeleteIcon(index) {
+        await this.deleteIcon.nth(index).click();
+        await this.confirmDeleteButton.click();
     }
 
 
