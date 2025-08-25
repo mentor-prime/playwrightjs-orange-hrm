@@ -33,7 +33,7 @@ test('TC_ADMIN_QUALIFICATION_002: Edit Education Record', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Qualifications');
     await adminOrganization.selectDropDownItem('Education');
-    await adminEducation.clickEditButton();
+    await adminEducation.clickEditIcon(0);
     await adminEducation.clickSaveButton();
     await adminEducation.verifySuccessToast();
 
