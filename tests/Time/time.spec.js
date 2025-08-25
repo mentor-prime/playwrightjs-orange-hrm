@@ -301,7 +301,7 @@ test('TC_TIME_029: Attempt to Add Duplicate Customer Name (if names must be uniq
     await adminOrganization.clickTopMenu('Project Info');
     await adminOrganization.selectDropDownItem('Customers');
     await pimReports.clickOnAddBtn();
-    await time.enterCustomerName('Test Customer');
+    await time.addExistingCustomer('ACME Ltd');
     await adminOrganization.clickSaveButton()
     await time.verifyAlreadyExistsError();
 });

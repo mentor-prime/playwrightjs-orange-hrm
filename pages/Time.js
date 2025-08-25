@@ -35,8 +35,9 @@ class TimePage {
         this.addEmployeeName = this.page.getByRole('textbox', { name: 'Type for hints...' });
         this.viewButton = this.page.getByRole('button', { name: 'View' });
         this.customerName = this.page.locator('.oxd-input.oxd-input--active').nth(0);
-        this.alreadyExistsError = this.page.getByText('Already exists', { exact: true });
+        this.alreadyExistsError = this.page.locator('.oxd-input-field-error-message');
         this.projectAdmin = this.page.getByRole('textbox', { name: 'Type for hints...' }).nth(2);
+        this.addExistingCustomerName = this.page.getByRole('textbox').nth(1);
 
     }
 
@@ -199,6 +200,7 @@ class TimePage {
     }
 
     async verifyAlreadyExistsError() {
+        await expect(this.alreadyExistsError).toHaveText('Already exists');
         await expect(this.alreadyExistsError).toBeVisible();
     }
 
@@ -263,6 +265,10 @@ class TimePage {
     async noRecordsFoundErrorOption(){
        await expect(this.page.getByRole('option', { name: 'No Records Found' })).toBeVisible({ timeout: 5000 });
 
+    }
+
+    async addExistingCustomer(){
+        await this.addExistingCustomerName.fill('ACME Ltd');
     }
 
 }
