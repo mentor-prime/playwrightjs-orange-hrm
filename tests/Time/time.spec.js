@@ -51,7 +51,7 @@ test('TC_TIME_003: View Timesheets Pending Action', async () => {
     await adminOrganization.clickSaveButton();
 });
 
-test.only('TC_TIME_016: Perform Punch Out - Valid Time and Note', async () => {
+test('TC_TIME_016: Perform Punch Out - Valid Time and Note', async () => {
     try {
         await time.clickTimeTab();
         await time.verifyTimePage();

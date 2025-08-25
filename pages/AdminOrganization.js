@@ -438,6 +438,12 @@ async deleteStructureByIndex() {
   async verifySuccesMsg(){
     await expect(this.success).toBeVisible();
   }
+
+  async selectUserDropdownItem(itemText) {
+    await this.page.locator('.oxd-topbar-body-nav-tab-item').first().click();
+    await this.page.getByRole('menuitem', { name: itemText }).click();
+  }
+
 }
 
 module.exports = { AdminOrganizationPage };

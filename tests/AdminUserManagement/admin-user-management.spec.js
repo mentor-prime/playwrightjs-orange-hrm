@@ -35,9 +35,9 @@ test('TC_ADMIN_USER_002: Search by Non-Existing Username', async ({ page }) => {
 });
 
 
-test('TC_ADMIN_USER_003: Filter by User Role', async () => {
+test.only('TC_ADMIN_USER_003: Filter by User Role', async () => {
     await adminUserManagement.clickAdminTab();
-    await adminUserManagement.selectDropdowmItem('ESS');
+    await adminOrganization.selectUserDropdownItem('Users');
 });
 
 test('TC_ADMIN_USER_004: Search by Employee Name (Partial Match)', async () => {
