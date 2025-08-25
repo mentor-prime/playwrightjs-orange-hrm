@@ -438,6 +438,12 @@ async deleteStructureByIndex() {
   async verifySuccesMsg(){
     await expect(this.success).toBeVisible();
   }
+
+  async verifyUpdatingNoteField1() {
+    await this.editToggleOnADminOrg.check();
+    await this.page.locator('textarea').fill("Hi there");
+    await this.saveButton.click();
+  }
 }
 
 module.exports = { AdminOrganizationPage };
