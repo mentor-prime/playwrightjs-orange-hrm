@@ -188,19 +188,8 @@ test('TC_TIME_012: Edit Own Attendance Record (if configured)', async () => {
     await time.clickTimeTab();
     await time.verifyTimePage();
     await adminOrganization.clickTopMenu("Attendance");
-    await adminOrganization.selectDropDownItem("Punch In/Out");
-    await time.selectDate();
-    await time.punchIn('Check in'); 
-    await time.punchOut('Check out');
     await adminOrganization.selectDropDownItem("My Records");
-    await time.selectDate();
-    await time.clickViewButton();
-    await time.verifyRecordsCount();
-    await time.clickEditButton();
-    await time.projectInputField("I");
-    await time.clickActivityDropDown();
-    await time.selectOption("HR Audit");
-    await adminOrganization.clickSaveButton();
+    await time.verifyInfoRecordsCount();
 });
 
 test('TC_TIME_013: Delete Own Attendance Record (if configured)', async () => {

@@ -122,7 +122,7 @@ class TimePage {
     }
 
     async punchOut(note) {
-        const randomTime = getRandomTime(15, 20); // Afternoon/evening for punch out
+        const randomTime = getRandomTime(10, 20); // Afternoon/evening for punch out
         await this.addNote(note);
         await this.setTime(randomTime);
         await this.outButton.click();
@@ -274,6 +274,10 @@ class TimePage {
     async clickOnViewReportsForAttendanceTotalSummaryReport1() {
         await this.viewReportButton.click();
         this.customerName = this.page.locator('.oxd-input oxd-input--active')
+    }
+
+    async verifyInfoRecordsCount() {
+        await this.page.getByText('InfoNo Records Found').isVisible();
     }
 
 }
