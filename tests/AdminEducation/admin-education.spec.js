@@ -51,7 +51,7 @@ test('TC_ADMIN_QUALIFICATION_004: "Records Found" Count Accuracy', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Qualifications');
     await adminOrganization.selectDropDownItem('Skills');
-    await admineducation.verifyRecordsCount();
+    await adminEducation.verifyRecordsCount();
 });
 
 
