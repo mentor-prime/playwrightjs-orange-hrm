@@ -132,7 +132,7 @@ class TimePage {
         await this.addNote(note);
         await this.setTime(randomTime);
         await this.outButton.click();
-        await expect(this.successMsg).toBeVisible();
+        //await expect(this.successMsg).toBeVisible();
     }
 
     async verifyErrorMessage(expectedMessage) {

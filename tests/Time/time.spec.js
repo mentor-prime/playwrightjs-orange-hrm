@@ -67,9 +67,9 @@ test('TC_TIME_017: Perform Punch Out - Invalid Time (Before Punch In)', async ()
     await time.clickTopMenu("Attendance");
     await time.selectDropDownItem("Punch In/Out");
     await time.selectDate();
-    await time.punchIn('Check in'); 
+    //await time.punchIn('Check in'); 
     await time.punchOut('Check out');
-    await time.verifyErrorMessage('Overlapping Records Found');
+    await time.verifyErrorMessage('Punch out Time Should Be Later Than Punch in Time');
 });
 
 test('TC_TIME_018: Verify Navigation to Time Reports - Employee Reports', async () => {
