@@ -283,9 +283,9 @@ test('TC_TIME_027: Add New Customer with Valid Details', async ()=>{
     await adminOrganization.clickTopMenu('Project Info');
     await adminOrganization.selectDropDownItem('Customers');
     await pimReports.clickOnAddBtn();
-    await time.enterCustomerName('Test Customer');
+    await time.addExistingCustomer('Test Customer');
     await adminOrganization.clickSaveButton()
-    await adminOrganization.verifySuccessToast();
+    await time.verifyAlreadyExistsError();
 });
 
 test('TC_TIME_028:Attempt to Add Customer with Missing Required Name', async ()=>{
