@@ -149,7 +149,8 @@ test('TC_ADMIN_CONFI_015: Change Date Format', async () => {
     await adminOrganization.clickTopMenu('Configuration');
     await adminOrganization.selectDropDownItem('Localization');
     await adminConfiguration.verifySectionHeading('Localization');
-    await adminConfiguration.changeDateFormatOption('D, dd M yyyy ( Wed, 06 Aug 2025 )');
+    //update Date and day while running
+    await adminConfiguration.changeDateFormatOption('D, dd M yyyy ( TUE, 26 Aug 2025 )');
     await adminOrganization.clickSaveButton();
     await adminConfiguration.verifyDateUpdateSuccessToast();
 });
