@@ -272,7 +272,7 @@ test('TC_ADMIN_CONFI_032: Verify Navigation to OAuth Client List', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Configuration');
     await adminOrganization.selectDropDownItem('Register OAuth Client');
-    await adminConfiguration.verifySectionHeading('Register OAuth Client');
+    await adminConfiguration.verifySectionHeading('OAuth Client List');
 });
 
 test('TC_ADMIN_CONFI_033: Add a Valid OAuth Client', async () => {
