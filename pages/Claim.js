@@ -175,6 +175,10 @@ class ClaimPage {
     async clickCancel() {
         await this.cancelButton.click();
     }
+
+    async verifyPageTitle(text){
+        await this.page.getByRole('heading', { name: text }).isVisible();
+    }
 }
 
 module.exports = { ClaimPage };

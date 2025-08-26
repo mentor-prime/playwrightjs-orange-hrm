@@ -26,7 +26,5 @@ test('TC_CLAIM_020 : Verify Navigation to Claim Configuration - Expense Types', 
     await claim.verifyClaimPage();
     await adminOrganization.clickTopMenu('Configuration ');
     await adminOrganization.selectDropDownItem('Expense Types');
-    await AdminEducation.verifyPageTitle('Expense Types')
-
-
+    await claim.verifyPageTitle('Expense Types')
 });
