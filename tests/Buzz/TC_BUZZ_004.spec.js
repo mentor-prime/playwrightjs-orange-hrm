@@ -22,8 +22,8 @@ test('TC_BUZZ_004: Verify Empty Post Not Allowed', async () => {
         latestPostBefore = await latestPost.innerText();
     }
 
-    await buzz.createPostText("");
-    await buzz.clickOnPostButton();
+    await buzz.enterPostText("");
+    await buzz.clickPostButton();
     await buzz.page.waitForTimeout(2000);
 
     let latestPostAfter = "";

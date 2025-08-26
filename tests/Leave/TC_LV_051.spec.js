@@ -21,6 +21,6 @@ test('TC_LV_051 - Add a new ""Holiday"" (Full Day)', async () => {
     await time.clickTopMenu('Configure');
     await time.selectDropDownItem('Holidays');
     await time.clickAddButton();
-    await leave.addHoliday('ham','2025-08-22');
+    await time.selectDate();
     await leave.savingButton();
 });
