@@ -382,6 +382,29 @@ class MyInfoPage {
     async fileExceededError(){
         await this.page.getByText('Attachment Size Exceeded').isVisible();
     }
+
+    async selectDate1(fieldIndex, dateString) {
+        const [year, month, day] = dateString.split('-');
+        await this.page.locator('form i').nth(fieldIndex).click();
+        await this.page.locator('.oxd-date-input-calendar .oxd-calendar-selector-year').click();
+        await this.page
+            .locator('.oxd-calendar-dropdown--option')
+            .getByText(year, { exact: true })
+            .click();
+        await this.page.locator('.oxd-date-input-calendar .oxd-calendar-selector-month').click();
+        const monthNames = [
+            "January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"
+        ];
+        await this.page
+            .locator('.oxd-calendar-dropdown--option')
+            .getByText(monthNames[parseInt(month) - 1], { exact: true })
+            .click();
+        await this.page
+            .locator('.oxd-calendar-date')
+            .getByText(day.replace(/^0/, ''), { exact: true })
+            .click();
+    }
 }
 
 module.exports = { MyInfoPage }
