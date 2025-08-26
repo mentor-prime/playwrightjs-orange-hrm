@@ -26,5 +26,5 @@ test('TC_Claim_014: Verify Viewing Details of a Claim from Employee Claims Page'
     await claim.verifyClaimPage();
     await adminOrganization.clickTopMenu('Employee Claims');
     await claim.clickViewDetailButton();
-    await adminJob.verifyPageTitle("Assign Claim");
+    await adminJob.verifyPageTitle("Submit Claim");
 });
