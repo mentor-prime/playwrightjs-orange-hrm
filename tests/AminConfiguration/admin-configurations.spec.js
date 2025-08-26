@@ -266,7 +266,7 @@ test('TC_ADMIN_CONFI_029: Verify Navigation to Social Media Authentication', asy
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Configuration');
     await adminOrganization.selectDropDownItem('Social Media Authentication');
-    await adminConfiguration.verifySectionHeading('Social Media Authentication');
+    await adminConfiguration.verifySectionHeading('Provider List');
 });
 
 test('TC_ADMIN_CONFI_032: Verify Navigation to OAuth Client List', async () => {
