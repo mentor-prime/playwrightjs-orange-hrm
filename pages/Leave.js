@@ -24,7 +24,7 @@ class LeavePage {
         this.validationMessage = page.getByText('To date should be after from', { exact: true });
         this.fromDate = this.page.getByRole('textbox', { name: 'yyyy-dd-mm' }).first();
         this.toDate = this.page.getByRole('textbox', { name: 'yyyy-dd-mm' }).nth(1);
-        this.leaveTypeName = this.page.getByRole('textbox', { name: 'Leave Type Name' });
+        this.leaveTypeName = this.page.locator('form').getByRole('textbox');
         this.asssignBtn = this.page.getByRole('button', { name: 'Assign' });
         this.leaveTypeDropDown = this.page.locator('.oxd-select-wrapper > .oxd-select-text > .oxd-select-text--after > .oxd-icon').first();
         this.leavePeriod= this.page.locator('form i').nth(1);
@@ -238,7 +238,8 @@ class LeavePage {
     }
 
     async fillLeaveTypeDetails(name) {
-        await this.leaveTypeName.fill(name);
+        const leaveTypeName = name + Date.now(); 
+        await this.leaveTypeName.fill(leaveTypeName);
     }
 }
 
