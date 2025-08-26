@@ -23,6 +23,7 @@ class ClaimPage {
         this.employeeNameField = this.page.getByRole('textbox', { name: 'Type for hints...' }).first();
         this.addButton = this.page.getByRole('button', { name: ' Add' });
         this.saveButton = this.page.getByRole('button', { name: 'Save' });
+        this.assertPageTitle = page.locator(".oxd-text.oxd-text--h5.oxd-table-filter-title");
     }
 
     async clickClaimTab() {
@@ -180,6 +181,10 @@ class ClaimPage {
 
     async verifyPageTitle(text){
         await this.page.getByRole('heading', { name: text }).isVisible();
+    }
+  
+    async verifyPageTitle(value) {
+        await expect(this.assertPageTitle).toHaveText(value);
     }
 }
 

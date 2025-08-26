@@ -21,11 +21,14 @@ class LeavePage {
         this.monthDropdown = page.locator('.oxd-calendar-selector-month');
         this.yearDropdown = page.locator('.oxd-calendar-selector-year');
         this.applyButton = page.getByRole('button', { name: 'Apply' });
-        this.validationMessage = page.getByText('To date should be after from', { exact: true });
+        this.validationMessage = this.page.locator('.oxd-text.oxd-text--span.oxd-input-field-error-message.oxd-input-group__message');
         this.fromDate = this.page.getByRole('textbox', { name: 'yyyy-dd-mm' }).first();
         this.toDate = this.page.getByRole('textbox', { name: 'yyyy-dd-mm' }).nth(1);
-        this.leaveTypeName = this.page.getByRole('textbox', { name: 'Leave Type Name' });
+        this.leaveTypeName = this.page.locator('form').getByRole('textbox');
+        this.leaveTypeName = this.page.locator('input.oxd-input--active').nth(1);
         this.asssignBtn = this.page.getByRole('button', { name: 'Assign' });
+        this.leaveTypeDropDown = this.page.locator('.oxd-select-wrapper > .oxd-select-text > .oxd-select-text--after > .oxd-icon').first();
+        this.leavePeriod= this.page.locator('form i').nth(1);
     }
 
     async clickleaveTab() {
@@ -100,8 +103,13 @@ class LeavePage {
         await this.page.getByRole('option', { name: value }).click();
     }
 
+    // async clickLeaveTypeDropDown() {
+    //     await this.page.locator("(//i)[18]").click();
+    // }
+
     async clickLeaveTypeDropDown() {
-        await this.page.locator("(//i)[18]").click();
+        await this.leaveTypeDropDown.click();
+        //await this.page.getByRole('option', { name: 'CAN - Bereavement' }).click();
     }
 
     async enterFromDate(date) {
@@ -188,9 +196,9 @@ class LeavePage {
         await this.page.getByRole('textbox', { name: 'Type for hints...' }).fill(name);
     }
 
-    async selectLeavePeriod(date_leave) {
-        await this.page.getByText('-01-2025 - 31-12-2025').click();
-        await this.page.getByText(date_leave).click();
+    async selectLeavePeriod() {
+        //await this.leavePeriod.click();
+        await this.page.getByText('-01-01 - 2021-31-12').click();
     }
 
     async employee_name(name) {
@@ -231,7 +239,12 @@ class LeavePage {
     }
 
     async fillLeaveTypeDetails(name) {
-        await this.leaveTypeName.fill(name);
+        const leaveTypeName = name + Date.now(); 
+        await this.leaveTypeName.fill(leaveTypeName);
+    }
+
+    async errorOnLeavedate() {
+        await this.page.getByText('To date should be after from').isVisible();
     }
 }
 

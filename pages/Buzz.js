@@ -1,7 +1,7 @@
 const { expect } = require('@playwright/test');
 const { text } = require('stream/consumers');
 
-class BuzzPage{
+class BuzzPage {
     constructor(page) {
         this.page = page;
         this.buzzTab = this.page.locator("[href*='viewBuzz']");
@@ -14,7 +14,7 @@ class BuzzPage{
         this.shareButton = this.page.getByRole('button', { name: 'Share', exact: true });
         this.invalidFileTypeError = this.page.getByRole('alert').locator('div').filter({ hasText: 'Only \'gif\', \'png\', \'jpg\', \'' });
         this.likeButton = this.page.locator('#heart-svg').first();
-        this.likeCount = this.page.locator('div').filter({ hasText: /^\d+ Like(s)?$/ }).first();    
+        this.likeCount = this.page.locator('div').filter({ hasText: /^\d+ Like(s)?$/ }).first();
         this.commentIcon = this.page.locator('i.bi-chat-text-fill').first();
         this.commentBox = this.page.getByRole('textbox', { name: 'Write your comment...' });
         this.commentCount = this.page.locator('p.oxd-text.oxd-text--p.orangehrm-buzz-stats-active');
@@ -27,7 +27,7 @@ class BuzzPage{
     async clickBuzzTab() {
         await this.buzzTab.click();
     }
-    async verifyBuzzPage(){
+    async verifyBuzzPage() {
         await expect(this.assertBuzzPage).toHaveText('Buzz');
     }
 
@@ -69,7 +69,7 @@ class BuzzPage{
         await expect(this.invalidFileTypeError).toBeVisible();
     }
 
-    async clickLikeButton(){
+    async clickLikeButton() {
         await this.likeButton.click();
     }
 
@@ -99,7 +99,7 @@ class BuzzPage{
         await this.commentIcon.click();
     }
 
-    async clickCommentBox(){
+    async clickCommentBox() {
         await this.commentBox.click();
     }
 
@@ -136,7 +136,7 @@ class BuzzPage{
         return timestampLocator.textContent();
     }
 
-    async deleteLatestPost(){
+    async deleteLatestPost() {
         await this.actionButton.click();
         await this.deletePostButton.click();
         await this.confirmDeleteButton.click();
@@ -146,6 +146,9 @@ class BuzzPage{
         await this.profileImage.isVisible();
     }
 
+    async posttimestamp() {
+        await this.page.locator('.oxd-text oxd-text--p orangehrm-buzz-post-time').isVisible();
+    }
 }
 
 module.exports = { BuzzPage }

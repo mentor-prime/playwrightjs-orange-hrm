@@ -150,6 +150,13 @@ class PIMEmployeeListPage {
             await this.nextButton.click();  
         }
     }
+
+    async selectDropdownOptionForJob(dropdownOption) {
+        const option = this.page.getByRole('option', { name: dropdownOption });
+        await expect(option).toBeVisible();
+        await option.click();
+    }
+
 }
 
 module.exports = { PIMEmployeeListPage };

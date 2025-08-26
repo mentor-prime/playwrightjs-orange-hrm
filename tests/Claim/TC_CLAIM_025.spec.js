@@ -26,5 +26,5 @@ test('TC_CLAIM_025 - Verify Navigation to Claim Configuration - Events', async (
     await claim.verifyClaimPage();
     await adminOrganization.clickTopMenu('Configuration ');
     await adminOrganization.selectDropDownItem('Events');
-    await adminEducation.verifyPageTitle('Events')
+    await claim.verifyPageTitle("Events");
 });

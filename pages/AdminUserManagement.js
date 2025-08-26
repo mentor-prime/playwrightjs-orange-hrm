@@ -85,5 +85,21 @@ class AdminUserManagementPage {
             await expect(this.page.locator('.oxd-label', { hasText: headerText }), `Missing header: "${headerText}"`).toBeVisible();
         }
     }
+
+    async verifyRecordsFoundCount() {
+        // Locate the element that shows "Records Found"
+        const recordText = await this.page.locator('.oxd-text--span').first().textContent();
+
+        // Extract the number from text e.g. "Records Found: 2"
+        const match = recordText.match(/\d+/);
+        const actualCount = match ? parseInt(match[0], 10) : 0;
+
+        // Count rows in the results table
+        const rowCount = await this.page.locator('div.oxd-table-body div.oxd-table-card').count();
+
+        // Assertion: records found text = number of rows
+        await expect(actualCount).toBe(rowCount);
+    }
+
 }
 module.exports = { AdminUserManagementPage };

@@ -18,7 +18,7 @@ test.beforeEach(async ({ page }) => {
     await login.verifySuccessfulllogin();
 });
 
-test('TC_Claim_006: Verify Filtering My Claims by Event Name', async () => {
+test('TC_Claim_006: Verify Filtering My Claims by Event Name ', async () => {
     await claim.clickClaimTab();
     await claim.verifyClaimPage();
     await adminOrganization.clickTopMenu('My Claims');

@@ -20,5 +20,5 @@ test('TC_LV_029 - Generate ""My Leave Entitlements and Usage Report""', async ()
     await leave.verifyleavePage();
     await time.clickTopMenu('Reports');
     await time.selectDropDownItem('Leave Entitlements and Usage Report');
-    await leave.selectLeavePeriod('-01-2020 - 31-12-2020');
+    await leave.selectLeavePeriod();
 });
