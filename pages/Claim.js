@@ -21,6 +21,7 @@ class ClaimPage {
         this.dropdownIcons = this.page.locator('form i');
         this.cancelButton = this.page.getByRole('button', { name: 'Cancel' });
         this.employeeNameField = this.page.getByRole('textbox', { name: 'Type for hints...' }).first();
+        this.assertPageTitle = page.locator(".oxd-text.oxd-text--h5.oxd-table-filter-title");
     }
 
     async clickClaimTab() {
@@ -174,6 +175,10 @@ class ClaimPage {
 
     async clickCancel() {
         await this.cancelButton.click();
+    }
+
+    async verifyPageTitle(value) {
+        await expect(this.assertPageTitle).toHaveText(value);
     }
 }
 
