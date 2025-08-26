@@ -26,6 +26,7 @@ class LeavePage {
         this.toDate = this.page.getByRole('textbox', { name: 'yyyy-dd-mm' }).nth(1);
         this.leaveTypeName = this.page.getByRole('textbox', { name: 'Leave Type Name' });
         this.asssignBtn = this.page.getByRole('button', { name: 'Assign' });
+        this.leaveTypeDropDown = this.page.locator('.oxd-select-wrapper > .oxd-select-text > .oxd-select-text--after > .oxd-icon').first();
     }
 
     async clickleaveTab() {
@@ -100,8 +101,13 @@ class LeavePage {
         await this.page.getByRole('option', { name: value }).click();
     }
 
+    // async clickLeaveTypeDropDown() {
+    //     await this.page.locator("(//i)[18]").click();
+    // }
+
     async clickLeaveTypeDropDown() {
-        await this.page.locator("(//i)[18]").click();
+        await this.leaveTypeDropDown.click();
+        //await this.page.getByRole('option', { name: 'CAN - Bereavement' }).click();
     }
 
     async enterFromDate(date) {
