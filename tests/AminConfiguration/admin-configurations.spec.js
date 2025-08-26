@@ -149,7 +149,8 @@ test('TC_ADMIN_CONFI_015: Change Date Format', async () => {
     await adminOrganization.clickTopMenu('Configuration');
     await adminOrganization.selectDropDownItem('Localization');
     await adminConfiguration.verifySectionHeading('Localization');
-    await adminConfiguration.changeDateFormatOption('D, dd M yyyy ( Wed, 06 Aug 2025 )');
+    //update Date and day while running
+    await adminConfiguration.changeDateFormatOption('D, dd M yyyy ( TUE, 26 Aug 2025 )');
     await adminOrganization.clickSaveButton();
     await adminConfiguration.verifyDateUpdateSuccessToast();
 });
@@ -265,14 +266,14 @@ test('TC_ADMIN_CONFI_029: Verify Navigation to Social Media Authentication', asy
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Configuration');
     await adminOrganization.selectDropDownItem('Social Media Authentication');
-    await adminConfiguration.verifySectionHeading('Social Media Authentication');
+    await adminConfiguration.verifySectionHeading('Provider List');
 });
 
 test('TC_ADMIN_CONFI_032: Verify Navigation to OAuth Client List', async () => {
     await adminUserManagement.clickAdminTab();
     await adminOrganization.clickTopMenu('Configuration');
     await adminOrganization.selectDropDownItem('Register OAuth Client');
-    await adminConfiguration.verifySectionHeading('Register OAuth Client');
+    await adminConfiguration.verifySectionHeading('OAuth Client List');
 });
 
 test('TC_ADMIN_CONFI_033: Add a Valid OAuth Client', async () => {
