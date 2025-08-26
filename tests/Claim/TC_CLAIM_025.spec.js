@@ -21,7 +21,7 @@ test.beforeEach(async ({ page }) => {
     await login.verifySuccessfulllogin();
 });
 
-test.only('TC_CLAIM_025 - Verify Navigation to Claim Configuration - Events', async () => {
+test('TC_CLAIM_025 - Verify Navigation to Claim Configuration - Events', async () => {
     await claim.clickClaimTab();
     await claim.verifyClaimPage();
     await adminOrganization.clickTopMenu('Configuration ');
