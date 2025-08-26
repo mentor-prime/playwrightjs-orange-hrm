@@ -21,10 +21,10 @@ class LeavePage {
         this.monthDropdown = page.locator('.oxd-calendar-selector-month');
         this.yearDropdown = page.locator('.oxd-calendar-selector-year');
         this.applyButton = page.getByRole('button', { name: 'Apply' });
-        this.validationMessage = page.getByText('To date should be after from', { exact: true });
+        this.validationMessage = this.page.locator('.oxd-text.oxd-text--span.oxd-input-field-error-message.oxd-input-group__message');
         this.fromDate = this.page.getByRole('textbox', { name: 'yyyy-dd-mm' }).first();
         this.toDate = this.page.getByRole('textbox', { name: 'yyyy-dd-mm' }).nth(1);
-        this.leaveTypeName = this.page.getByRole('textbox', { name: 'Leave Type Name' });
+        this.leaveTypeName = this.page.locator('input.oxd-input--active').nth(1);
         this.asssignBtn = this.page.getByRole('button', { name: 'Assign' });
     }
 
