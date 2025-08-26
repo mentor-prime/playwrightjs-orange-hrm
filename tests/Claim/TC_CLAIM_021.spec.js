@@ -26,7 +26,7 @@ test('TC_CLAIM_021 : Verify Adding a New Expense Type', async () => {
     await claim.verifyClaimPage();
     await adminOrganization.clickTopMenu('Configuration ');
     await adminOrganization.selectDropDownItem('Expense Types');
-    await AdminEducation.verifyPageTitle('Expense Types')
+    await claim.verifyPageTitle('Expense Types');
     await claim.clickAddExpense();
     await claim.fillExpenseName('saim');
     await claim.clickSave();

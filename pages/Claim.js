@@ -21,6 +21,8 @@ class ClaimPage {
         this.dropdownIcons = this.page.locator('form i');
         this.cancelButton = this.page.getByRole('button', { name: 'Cancel' });
         this.employeeNameField = this.page.getByRole('textbox', { name: 'Type for hints...' }).first();
+        this.addButton = this.page.getByRole('button', { name: ' Add' });
+        this.saveButton = this.page.getByRole('button', { name: 'Save' });
     }
 
     async clickClaimTab() {
