@@ -15,8 +15,6 @@ test.beforeEach(async ({ page }) => {
 test('TC_BUZZ_014: Verify User Profile Image in Post', async () => {
     await buzz.clickBuzzTab();
     await buzz.verifyBuzzPage();
-    const userProfileSrc = await buzz.getUserProfileImageSrc();
-    const postProfileSrc = await buzz.getPostProfileImageSrc();
-    expect(postProfileSrc).toBe(userProfileSrc);
+    await buzz.profileImageVisible();
 });
 

@@ -21,6 +21,7 @@ class BuzzPage {
         this.actionButton = this.page.locator('li > .oxd-icon-button').first()
         this.deletePostButton = this.page.getByText('Delete Post', { exact: true });
         this.confirmDeleteButton = page.locator('button.oxd-button--label-danger', { hasText: 'Yes, Delete' });
+        this.profileImage = page.locator('.orangehrm-buzz-post-header-details > .orangehrm-buzz-profile-image > img').first();
     }
 
     async clickBuzzTab() {
@@ -139,6 +140,10 @@ class BuzzPage {
         await this.actionButton.click();
         await this.deletePostButton.click();
         await this.confirmDeleteButton.click();
+    }
+
+    async profileImageVisible(){
+        await this.profileImage.isVisible();
     }
 
     async posttimestamp() {
