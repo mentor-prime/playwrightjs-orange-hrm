@@ -58,7 +58,7 @@ test('TC_PIM_AE_003: Add Employee with All Fields', async () => {
     await pimAddEmplyee.enterFirstName('John');
     await pimAddEmplyee.enterLastName('Doe');
     await pimAddEmplyee.enterMiddleName('A');
-    await pimAddEmplyee.enterEmlpoyeeId('12323');
+    await pimAddEmplyee.enterEmployeeId('12323');
     await adminOrganization.clickSaveButton();
     await adminConfiguration.verifySuccessToast();
 });
