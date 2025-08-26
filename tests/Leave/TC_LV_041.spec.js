@@ -26,6 +26,6 @@ test('TC_LV_041 - Verify ""Leave Period"" configuration page loads correctly', a
     await leave.verifyleavePage();
     await adminOrganization.clickTopMenu("Configure");
     await adminOrganization.selectDropDownItem("Leave Period");
-    await adminEducation.verifyPageTitle("Leave Period");
-    
+    await adminConfiguration.verifySectionHeading('Leave Period');
+
 });
