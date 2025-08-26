@@ -12,7 +12,7 @@ test.beforeEach(async ({ page }) => {
     await login.verifySuccessfulllogin();
 });
 
-test('TC_BUZZ_005: verify by entering specail characters', async () => {
+test('TC_BUZZ_005: verify by entering special characters', async () => {
     await buzz.clickBuzzTab();
     await buzz.verifyBuzzPage();
     await buzz.createPostText("*/$#");

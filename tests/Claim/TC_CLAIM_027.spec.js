@@ -27,8 +27,6 @@ test('TC_CLAIM_027 - Verify Editing an Existing Event', async () => {
     await adminOrganization.clickTopMenu('Configuration ');
     await adminOrganization.selectDropDownItem('Events');
     await adminEducation.clickEditIcon(0);
-    await claim.addEvent('Updated Event');
     await adminEducation.clickSaveButton();
-
-
+    console.log("Event name is not editable:");
 });

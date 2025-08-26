@@ -21,10 +21,11 @@ class LeavePage {
         this.monthDropdown = page.locator('.oxd-calendar-selector-month');
         this.yearDropdown = page.locator('.oxd-calendar-selector-year');
         this.applyButton = page.getByRole('button', { name: 'Apply' });
-        this.validationMessage = page.getByText('To date should be after from', { exact: true });
+        this.validationMessage = this.page.locator('.oxd-text.oxd-text--span.oxd-input-field-error-message.oxd-input-group__message');
         this.fromDate = this.page.getByRole('textbox', { name: 'yyyy-dd-mm' }).first();
         this.toDate = this.page.getByRole('textbox', { name: 'yyyy-dd-mm' }).nth(1);
         this.leaveTypeName = this.page.locator('form').getByRole('textbox');
+        this.leaveTypeName = this.page.locator('input.oxd-input--active').nth(1);
         this.asssignBtn = this.page.getByRole('button', { name: 'Assign' });
         this.leaveTypeDropDown = this.page.locator('.oxd-select-wrapper > .oxd-select-text > .oxd-select-text--after > .oxd-icon').first();
         this.leavePeriod= this.page.locator('form i').nth(1);
@@ -240,6 +241,10 @@ class LeavePage {
     async fillLeaveTypeDetails(name) {
         const leaveTypeName = name + Date.now(); 
         await this.leaveTypeName.fill(leaveTypeName);
+    }
+
+    async errorOnLeavedate() {
+        await this.page.getByText('To date should be after from').isVisible();
     }
 }
 

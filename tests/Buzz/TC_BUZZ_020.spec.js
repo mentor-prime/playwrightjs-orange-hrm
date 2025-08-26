@@ -12,7 +12,7 @@ test.beforeEach(async ({ page }) => {
     await login.verifySuccessfulllogin();
 });
 
-test('TC_BUZZ_020: Refresh Page Behavior', async () => {
+test('TC_BUZZ_020: Refresh Page Behavior', async ({page}) => {
     await buzz.clickBuzzTab();
     await buzz.verifyBuzzPage();
     await page.reload();

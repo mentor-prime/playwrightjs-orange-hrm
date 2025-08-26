@@ -15,10 +15,11 @@ class PIMAddEmplyeePage {
         this.confirmPassword = this.page.locator('input[type="password"]').nth(1)
         this.loginToggle = this.page.locator('form span');
         this.loginToggleOff = this.page.locator('div').filter({ hasText: /^Create Login Details$/ }).locator('span');
-        this.userName = this.page.locator('.oxd-input.oxd-input--focus');
+        this.userName = this.page.locator('.oxd-input.oxd-input--active').nth(4);
         this.passwordInput =this.page.locator('input[type="password"]').first();
         this.confirmPasswordInput = this.page.locator('input[type="password"]').nth(1);
         this.passMismatchError = this.page.getByText('Passwords do not match');
+        this.employeeIdInput = this.page.locator('.oxd-input.oxd-input--active').nth(3);
         
     }
 
@@ -97,6 +98,10 @@ class PIMAddEmplyeePage {
         await this.userName.fill(username);
         await this.passwordInput.fill(password);
         await this.confirmPasswordInput.fill(confirmPassword);
+    }
+
+    async enterEmployeeId(employeeId) {
+        await this.employeeIdInput.fill(employeeId);
     }
 }
 

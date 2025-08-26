@@ -15,8 +15,5 @@ test.beforeEach(async ({ page }) => {
 test('TC_BUZZ_015:Verify Time Stamp on Post', async () => {
     await buzz.clickBuzzTab();
     await buzz.verifyBuzzPage(); 
-    const postTimeStamp = await buzz.getPostTimeStamp();
-    expect(postTimeStamp).toBeTruthy();
+    await buzz.posttimestamp();
 });
-
-

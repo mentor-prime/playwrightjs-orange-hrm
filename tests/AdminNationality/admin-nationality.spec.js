@@ -34,9 +34,11 @@ test('TC_ADMIN_NAT_002: Add a Valid Unique Nationality', async () => {
     await adminUserManagement.clickAdminTab();
     await adminNationality.clickOnNationalities();
     await adminNationality.clickAddnationality();
-    await adminNationality.AddNewNationalityNameEveryTime();
+    await adminNationality.AddNationalityName();
     await adminNationality.clickSave();
     await adminNationality.nationalityAddedSuccessfully();
+    
+
 });
 
 test('TC_ADMIN_NAT_003: Attempt to Add a Duplicate Nationality', async () => {
@@ -113,7 +115,8 @@ test('TC_ADMIN_NAT_011: Add Nationality with Max Allowed Length', async () => {
     //change the words to check this save max 100 characters
     await adminNationality.AddNationalityName("sdfasdfafadscsfsfacssacfasfcrejhhhhhhhhhhdsgakkkkkkkkkkkkkkytrhytnynyyththrthrthtrhrthw");
     await adminNationality.clickSave();
-    console.log(" Successfully added!! ")
+    await adminOrganization.verifySuccessToast();
+    console.log(" Successfully added!! ");
 });
 
 test('TC_ADMIN_NAT_012: Add Nationality with Special Characters', async () => {

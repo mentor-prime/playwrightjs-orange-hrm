@@ -44,7 +44,7 @@ class AdminConfigurationPage {
         this.distinguishedNameContainer = this.page.locator('div').filter({ hasText: /^Distinguished Name$/ }).first();
         this.passwordNameContainer = this.page.locator('div').filter({ hasText: /^Password$/ }).first();
         this.distinguishNameField = this.page.locator('div:nth-child(6) > .oxd-grid-3 > div > .oxd-input-group > div:nth-child(2) > .oxd-input').first();
-        this.passwordField = this.page.getByRole('textbox', { name: '********' });
+        this.passwordField = this.page.locator('oxd-input.oxd-input--active');
         this.baseDistinguishedName = this.page.locator('div:nth-child(9) > .oxd-grid-3 > div > .oxd-input-group > div:nth-child(2) > .oxd-input').first();
         this.encryptionDropDown = this.page.locator('.oxd-icon.bi-caret-down-fill.oxd-select-text--arrow').first();
     }
@@ -301,7 +301,7 @@ class AdminConfigurationPage {
     }
 
     async enterPasswordField(pass) {
-        await this.passwordField.fill(pass);
+        await this.bindPassword.fill(pass);
     }
 
     async enterBaseDistinguishedName(name) {
