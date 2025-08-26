@@ -17,5 +17,5 @@ test('TC_LV_005: Apply Leave with ""From Date"" after ""To Date""', async () => 
     await leave.verifyleavePage();
     await leave.selectDate(0, "2023-10-10");
     await leave.selectDate(1, "2023-09-10");
-    await leave.verifyDateValidationError("To date should be after from date");
+    await leave.errorOnLeavedate();
 });

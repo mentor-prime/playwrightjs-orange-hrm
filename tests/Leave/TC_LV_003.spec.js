@@ -21,8 +21,8 @@ test.beforeEach(async ({ page }) => {
 test('TC_LV_003: Apply Leave with valid data (Multiple Days)', async () => {
     await leave.clickleaveTab();
     await leave.verifyleavePage();
-    await myInfo.selectDate(0, '2019-01-14');
-    await myInfo.selectDate(1, '2018-11-18');
+    await myInfo.selectDate1(0, '2019-01-14');
+    await myInfo.selectDate1(1, '2018-11-18');
     await leave.selectLeaveStatusScheduled();
     await leave.selectLeaveTypePersonal();
     await leave.searchEmployee('saima')

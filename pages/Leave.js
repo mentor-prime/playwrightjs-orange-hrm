@@ -233,6 +233,10 @@ class LeavePage {
     async fillLeaveTypeDetails(name) {
         await this.leaveTypeName.fill(name);
     }
+
+    async errorOnLeavedate() {
+        await this.page.getByText('To date should be after from').isVisible();
+    }
 }
 
 module.exports = { LeavePage };
