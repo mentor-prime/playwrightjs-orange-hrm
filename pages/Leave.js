@@ -27,6 +27,7 @@ class LeavePage {
         this.leaveTypeName = this.page.getByRole('textbox', { name: 'Leave Type Name' });
         this.asssignBtn = this.page.getByRole('button', { name: 'Assign' });
         this.leaveTypeDropDown = this.page.locator('.oxd-select-wrapper > .oxd-select-text > .oxd-select-text--after > .oxd-icon').first();
+        this.leavePeriod= this.page.locator('form i').nth(1);
     }
 
     async clickleaveTab() {
@@ -194,9 +195,9 @@ class LeavePage {
         await this.page.getByRole('textbox', { name: 'Type for hints...' }).fill(name);
     }
 
-    async selectLeavePeriod(date_leave) {
-        await this.page.getByText('-01-2025 - 31-12-2025').click();
-        await this.page.getByText(date_leave).click();
+    async selectLeavePeriod() {
+        //await this.leavePeriod.click();
+        await this.page.getByText('-01-01 - 2021-31-12').click();
     }
 
     async employee_name(name) {
