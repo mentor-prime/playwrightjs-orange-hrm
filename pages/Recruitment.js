@@ -8,6 +8,7 @@ class RecruitmentPage{
         this.reccruitmentTab = this.page.locator("[href*='viewRecruitmentModule']");
         this.assertRecruitmentPage = this.page.locator(".oxd-text.oxd-text--h6.oxd-topbar-header-breadcrumb-module");
         this.addbutton = this.page.getByRole('button', { name: ' Add' });
+        this.EditVacancy = this.page.getByRole('row', { name: ' 1 2 (Deleted) 2025-27-08  ' }).getByRole('button').first();
     }
 
     async clickRecruitmentTab() {
@@ -49,6 +50,14 @@ class RecruitmentPage{
     async emailFieldError(){
         await this.page.getByText('Required', { exact: true }).isVisible();
         console.log("Required Email");
+    }
+
+    async clickEditVacancy(){
+        await this.EditVacancy.click();
+    }
+
+    async clickEditToggle(){
+        await this.page.locator('label').filter({ hasText: 'Edit' }).locator('span').click();
     }
 }
 
