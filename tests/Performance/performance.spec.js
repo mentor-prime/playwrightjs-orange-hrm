@@ -203,7 +203,7 @@ test('TC_PERFORMANCE_030: Verify View Button', async () => {
     await performance.verifyViewButton();
 });
 
-test.only('TC_PERFORMANCE_031:  Verify Record Found ', async () => {
+test('TC_PERFORMANCE_031:  Verify Record Found ', async () => {
     await performance.clickperformanceTab();
     await performance.verifyPerformancePage();
     await performance.clickTopMenu('My Tracker');
