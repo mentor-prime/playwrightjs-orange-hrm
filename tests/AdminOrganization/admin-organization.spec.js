@@ -373,3 +373,13 @@ test('TC_ADMIN_ORGANZATION_010 : Number of Employees Visible in Organization', a
     await adminOrganization.clickSaveButton();
     await adminOrganization.verifyNoOfEmployee();
 });
+
+test('TC_ADMIN_ORGANZATION_011 : Update Registration Number ', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('General Information');
+    await adminOrganization.clickEditToggle();
+    await adminOrganization.fillRegistrationNumber('123456789');
+    await adminOrganization.clickSaveButton();
+    await adminOrganization.verifySuccessToast();
+});
