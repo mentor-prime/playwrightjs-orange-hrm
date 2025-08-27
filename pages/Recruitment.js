@@ -1,10 +1,13 @@
 const { expect } = require('@playwright/test');
+const { addAbortListener } = require('events');
+const { constrainedMemory } = require('process');
 
 class RecruitmentPage{
     constructor(page) {
         this.page = page;
         this.reccruitmentTab = this.page.locator("[href*='viewRecruitmentModule']");
-        this.assertRecruitmentPage = this.page.locator(".oxd-text.oxd-text--h6.oxd-topbar-header-breadcrumb-module")
+        this.assertRecruitmentPage = this.page.locator(".oxd-text.oxd-text--h6.oxd-topbar-header-breadcrumb-module");
+        this.addbutton = this.page.getByRole('button', { name: ' Add' });
     }
 
     async clickRecruitmentTab() {
@@ -12,6 +15,40 @@ class RecruitmentPage{
     }
     async verifyRecruitmentPage(){
         await expect(this.assertRecruitmentPage).toHaveText('Recruitment');
+    }
+
+    async clickAddbutton(){
+        await this.addbutton.click();
+    }
+
+    async enterFirstName(text){
+        await this.page.getByRole('textbox', { name: 'First Name' }).fill(text);
+    }
+
+    async enterLastName(text){
+        await this.page.getByRole('textbox', { name: 'Last Name' }).fill(text);
+    }
+
+    async selectVacancyDropDown(text){
+        await this.page.locator('form i').first().click();
+        await this.page.getByRole('option', { name: text }).click();
+    }
+
+    async enterEmail(text){
+        await this.page.getByRole('textbox', { name: 'Type here' }).first().fill(text);
+    }
+    
+    async clickSaveButton(){
+        await this.page.getByRole('button', { name: 'Save' }).click();
+    }
+
+    async clickCancelButton(){
+        await this.page.getByRole('button', { name: 'Cancel' }).click();
+    }
+
+    async emailFieldError(){
+        await this.page.getByText('Required', { exact: true }).isVisible();
+        console.log("Required Email");
     }
 }
 
