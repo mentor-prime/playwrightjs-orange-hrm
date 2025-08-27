@@ -22,7 +22,7 @@ test.beforeEach(async ({ page }) => {
 
 });
 
-test('TC_REC_012:   Verify Navigation to Candidates List', async () => {
+test('TC_REC_013:   Search Candidate by Job Title (Positive)', async () => {
     await recruitment.clickRecruitmentTab();
     await recruitment.verifyRecruitmentPage();
     await time.clickTopMenu("Candidates");
