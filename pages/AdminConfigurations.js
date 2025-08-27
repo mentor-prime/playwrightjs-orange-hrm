@@ -253,18 +253,18 @@ class AdminConfigurationPage {
         await this.page.locator('form span').first().click();
     }
 
-    async toggleEnable(index){
+    async toggleEnable(index) {
         const toggle = this.page.locator('.oxd-switch-input.oxd-switch-input--active.--label-right').nth(index);
         await toggle.click();
     }
 
-    async enableToggleIfNeeded(index){
+    async enableToggleIfNeeded(index) {
         const toggle = this.page.locator('.oxd-switch-input.oxd-switch-input--active.--label-right').nth(index);
-        const state =await toggle.waitFor({ state: 'visible' });
+        const state = await toggle.waitFor({ state: 'visible' });
         console.log(`Toggle state: ${state}`);
     }
-  
-    async addClientByValidField(){
+
+    async addClientByValidField() {
         await this.page.getByRole('button', { name: ' Add' }).click();
         await this.page.getByRole('textbox').nth(1).fill('ABC123');
         await this.page.locator('.oxd-input.oxd-input--active').nth(1).fill(' Description 123 abc test');
@@ -318,6 +318,30 @@ class AdminConfigurationPage {
 
     async clickSSLOption() {
         await this.page.getByRole('option', { name: 'SSl' }).click();
+    }
+
+    async clickAddButton() {
+        await this.page.getByRole('button', { name: ' Add' }).click();
+    }
+
+    async enterName(text) {
+        await this.page.getByRole('textbox').nth(1).fill(text);
+    }
+
+    async ProviderUrl(url) {
+        await this.page.getByRole('textbox').nth(1).fill(url);
+    }
+
+    async clientId(ID) {
+        await this.page.getByRole('textbox').nth(3).fill(ID);
+    }
+
+    async clientSecret(pass) {
+        await this.page.locator('input[type="password"]').fill(pass);
+    }
+
+    async saveButton() {
+        await this.page.getByRole('button', { name: 'Save' }).click();
     }
 }
 
