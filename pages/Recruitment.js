@@ -8,6 +8,7 @@ class RecruitmentPage{
         this.vacancyNameField = this.page.locator('input.oxd-input.oxd-input--active').nth(1);
         this.hiringManagerField = this.page.locator('input[placeholder="Type for hints..."]').nth(0);
         this.emailField = this.page.locator('input[placeholder="Type here"]').nth(0);
+        this.viewIcon = this.page.locator('.oxd-icon.bi-eye-fill');
     } 
 
     async clickRecruitmentTab() {
@@ -30,13 +31,14 @@ class RecruitmentPage{
     }
 
     async verifyRequiredFieldErrorByIndex(index, fieldName) {
-    const error = this.page.locator('.oxd-input-field-error-message').nth(index);
-    await expect(error, `Missing 'Required' error for ${fieldName}`).toBeVisible();
-    await expect(error).toHaveText('Required');
-}
+        const error = this.page.locator('.oxd-input-field-error-message').nth(index);
+        await expect(error, `Missing 'Required' error for ${fieldName}`).toBeVisible();
+        await expect(error).toHaveText('Required');
+    }
 
-
-
+    async clickViewButton(index) {
+        await this.viewIcon.nth(index).click();
+    }    
 
 }
 
