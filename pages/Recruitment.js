@@ -1,10 +1,15 @@
 const { expect } = require('@playwright/test');
+const { addAbortListener } = require('events');
+const { constrainedMemory } = require('process');
 
 class RecruitmentPage{
     constructor(page) {
         this.page = page;
         this.reccruitmentTab = this.page.locator("[href*='viewRecruitmentModule']");
-        this.assertRecruitmentPage = this.page.locator(".oxd-text.oxd-text--h6.oxd-topbar-header-breadcrumb-module")
+        this.assertRecruitmentPage = this.page.locator(".oxd-text.oxd-text--h6.oxd-topbar-header-breadcrumb-module");
+        this.addbutton = this.page.getByRole('button', { name: ' Add' });
+        this.EditVacancy = this.page.getByRole('row').getByRole('button').first();
+        this.deleteVacancy = this.page.getByRole('row').getByRole('button').nth(1);
     }
 
     async clickRecruitmentTab() {
@@ -12,6 +17,64 @@ class RecruitmentPage{
     }
     async verifyRecruitmentPage(){
         await expect(this.assertRecruitmentPage).toHaveText('Recruitment');
+    }
+
+    async clickAddbutton(){
+        await this.addbutton.click();
+    }
+
+    async enterFirstName(text){
+        await this.page.getByRole('textbox', { name: 'First Name' }).fill(text);
+    }
+
+    async enterLastName(text){
+        await this.page.getByRole('textbox', { name: 'Last Name' }).fill(text);
+    }
+
+    async selectVacancyDropDown(text){
+        await this.page.locator('form i').first().click();
+        await this.page.getByRole('option', { name: text }).click();
+    }
+
+    async enterEmail(text){
+        await this.page.getByRole('textbox', { name: 'Type here' }).first().fill(text);
+    }
+    
+    async clickSaveButton(){
+        await this.page.getByRole('button', { name: 'Save' }).click();
+    }
+
+    async clickCancelButton(){
+        await this.page.getByRole('button', { name: 'Cancel' }).click();
+    }
+
+    async emailFieldError(){
+        await this.page.getByText('Required', { exact: true }).isVisible();
+        console.log("Required Email");
+    }
+
+    async clickEditVacancy(){
+        await this.EditVacancy.click();
+    }
+
+    async clickEditToggle(){
+        await this.page.locator('label').filter({ hasText: 'Edit' }).locator('span').click();
+    }
+
+    async candidateListVisible(){
+        await this.page.locator('.orangehrm-container').isVisible();
+    }
+
+    async clickDeleteVacancy(){
+        await this.deleteVacancy.click();
+        await this.page.getByRole('button', { name: ' Yes, Delete' }).click(); 
+        console.log("Record Deleted");
+    }
+    
+    async cancelDeleteVacancy(){
+        await this.deleteVacancy.click();
+        await this.page.getByRole('button', { name: 'No, Cancel' }).click();
+        console.log("Cancel Deleted");
     }
 }
 
