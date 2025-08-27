@@ -10,6 +10,8 @@ class RecruitmentPage {
         this.heading = this.page.getByRole('heading', { name: 'Candidates' });
         this.candidateColumn = this.page.getByRole('columnheader', { name: 'Candidate ' });
         this.invalidMessage = this.page.getByText('Invalid');
+        this.searchBtn = this.page.getByRole('button', { name: 'Search' });
+        this.nameField = this.page.getByRole('textbox', { name: 'Type for hints...' });
 
 
     }
@@ -43,6 +45,13 @@ class RecruitmentPage {
         await expect(this.candidateColumn).toBeVisible();
     }
 
+    async searchByCandidateName(name) {
+        await this.nameField.click();
+        await this.nameField.fill(name);
+        await this.page.getByRole('option', { name }).first().click();
+        await this.searchBtn.click();
+        await expect(this.page.getByRole('cell', { name })).toBeVisible();
+    }
 }
 
 module.exports = { RecruitmentPage }
