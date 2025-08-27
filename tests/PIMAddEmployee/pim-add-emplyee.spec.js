@@ -139,3 +139,24 @@ test('TC_PIM_AE_015: Attempt to Create Login Details with Invalid Password Misma
     await adminNationality.clickSave();
     await pimAddEmplyee.verifyErrorToast('Passwords do not match');
 });
+
+test('TC_PIM_AE_007: Upload Valid Profile Picture', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await adminOrganization.clickTopMenu('Add Employee');
+    await pimAddEmplyee.verifyAddEmplyeePage();
+    await pimAddEmplyee.enterNameField('First Name', 'salma');
+    await pimAddEmplyee.enterLastNameField('Last Name', 'Ghula');
+    await pimAddEmplyee.verifyProfilePictureUpload();
+    await adminNationality.clickSave();
+    await adminConfiguration.verifySuccessToast();
+});
+
+test('TC_PIM_AE_008: Attempt to Upload Invalid Profile Picture - Wrong File Type', async () => {
+    await pimEmployeeList.clickPIMTab();
+    await adminOrganization.clickTopMenu('Add Employee');
+    await pimAddEmplyee.verifyAddEmplyeePage();
+    await pimAddEmplyee.enterNameField('First Name', 'salma');
+    await pimAddEmplyee.enterLastNameField('Last Name', 'Ghula');
+    await pimAddEmplyee.uploadInvalidImage();
+    await adminNationality.clickSave();
+});

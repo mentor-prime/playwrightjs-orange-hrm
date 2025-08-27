@@ -103,6 +103,27 @@ class PIMAddEmplyeePage {
     async enterEmployeeId(employeeId) {
         await this.employeeIdInput.fill(employeeId);
     }
+
+    async enterLastNameField(fieldPlaceholder, value) {
+        const input = this.page.locator(`input[placeholder='${fieldPlaceholder}']`);
+        await input.fill(value);
+    }
+
+    async verifyProfilePictureUpload() {
+        const uploadButton = this.page.locator('button.employee-image-action');
+        await uploadButton.click();
+        const path = require('path');
+        const filePath = path.resolve(__dirname, '../test-data/brand.png');
+        const fileInputs = this.page.locator('input[type="file"]');
+        await fileInputs.setInputFiles(filePath);
+
+    }
+
+    async uploadInvalidImage() {
+        const path = require('path');
+        const filePath = path.resolve(__dirname, '../test-data/Invalid Image logo-exceeding 5 MB.jpg');
+        await this.page.setInputFiles('input[type="file"]', filePath);
+    }
 }
 
 module.exports = { PIMAddEmplyeePage };

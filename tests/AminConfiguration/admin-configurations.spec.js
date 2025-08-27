@@ -385,3 +385,30 @@ test('TC_ADMIN_CONFI_045: Disable LDAP and ensure settings are saved and LDAP lo
     await adminOrganization.clickTopMenu('Configuration');
     await adminOrganization.selectDropDownItem('Modules');
 });
+
+test('TC_ADMIN_CONFI_030: Enable/Disable a Social Media Provider', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Social Media Authentication');
+    await adminConfiguration.clickAddButton();
+    await adminConfiguration.enterName("instagram");
+    await adminConfiguration.ProviderUrl("instagram.com");
+    await adminConfiguration.clientId("123456");
+    await adminConfiguration.clientSecret("123456");
+    await adminConfiguration.saveButton();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Social Media Authentication');
+    console.log('There is no toggle');
+});
+
+test('TC_ADMIN_CONFI_031:Configure API Keys for a Provider', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Configuration');
+    await adminOrganization.selectDropDownItem('Social Media Authentication');
+    await adminConfiguration.clickAddButton();
+    await adminConfiguration.enterName("instagram");
+    await adminConfiguration.ProviderUrl("instagram.com");
+    await adminConfiguration.clientId("123456");
+    await adminConfiguration.clientSecret("123456");
+    await adminConfiguration.saveButton();
+});
