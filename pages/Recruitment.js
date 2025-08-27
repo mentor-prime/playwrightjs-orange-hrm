@@ -38,6 +38,10 @@ class RecruitmentPage {
         await expect(this.invalidMessage).toHaveText('Invalid');
     }
 
+    async verifyCandidatesPage() {
+        await expect(this.heading).toHaveText('Candidates');
+        await expect(this.candidateColumn).toBeVisible();
+    }
 
 }
 
