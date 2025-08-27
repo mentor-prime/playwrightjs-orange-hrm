@@ -48,7 +48,9 @@ class AdminJob {
         await this.confirmDeleteButton.click();
     }
 
-
+    async clickAdd() {
+        await this.page.getByRole('button', { name: ' Add' }).click();
+    }
 }
 
 module.exports = { AdminJob };
