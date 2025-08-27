@@ -352,6 +352,15 @@ test('TC_ADMIN_ORGANIZATION_036: Delete Organizational Unit', async()=>{
     await adminOrganization.deleteStructureByIndex();
 });
 
-
-
-
+test('TC_ADMIN_ORGANZATION_013 : Update Contact Information', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('General Information');
+    await adminOrganization.clickEditToggle();
+    await adminOrganization.editFieldByLabel('Tax ID', '987654321');
+    await adminOrganization.editFieldByLabel('Phone', '987654321');
+    await adminOrganization.editFieldByLabel('Fax', '987654321');
+    await adminOrganization.editFieldByLabel('Email', 'sa98@gmail.com');
+    await adminOrganization.clickSaveButton();
+    await adminOrganization.verifySuccessToast();
+});
