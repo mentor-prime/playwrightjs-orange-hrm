@@ -52,6 +52,12 @@ class RecruitmentPage {
         await this.searchBtn.click();
         await expect(this.page.getByRole('cell', { name })).toBeVisible();
     }
+
+    async filterByStatus(status) {
+        await this.page.locator('div:nth-child(4) .oxd-select-wrapper .oxd-icon').click();
+        await this.page.getByRole('option', { name: status }).click();
+        await this.searchBtn.click();
+    }
 }
 
 module.exports = { RecruitmentPage }
