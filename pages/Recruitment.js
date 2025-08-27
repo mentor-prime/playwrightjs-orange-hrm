@@ -31,6 +31,8 @@ class RecruitmentPage {
         this.addbutton = this.page.getByRole('button', { name: ' Add' });
         this.EditVacancy = this.page.getByRole('row').getByRole('button').first();
         this.deleteVacancy = this.page.getByRole('row').getByRole('button').nth(1);
+        this.RSSLink = this.page.getByRole('link', { name: 'https://opensource-demo.orangehrmlive.com/web/index.php/recruitmentApply/jobs.rss' });
+        this.webPageUrl = this.page.getByRole('link',{name :"https://opensource-demo.orangehrmlive.com/web/index.php/recruitmentApply/jobs.html"})
     }
 
     async clickRecruitmentTab() {
@@ -228,6 +230,9 @@ class RecruitmentPage {
         const filePath = path.resolve(__dirname, '../test-data/Salma-Hafiza- Resume.pdf');
         const fileInputs = this.page.locator('input[type="file"]');
         await fileInputs.nth(0).setInputFiles(filePath);
+    }
+    async verifyRSSLink() {
+        await expect(this.RSSLink).toHaveAttribute('href', 'https://opensource-demo.orangehrmlive.com/web/index.php/recruitmentApply/jobs.rss');
     }
 }
 
