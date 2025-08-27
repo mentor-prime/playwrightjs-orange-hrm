@@ -19,5 +19,6 @@ test('TC_REC_015:Search Candidate by Candidate Name and Keywords', async () => {
     await recruitment.clickRecruitmentTab();
     await recruitment.verifyRecruitmentPage();
     await recruitment.searchByCandidateName('Mia');
+    await recruitment.searchByKeywords('back-end');
     await pimEmployeeList.clickSearchButton();
 });

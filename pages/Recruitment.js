@@ -18,6 +18,10 @@ class RecruitmentPage{
         await this.page.getByRole('textbox', { name: 'Type for hints...' }).fill(name);
         await this.page.getByRole('option', { name: name }).first().click();
     }
+
+    async searchByKeywords(keyword) {
+        await this.page.getByRole('textbox', { name: 'Enter comma seperated words...' }).fill(keyword);
+    }
 }
 
 module.exports = { RecruitmentPage }
