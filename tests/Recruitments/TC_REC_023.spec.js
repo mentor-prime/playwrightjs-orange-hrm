@@ -18,7 +18,7 @@ test.beforeEach(async ({ page }) => {
     await login.verifySuccessfulllogin();
 });
 
-test('TC_REC_023:Upload Resume for Candidate (Invalid File Type) (Negative)', async () => {
+test('TC_REC_023: Upload Resume for Candidate (Invalid File Type) (Negative)', async () => {
     await recruitment.clickRecruitmentTab();
     await recruitment.verifyRecruitmentPage();
     await adminOrganization.clickTopMenu('Candidates');
@@ -27,5 +27,4 @@ test('TC_REC_023:Upload Resume for Candidate (Invalid File Type) (Negative)', as
     await adminConfiguration.fileUpload();
     await adminOrganization.clickSaveButton();
     await adminConfiguration.uploadFileError();
-
 });
