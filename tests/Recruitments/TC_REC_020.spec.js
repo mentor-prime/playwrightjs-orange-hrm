@@ -29,21 +29,11 @@ test('TC_REC_020: Reject Candidate from Profile Page', async () => {
     await recruitment.clickRecruitmentTab();
     await recruitment.verifyRecruitmentPage();
     await time.clickTopMenu("Candidates");
-    await recruitment.verifyCandidatesPage();
-    await recruitment.clickAddButton();
-    await recruitment.enterName('Saima');
-    await recruitment.enterMiddleName('Bibi');
-    await recruitment.enterLastName('Khan');
-    await recruitment.enterEmail('saima@gmail.com');
-    await recruitment.enterContactNo('03451234567');
-    await pimEmployeeList.selectDropdown(0);
-    await pimEmployeeList.selectDropdownOptionForJob('Senior QA Lead');
-    await adminOrganization.clickSaveButton();
-    await adminOrganization.verifySuccessToast();
-    await time.clickTopMenu("Candidates");
-    await recruitment.filterByStatus('shortlisted');
+    await pimEmployeeList.selectDropdown(2);
+    await pimEmployeeList.selectDropdownOptionForJob('Feyza Karatas');
+    await adminOrganization.clickSearchButton();
     await recruitment.clickViewButton(0);
     await recruitment.clickReject();
     await adminOrganization.clickSaveButton();
-    console.log(" can not be rejected!!")
+    await adminOrganization.verifySuccessToast();
 });

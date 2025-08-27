@@ -20,6 +20,7 @@ class RecruitmentPage {
         this.lastNameInput = this.page.getByRole('textbox', { name: 'Last Name' });
         this.emailInput = this.page.locator("input[placeholder='Type here']").first();
         this.contactNoInput = this.page.locator("input[placeholder='Type here']").nth(1);
+        this.shortlistBtn = this.page.getByRole('button', { name: 'Shortlist' });
     }
 
     async clickRecruitmentTab() {
@@ -92,10 +93,8 @@ class RecruitmentPage {
         await this.lastNameInput.fill(lastName);
     }
 
-    async searchCandidateByName(name) {
-        await this.nameField.click();
-        await this.nameField.fill(name);
-        await this.searchBtn.click();
+    async clickShortlist() {
+        await this.shortlistBtn.click();
     }
 
 }
