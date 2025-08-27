@@ -364,3 +364,12 @@ test('TC_ADMIN_ORGANZATION_013 : Update Contact Information', async () => {
     await adminOrganization.clickSaveButton();
     await adminOrganization.verifySuccessToast();
 });
+
+test('TC_ADMIN_ORGANZATION_010 : Number of Employees Visible in Organization', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Organization');
+    await adminOrganization.selectDropDownItem('General Information');
+    await adminOrganization.clickEditToggle();
+    await adminOrganization.clickSaveButton();
+    await adminOrganization.verifyNoOfEmployee();
+});
