@@ -12,8 +12,14 @@ class RecruitmentPage {
         this.invalidMessage = this.page.getByText('Invalid');
         this.searchBtn = this.page.getByRole('button', { name: 'Search' });
         this.nameField = this.page.getByRole('textbox', { name: 'Type for hints...' });
-
-
+        this.rejectBtn = this.page.getByRole('button', { name: 'Reject' });
+        this.viewButton = this.page.locator('.oxd-icon.bi-eye-fill');
+        this.addButton = this.page.getByRole('button', { name: ' Add ' });
+        this.nameInput = this.page.getByRole('textbox', { name: 'First Name' });
+        this.middleNameInput = this.page.getByRole('textbox', { name: 'Middle Name' });
+        this.lastNameInput = this.page.getByRole('textbox', { name: 'Last Name' });
+        this.emailInput = this.page.locator("input[placeholder='Type here']").first();
+        this.contactNoInput = this.page.locator("input[placeholder='Type here']").nth(1);
     }
 
     async clickRecruitmentTab() {
@@ -58,6 +64,40 @@ class RecruitmentPage {
         await this.page.getByRole('option', { name: status }).click();
         await this.searchBtn.click();
     }
+
+    async clickReject() {
+        await this.rejectBtn.click();
+    }
+    async clickViewButton(index) {
+        await this.viewButton.nth(index).click();
+    }
+
+    async clickAddButton() {
+        await this.addButton.click();
+    }
+
+    async enterEmail(email) {
+        await this.emailInput.fill(email);
+    }
+    async enterContactNo(contactNo) {
+        await this.contactNoInput.fill(contactNo);
+    }
+    async enterName(name) {
+        await this.nameInput.fill(name);
+    }
+    async enterMiddleName(middleName) {
+        await this.middleNameInput.fill(middleName);
+    }
+    async enterLastName(lastName) {
+        await this.lastNameInput.fill(lastName);
+    }
+
+    async searchCandidateByName(name) {
+        await this.nameField.click();
+        await this.nameField.fill(name);
+        await this.searchBtn.click();
+    }
+
 }
 
 module.exports = { RecruitmentPage }
