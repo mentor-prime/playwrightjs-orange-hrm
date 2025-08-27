@@ -22,6 +22,26 @@ class RecruitmentPage{
     async searchByKeywords(keyword) {
         await this.page.getByRole('textbox', { name: 'Enter comma seperated words...' }).fill(keyword);
     }
+
+    async addCandidate() {
+        await this.page.getByRole('button', { name: ' Add' }).click();
+    }
+
+    async addFirstName(name) {
+        await this.page.getByRole('textbox', { name: 'First Name' }).fill(name);
+    }
+
+    async addLastName(name) {
+        await this.page.getByRole('textbox', { name: 'Last Name' }).fill(name);
+    }
+
+    async addEmail(email) {
+        await this.page.getByRole('textbox', { name: 'Type here' }).first().fill(email);
+    }
+
+    async addkeyword(word) {
+        await this.page.getByRole('textbox', { name: 'Enter comma seperated words...' }).fill(word);
+    }
 }
 
 module.exports = { RecruitmentPage }
