@@ -9,6 +9,7 @@ class RecruitmentPage{
         this.assertRecruitmentPage = this.page.locator(".oxd-text.oxd-text--h6.oxd-topbar-header-breadcrumb-module");
         this.addbutton = this.page.getByRole('button', { name: ' Add' });
         this.EditVacancy = this.page.getByRole('row').getByRole('button').first();
+        this.deleteVacancy = this.page.getByRole('row').getByRole('button').nth(1);
     }
 
     async clickRecruitmentTab() {
@@ -62,6 +63,12 @@ class RecruitmentPage{
 
     async candidateListVisible(){
         await this.page.locator('.orangehrm-container').isVisible();
+    }
+
+    async clickDeleteVacancy(){
+        await this.deleteVacancy.click();
+        await this.page.getByRole('button', { name: ' Yes, Delete' }).click(); 
+        console.log("Record Deleted");
     }
 }
 
