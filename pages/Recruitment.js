@@ -13,6 +13,11 @@ class RecruitmentPage{
     async verifyRecruitmentPage(){
         await expect(this.assertRecruitmentPage).toHaveText('Recruitment');
     }
+
+    async searchByCandidateName(name) {
+        await this.page.getByRole('textbox', { name: 'Type for hints...' }).fill(name);
+        await this.page.getByRole('option', { name: name }).first().click();
+    }
 }
 
 module.exports = { RecruitmentPage }
