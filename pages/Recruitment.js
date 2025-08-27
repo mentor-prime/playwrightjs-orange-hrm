@@ -8,6 +8,8 @@ class RecruitmentPage {
         this.errorMsgNumberRange = this.page.getByText('Should be a number between 1-999');
         this.alphabetErrorRange = this.page.getByText('Should be a numeric value');
         this.heading = this.page.getByRole('heading', { name: 'Candidates' });
+        this.candidateColumn = this.page.getByRole('columnheader', { name: 'Candidate ' });
+        this.invalidMessage = this.page.getByText('Invalid');
 
 
     }
@@ -31,6 +33,12 @@ class RecruitmentPage {
         await textbox.dblclick();
         await textbox.fill(newValue);
     }
+
+    async invalidError() {
+        await expect(this.invalidMessage).toHaveText('Invalid');
+    }
+
+
 }
 
 module.exports = { RecruitmentPage }
