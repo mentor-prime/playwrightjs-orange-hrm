@@ -70,6 +70,12 @@ class RecruitmentPage{
         await this.page.getByRole('button', { name: ' Yes, Delete' }).click(); 
         console.log("Record Deleted");
     }
+    
+    async cancelDeleteVacancy(){
+        await this.deleteVacancy.click();
+        await this.page.getByRole('button', { name: 'No, Cancel' }).click();
+        console.log("Cancel Deleted");
+    }
 }
 
 module.exports = { RecruitmentPage }
