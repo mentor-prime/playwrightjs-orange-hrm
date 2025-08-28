@@ -18,6 +18,7 @@ class PerformancePage {
         this.resetButton = this.page.locator('.oxd-button.oxd-button--medium.oxd-button--ghost')
         this.employeeName = this.page.getByPlaceholder('Type for hints...');
         this.saveButton = page.getByRole('button', { name: 'Save' });
+        this.reviewerField = this.page.locator('input[placeholder="Type for hints..."]').nth(1);
     }
 
     async clickperformanceTab() {
@@ -166,6 +167,10 @@ class PerformancePage {
 
     async actionColumnVisiblity() {
         await expect(this.page.getByRole('button', { name: 'View' })).toBeVisible();
+    }
+
+    async enterReviewerField(reviewerName) {
+        await this.reviewerField.fill(reviewerName);
     }
 }
 
