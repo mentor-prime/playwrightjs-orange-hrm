@@ -13,7 +13,7 @@ test.beforeEach(async ({ page }) => {
     await login.verifySuccessfulllogin();
 });
 
-test('TC_MAINTAINANCE_016 : Navigate to Purge Employee Records ', async () => {
+test('TC_MAINTAINANCE_016: Navigate to Purge Employee Records ', async () => {
     await maintenance.clickmaintenanceTab();
     await maintenance.verifyAdmin();
     await login.enterPassword(Users.password);
