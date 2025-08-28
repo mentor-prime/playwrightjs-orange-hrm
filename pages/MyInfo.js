@@ -426,6 +426,19 @@ class MyInfoPage {
     async errorOnNegativeAmount() {
         await this.page.getByText('Should be a number').isVisible();
     }
+
+    async selectNavbarItem(text){
+        await this.page.getByRole('link', { name: text }).click();
+    }
+
+      async assignedSupervisorVisible(){
+        await this.page.locator('div').filter({ hasText: /^No Records Found$/ }).nth(1).isVisible();
+    }
+ 
+    async assignedSubordinatesVisible(){
+        await this.page.getByRole('row', { name: 'Sara Tencrady Direct' }).isVisible();
+        console.log("Sara Tencrady Direct");
+    }
 }
 
 module.exports = { MyInfoPage }
