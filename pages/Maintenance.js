@@ -17,6 +17,7 @@ class MaintenancePage {
         this.purgeRecordsHeading = page.getByRole('heading', { name: '/ Purge Records' });
         this.purgeRecord = this.topbarMenu.getByText('Purge Records');
         this.errormsg = this.page.getByText('Required', { exact: true });
+        this.pastEmployeeField = this.page.locator('input[placeholder="Type for hints..."]');
     }
 
 
@@ -96,6 +97,10 @@ class MaintenancePage {
 
     async clickAccessRecords() {
         await this.page.getByRole('listitem').filter({ hasText: 'Access Records' }).click();
+    }
+
+    async enterPastEmployeeName(name) {
+        await this.pastEmployeeField.fill(name);
     }
 
 }
