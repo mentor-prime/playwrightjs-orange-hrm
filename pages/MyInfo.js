@@ -439,6 +439,20 @@ class MyInfoPage {
         await this.page.getByRole('row', { name: 'Sara Tencrady Direct' }).isVisible();
         console.log("Sara Tencrady Direct");
     }
+
+    async addAssignedSupervisor(){
+        await this.page.locator('div').filter({ hasText: /^Assigned Supervisors Add No Records FoundNameReporting MethodActions$/ }).getByRole('button').click();
+    }
+ 
+    async enterName(text){
+        await this.page.getByRole('textbox', { name: 'Type for hints...' }).fill(text);
+        await this.page.getByRole('option', { name: text }).first().click();
+    }
+ 
+    async selectReportingTo(){
+        await this.page.locator('form i').click();
+        await this.page.getByText('Indirect').click();
+    }
 }
 
 module.exports = { MyInfoPage }
