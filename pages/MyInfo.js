@@ -406,6 +406,12 @@ class MyInfoPage {
             .click();
     }
 
+    async uploadvalidFile(filePath) {
+        const path = require('path');
+        const resolvedPath = path.resolve(__dirname, '../test-data/', filePath);
+        await this.page.setInputFiles('input[type="file"]', resolvedPath);
+    }
+  
     async salaryComponent(compunent) {
         await this.page.getByRole('textbox').nth(1).fill(compunent);
     }

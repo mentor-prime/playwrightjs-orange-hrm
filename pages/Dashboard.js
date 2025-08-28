@@ -38,6 +38,7 @@ class DashboardPage {
         this.avatorOnWidget = this.page.locator("img[alt='profile picture']");
         this.widgetTitle = this.page.locator('.oxd-text.oxd-text--p', {hasText: 'Employees on Leave Today'});
         this.noLeaveMessage = this.page.locator('.oxd-text.oxd-text--p', {hasText: 'No Employees are on Leave Today'});
+        this.leaveWidgetTitle = this.page.locator('.orangehrm-dashboard-widget-header .orangehrm-dashboard-widget-name >> text=Employees on Leave Today');
     }
 
     async verifyWelcomeMessage() {
@@ -212,6 +213,10 @@ class DashboardPage {
         } else {
             console.log('Some employees are on leave today.');
         }
+        }
+
+        async visibilityOfLeaveWidgetTitle(){
+            await expect(this.leaveWidgetTitle).toBeVisible();
         }
 }
 

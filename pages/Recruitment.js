@@ -31,12 +31,14 @@ class RecruitmentPage {
         this.addbutton = this.page.getByRole('button', { name: ' Add' });
         this.EditVacancy = this.page.getByRole('row').getByRole('button').first();
         this.deleteVacancy = this.page.getByRole('row').getByRole('button').nth(1);
+        this.RSSLink = this.page.getByRole('link', { name: 'https://opensource-demo.orangehrmlive.com/web/index.php/recruitmentApply/jobs.rss' });
+        this.webPageUrl = this.page.getByRole('link',{name :"https://opensource-demo.orangehrmlive.com/web/index.php/recruitmentApply/jobs.html"})
     }
 
     async clickRecruitmentTab() {
         await this.reccruitmentTab.click();
     }
-  
+
     async verifyRecruitmentPage() {
         await expect(this.assertRecruitmentPage).toHaveText('Recruitment');
     }
@@ -48,7 +50,7 @@ class RecruitmentPage {
     async alphabetError() {
         await expect(this.alphabetErrorRange).toHaveText('Should be a numeric value');
     }
-  
+
     async editJob(index, newValue) {
         const textbox = this.page.getByRole('textbox').nth(4);
         await textbox.dblclick();
@@ -101,7 +103,7 @@ class RecruitmentPage {
     async enterMiddleName(middleName) {
         await this.middleNameInput.fill(middleName);
     }
-    
+
     async enterLastName(lastName) {
         await this.lastNameInput.fill(lastName);
     }
@@ -109,8 +111,8 @@ class RecruitmentPage {
     async clickShortlist() {
         await this.shortlistBtn.click();
     }
-  
-    async verifyRecruitmentPage(){
+
+    async verifyRecruitmentPage() {
         await expect(this.assertRecruitmentPage).toHaveText('Recruitment');
     }
 
@@ -134,7 +136,7 @@ class RecruitmentPage {
 
     async clickViewButton(index) {
         await this.viewIcon.nth(index).click();
-    }    
+    }
 
     async searchByCandidateName(name) {
         await this.page.getByRole('textbox', { name: 'Type for hints...' }).fill(name);
@@ -165,64 +167,75 @@ class RecruitmentPage {
         await this.page.getByRole('textbox', { name: 'Enter comma seperated words...' }).fill(word);
     }
 
-    async clickAddbutton(){
+    async clickAddbutton() {
         await this.addbutton.click();
     }
 
-    async enterFirstName(text){
+    async enterFirstName(text) {
         await this.page.getByRole('textbox', { name: 'First Name' }).fill(text);
     }
 
-    async enterLastName(text){
+    async enterLastName(text) {
         await this.page.getByRole('textbox', { name: 'Last Name' }).fill(text);
     }
 
-    async selectVacancyDropDown(text){
+    async selectVacancyDropDown(text) {
         await this.page.locator('form i').first().click();
         await this.page.getByRole('option', { name: text }).click();
     }
 
-    async enterEmail(text){
+    async enterEmail(text) {
         await this.page.getByRole('textbox', { name: 'Type here' }).first().fill(text);
     }
-    
-    async clickSaveButton(){
+
+    async clickSaveButton() {
         await this.page.getByRole('button', { name: 'Save' }).click();
     }
 
-    async clickCancelButton(){
+    async clickCancelButton() {
         await this.page.getByRole('button', { name: 'Cancel' }).click();
     }
 
-    async emailFieldError(){
+    async emailFieldError() {
         await this.page.getByText('Required', { exact: true }).isVisible();
         console.log("Required Email");
     }
 
-    async clickEditVacancy(){
+    async clickEditVacancy() {
         await this.EditVacancy.click();
     }
 
-    async clickEditToggle(){
+    async clickEditToggle() {
         await this.page.locator('label').filter({ hasText: 'Edit' }).locator('span').click();
     }
 
-    async candidateListVisible(){
+    async candidateListVisible() {
         await this.page.locator('.orangehrm-container').isVisible();
     }
 
-    async clickDeleteVacancy(){
+    async clickDeleteVacancy() {
         await this.deleteVacancy.click();
-        await this.page.getByRole('button', { name: ' Yes, Delete' }).click(); 
+        await this.page.getByRole('button', { name: ' Yes, Delete' }).click();
         console.log("Record Deleted");
     }
-    
-    async cancelDeleteVacancy(){
+
+    async cancelDeleteVacancy() {
         await this.deleteVacancy.click();
         await this.page.getByRole('button', { name: 'No, Cancel' }).click();
         console.log("Cancel Deleted");
     }
 
+    async verifyClientBrandLogoUpload() {
+        const path = require('path');
+        const filePath = path.resolve(__dirname, '../test-data/Salma-Hafiza- Resume.pdf');
+        const fileInputs = this.page.locator('input[type="file"]');
+        await fileInputs.nth(0).setInputFiles(filePath);
+    }
+  
+    async verifyRSSLink() {
+        await expect(this.RSSLink).toHaveAttribute('href', 'https://opensource-demo.orangehrmlive.com/web/index.php/recruitmentApply/jobs.rss');
+    }
+  
     async clickResetButton(){
         await this.page.getByRole('button', { name: 'Reset' }).click();
     }
