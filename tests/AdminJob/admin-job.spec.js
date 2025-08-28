@@ -176,3 +176,10 @@ test('TC_ADMIN_JOB_022: "Records Found" Count Accuracy', async() =>{
     await adminOrganization.selectDropDownItem('Work Shifts');
     await adminUserManagement.verifyRecordsCount();
 });
+
+test('TC_ADMIN_JOB_002:"Add" Button Functionality', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Job');
+    await adminOrganization.selectDropDownItem('Job Titles');
+    await adminJob.clickAdd();
+});

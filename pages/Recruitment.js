@@ -231,8 +231,13 @@ class RecruitmentPage {
         const fileInputs = this.page.locator('input[type="file"]');
         await fileInputs.nth(0).setInputFiles(filePath);
     }
+  
     async verifyRSSLink() {
         await expect(this.RSSLink).toHaveAttribute('href', 'https://opensource-demo.orangehrmlive.com/web/index.php/recruitmentApply/jobs.rss');
+    }
+  
+    async clickResetButton(){
+        await this.page.getByRole('button', { name: 'Reset' }).click();
     }
 }
 

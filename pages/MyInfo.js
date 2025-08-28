@@ -411,6 +411,54 @@ class MyInfoPage {
         const resolvedPath = path.resolve(__dirname, '../test-data/', filePath);
         await this.page.setInputFiles('input[type="file"]', resolvedPath);
     }
+  
+    async salaryComponent(compunent) {
+        await this.page.getByRole('textbox').nth(1).fill(compunent);
+    }
+
+    async currencyDropdown(country) {
+        await this.page.getByText('-- Select --').nth(2).click();
+        await this.page.getByText(country).nth(2).click();
+    }
+    async enterAmount(num) {
+        await this.page.getByRole('textbox').nth(2).fill(num);
+    }
+
+    async selectCurrency(text){
+        await this.page.locator('form i').nth(2).click();
+        await this.page.getByRole('option', { name: text}).click();
+    }
+
+    async errorOnNegativeAmount() {
+        await this.page.getByText('Should be a number').isVisible();
+    }
+
+    async selectNavbarItem(text){
+        await this.page.getByRole('link', { name: text }).click();
+    }
+
+      async assignedSupervisorVisible(){
+        await this.page.locator('div').filter({ hasText: /^No Records Found$/ }).nth(1).isVisible();
+    }
+ 
+    async assignedSubordinatesVisible(){
+        await this.page.getByRole('row', { name: 'Sara Tencrady Direct' }).isVisible();
+        console.log("Sara Tencrady Direct");
+    }
+
+    async addAssignedSupervisor(){
+        await this.page.locator('div').filter({ hasText: /^Assigned Supervisors Add No Records FoundNameReporting MethodActions$/ }).getByRole('button').click();
+    }
+ 
+    async enterName(text){
+        await this.page.getByRole('textbox', { name: 'Type for hints...' }).fill(text);
+        await this.page.getByRole('option', { name: text }).first().click();
+    }
+ 
+    async selectReportingTo(){
+        await this.page.locator('form i').click();
+        await this.page.getByText('Indirect').click();
+    }
 }
 
 module.exports = { MyInfoPage }
