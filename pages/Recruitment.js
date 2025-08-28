@@ -222,6 +222,10 @@ class RecruitmentPage {
         await this.page.getByRole('button', { name: 'No, Cancel' }).click();
         console.log("Cancel Deleted");
     }
+
+    async clickResetButton(){
+        await this.page.getByRole('button', { name: 'Reset' }).click();
+    }
 }
 
 module.exports = { RecruitmentPage }
