@@ -153,3 +153,8 @@ test('TC_ADMIN_CB_018: Verify Image Upload Field Clear/Remove Functionality (if 
     //functionality doesn't exist
 });
 
+test('TC_ADMIN_CB_019: Verify Consistency of Branding After Publish', async () => {
+    await adminUserManagement.clickAdminTab();
+    await adminOrganization.clickTopMenu('Corporate Branding');
+    await admincorporatebrandingpage.assertCorporateBranndinPage();
+});

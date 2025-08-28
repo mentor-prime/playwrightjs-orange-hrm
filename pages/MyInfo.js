@@ -35,10 +35,10 @@ class MyInfoPage {
         this.eligibleStatus = this.page.locator('div:nth-child(4) > .oxd-input-group > div:nth-child(2) > .oxd-input');
         this.issuedBy = this.page.locator('form i').nth(2);
         this.comment = this.page.getByRole('textbox', { name: 'Type Comments here' });
-        this.expiryDateErrorMsg=this.page.getByText('Expiry date should be after');
-        this.jobDetailHeading=this.page.getByRole('heading', { name: 'Job Details' });
-        this.joinDateLAble=this.page.getByText('Joined Date');
-        this.jobTitleLabel=this.page.getByText('Job Title');
+        this.expiryDateErrorMsg = this.page.getByText('Expiry date should be after');
+        this.jobDetailHeading = this.page.getByRole('heading', { name: 'Job Details' });
+        this.joinDateLAble = this.page.getByText('Joined Date');
+        this.jobTitleLabel = this.page.getByText('Job Title');
         this.salaryTab = this.page.locator("[href*='viewSalaryList']");
         this.qualificationTab = this.page.locator("[href*='viewQualifications']");
         this.membershipTab = this.page.locator("[href*='viewMemberships']");
@@ -71,19 +71,19 @@ class MyInfoPage {
         this.workEmailInputField = this.page.locator('div:nth-child(9) > .oxd-grid-3 > div > .oxd-input-group > div:nth-child(2) > .oxd-input').first();
     }
 
-    async clickOnMembershipTab(){
+    async clickOnMembershipTab() {
         await this.membershipTab.click();
     }
 
-    async clickOnAddSkkillButton(){
+    async clickOnAddSkkillButton() {
         await this.addSkillTab.click();
     }
 
-    async clickOnAttachmentTab(){
+    async clickOnAttachmentTab() {
         await this.addButtonForAttachment.click();
     }
 
-    async clickOnLanguageTab(){
+    async clickOnLanguageTab() {
         await this.addLanguageTab.click();
     }
 
@@ -94,11 +94,11 @@ class MyInfoPage {
         await expect(this.assertMyInfoPage).toHaveText('PIM');
     }
 
-    async enterDataMyInfo(index,data){
+    async enterDataMyInfo(index, data) {
         const inputField = await this.myInfoInputField.nth(index);
         await inputField.fill(data);
     }
-  
+
     async navigateToDependents() {
         await this.dependentsTab.click();
     }
@@ -202,7 +202,7 @@ class MyInfoPage {
     async selectNationality(nationality) {
         await this.issuedBy.click();
         await this.page
-            .locator('.oxd-select-dropdown') 
+            .locator('.oxd-select-dropdown')
             .getByRole('option', { name: nationality, exact: true })
             .click();
     }
@@ -214,12 +214,12 @@ class MyInfoPage {
     async navigateToImmigration() {
         await this.immigrationLink.click();
     }
-    
-    async expiryDateErrorMsgDisplay(){
-        await expect (this.expiryDateErrorMsg).toBeVisible();
+
+    async expiryDateErrorMsgDisplay() {
+        await expect(this.expiryDateErrorMsg).toBeVisible();
     }
 
-      async assertJobDetails() {
+    async assertJobDetails() {
         await expect(this.jobDetailHeading).toBeVisible();
     }
     async assertJoinDate() {
@@ -265,7 +265,7 @@ class MyInfoPage {
     }
 
     async clickonEmployeeImage() {
-        await this.employeeImage.click(); 
+        await this.employeeImage.click();
     }
 
     async uploadInvalidFile(filePath) {
@@ -313,15 +313,15 @@ class MyInfoPage {
         await this.page.locator(`(//input[@class='oxd-input oxd-input--active'])[${index}]`).fill(text);
     }
 
-    async invalidEmailError(){
+    async invalidEmailError() {
         await expect(this.page.getByText('Expected format: admin@')).toBeVisible();
     }
 
-    async clicEmergencyContactAddButton(){
+    async clicEmergencyContactAddButton() {
         await this.page.getByRole('button', { name: ' Add' }).first().click();
     }
 
-    async verifyFieldMissingError(){
+    async verifyFieldMissingError() {
         await expect(this.fieldErrorMessage).toBeVisible();
     }
 
@@ -375,11 +375,11 @@ class MyInfoPage {
         await this.workEmailInputField.fill(email);
     }
 
-    async verifySuccessMessage(){
+    async verifySuccessMessage() {
         await this.page.getByText('SuccessSuccessfully Updated×').isVisible();
     }
 
-    async fileExceededError(){
+    async fileExceededError() {
         await this.page.getByText('Attachment Size Exceeded').isVisible();
     }
 
@@ -404,6 +404,54 @@ class MyInfoPage {
             .locator('.oxd-calendar-date')
             .getByText(day.replace(/^0/, ''), { exact: true })
             .click();
+    }
+
+    async salaryComponent(compunent) {
+        await this.page.getByRole('textbox').nth(1).fill(compunent);
+    }
+
+    async currencyDropdown(country) {
+        await this.page.getByText('-- Select --').nth(2).click();
+        await this.page.getByText(country).nth(2).click();
+    }
+    async enterAmount(num) {
+        await this.page.getByRole('textbox').nth(2).fill(num);
+    }
+
+    async selectCurrency(text){
+        await this.page.locator('form i').nth(2).click();
+        await this.page.getByRole('option', { name: text}).click();
+    }
+
+    async errorOnNegativeAmount() {
+        await this.page.getByText('Should be a number').isVisible();
+    }
+
+    async selectNavbarItem(text){
+        await this.page.getByRole('link', { name: text }).click();
+    }
+
+      async assignedSupervisorVisible(){
+        await this.page.locator('div').filter({ hasText: /^No Records Found$/ }).nth(1).isVisible();
+    }
+ 
+    async assignedSubordinatesVisible(){
+        await this.page.getByRole('row', { name: 'Sara Tencrady Direct' }).isVisible();
+        console.log("Sara Tencrady Direct");
+    }
+
+    async addAssignedSupervisor(){
+        await this.page.locator('div').filter({ hasText: /^Assigned Supervisors Add No Records FoundNameReporting MethodActions$/ }).getByRole('button').click();
+    }
+ 
+    async enterName(text){
+        await this.page.getByRole('textbox', { name: 'Type for hints...' }).fill(text);
+        await this.page.getByRole('option', { name: text }).first().click();
+    }
+ 
+    async selectReportingTo(){
+        await this.page.locator('form i').click();
+        await this.page.getByText('Indirect').click();
     }
 }
 

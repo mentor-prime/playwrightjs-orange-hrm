@@ -103,6 +103,13 @@ class MaintenancePage {
         await this.pastEmployeeField.fill(name);
     }
 
+    async searchRecord(record) {
+        await this.page.getByRole('textbox', { name: 'Type for hints...' }).fill(record);
+    }
+
+    async purgeAll() {
+      await this.page.getByRole('button', { name: 'Purge All' }).isVisible();
+    }
 }
 
 module.exports = { MaintenancePage }
